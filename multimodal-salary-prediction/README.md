@@ -55,6 +55,17 @@ Model aplikasi saat ini (fusi TF-IDF + tabular, Ridge; test per perusahaan): MAE
 | Bagian | Status |
 |---|---|
 | Pembersihan, split beku, model aplikasi, data uji RQ4, Streamlit MVP | ✅ ada skrip & teruji |
-| Notebook EDA, ablation RQ1 + CV + bootstrap, RQ2, RQ3, evaluasi RQ4 + cek manual 100 sampel, fitur Streamlit tambahan, deploy, laporan | ⏳ dikerjakan tim (lihat pembagian peran di RANCANGAN) |
+| Notebook EDA, ablation RQ1 + CV + bootstrap, RQ2, RQ3, evaluasi RQ4 + cek manual 100 sampel, fitur Streamlit tambahan, deploy, laporan | ⏳ dikerjakan tim |
+
+## Pembagian kerja (3 orang)
+Rincian lengkap, jadwal per hari, dan titik serah terima: [docs/RANCANGAN.md bagian 8](docs/RANCANGAN.md#8-pembagian-kerja-3-orang-versi-diringankan-2026-12-01).
+
+| Anggota | Pegang | Yang perlu dikerjakan |
+|---|---|---|
+| **Rayyan** | Persiapan, data, RQ4, integrasi | Skrip & hasil semua RQ (komputasi berat), EDA, cek manual RQ4, fitur aplikasi 6–8 + deploy, satukan laporan |
+| **Anggota 2** | RQ1 (modeling) | Baca & periksa hasil di `results/rq1/`, tafsirkan, tulis bab Metode + RQ1 |
+| **Anggota 3** | RQ2, RQ3, isi aplikasi | Rapikan `config/skills.csv`, beri nama cluster di `config/cluster_labels.csv`, tulis bab RQ2 + RQ3, tinjau teks aplikasi |
+
+Anggota 2 dan 3 **tidak wajib menjalankan kode**: hasil (CSV + grafik) disimpan di `results/`, panduan tiap orang ada di `docs/tugas/` (menyusul bersama paket tugasnya).
 
 **Catatan notebook lama** (`notebooks/01_*`, `02_*`): memakai views/applies sebagai fitur, split acak, dan tidak me-masking angka gaji. MAE $21.907 di sana terlalu optimistis; dengan evaluasi yang benar menjadi ±$24.000. Jangan dipakai untuk laporan.
