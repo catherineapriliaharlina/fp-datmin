@@ -86,8 +86,9 @@ def main():
         "model": f"TF-IDF(judul+deskripsi masked, 20k, 1-2gram) + OneHot tabular -> Ridge(alpha={ALPHA:g}, dari CV RQ1), target log1p",
         "trained_on": "LinkedIn Job Postings (Kaggle), AS, listed 2024-03-24..2024-04-20",
         "residual_log_quantiles": q, "metrics_test": metrics, "choices": choices,
-        "rq4_note": "Uji awal RQ4: pada lowongan bidang data AS 2025-26 error relatif ~19% (vs ~17% di 2024), "
-                    "median gaji lebih tinggi ($135k vs $102k).",
+        "rq4_note": "RQ4: pada 29.928 lowongan bidang data AS 2025-26 error relatif median model teks ~17,5% "
+                    "(LinkedIn 2024: ~18%), urutan gaji sedikit melemah (Spearman 0,76 -> 0,74); median gaji "
+                    "lowongan data 2025-26 $142k vs $105k di 2024. Lihat results/rq4/.",
     }
     out = ROOT / "models"
     out.mkdir(exist_ok=True)

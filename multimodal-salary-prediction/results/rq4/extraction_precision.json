@@ -1,0 +1,24 @@
+{
+ "definisi": "benar jika gaji hasil ekstraksi (setahun) berbeda <= 2% dari gaji yang dibaca manual",
+ "per_set": {
+  "A": {
+   "n": 100,
+   "benar_versi_akhir": 98,
+   "peran": "dipakai untuk memperbaiki v1 -> v2 (bukan estimasi jujur)",
+   "benar_v1": 86
+  },
+  "B": {
+   "n": 100,
+   "benar_versi_akhir": 98,
+   "peran": "sampel baru untuk menguji v2 (estimasi jujur v2), lalu dipakai memperbaiki v2 -> v3",
+   "benar_v2": 90
+  },
+  "C": {
+   "n": 100,
+   "benar_versi_akhir": 95,
+   "peran": "sampel baru untuk menguji v3 (estimasi jujur versi akhir)",
+   "benar_v3_sebelum_perbaikan_bug": 94
+  }
+ },
+ "catatan": "Set C dinilai dengan v3 sebelum satu perbaikan bug ('+ bonus' setelah rentang); angka 'benar_versi_akhir' di set C sudah memakai perbaikan itu sehingga sedikit optimistis. Estimasi presisi yang dilaporkan: 94% (v3, set C)."
+}

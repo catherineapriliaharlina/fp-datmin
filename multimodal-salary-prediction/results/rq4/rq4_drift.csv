@@ -1,0 +1,17 @@
+model,perbandingan,metrik,selisih,ci_lo,ci_hi
+teks,2026 - 2025 H1,MdAPE_pct,0.453,-0.0693,0.9425
+teks,MotherDuck 2025-26 - LinkedIn 2024 (peran data),MdAPE_pct,-0.4337,-2.6064,1.6461
+teks,2026 - 2025 H1,bias_median_pct,2.2648,1.4023,3.1127
+teks,MotherDuck 2025-26 - LinkedIn 2024 (peran data),bias_median_pct,-1.013,-4.4358,3.7822
+teks,2026 - 2025 H1,spearman,-0.0156,-0.0294,-0.0007
+teks,MotherDuck 2025-26 - LinkedIn 2024 (peran data),spearman,-0.0188,-0.0728,0.0586
+teks,2026 - 2025 H1,MAE,1029.286,150.4056,1800.8441
+teks,MotherDuck 2025-26 - LinkedIn 2024 (peran data),MAE,4494.193,-1892.4139,8942.0047
+teks+state,2026 - 2025 H1,MdAPE_pct,0.6895,0.0325,1.2165
+teks+state,MotherDuck 2025-26 - LinkedIn 2024 (peran data),MdAPE_pct,-0.4557,-2.7676,0.987
+teks+state,2026 - 2025 H1,bias_median_pct,1.9813,1.167,2.9597
+teks+state,MotherDuck 2025-26 - LinkedIn 2024 (peran data),bias_median_pct,1.2949,-1.9063,5.6799
+teks+state,2026 - 2025 H1,spearman,-0.0123,-0.0256,0.0017
+teks+state,MotherDuck 2025-26 - LinkedIn 2024 (peran data),spearman,-0.0177,-0.0701,0.0561
+teks+state,2026 - 2025 H1,MAE,1113.1751,250.4455,1893.6091
+teks+state,MotherDuck 2025-26 - LinkedIn 2024 (peran data),MAE,4666.8948,-1871.4608,9173.0359

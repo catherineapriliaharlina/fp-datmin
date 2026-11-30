@@ -1,14 +1,15 @@
 """Streamlit: estimasi gaji wajar sebuah lowongan + alasannya (MVP sesuai docs/RANCANGAN.md bagian 6).
 
-Fitur wajib: (1) form input tanpa views/applies, (2) estimasi + rentang, (3) "kenapa angkanya segini",
-(4) posisi di pasar, (5) cek tawaran.
-Tambahan (TODO jika waktu cukup): simulasi skill (RQ2), lowongan serupa, label cluster peran (RQ3).
+Fitur: (1) form input tanpa views/applies, (2) estimasi + rentang, (3) "kenapa angkanya segini",
+(4) posisi di pasar, (5) cek tawaran, (6) simulasi skill (RQ2), (7) lowongan serupa, (8) kelompok peran (RQ3).
 
-Jalankan:  streamlit run app.py   (butuh models/ dari scripts/train_baseline.py)
+Jalankan:  streamlit run app.py
+Butuh: models/ (train_baseline.py, rq3_clusters.py), results/rq2/premi_skill.csv, config/*.csv
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -20,7 +21,7 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
-from salary_common import HOURS_PER_YEAR, TABULAR_CAT, TEXT_COL, build_text  # noqa: E402
+from salary_common import HOURS_PER_YEAR, TABULAR_CAT, TEXT_COL, build_text, cluster_texts  # noqa: E402
 
 st.set_page_config(page_title="Estimasi Gaji Lowongan", page_icon="💼", layout="wide")
 
@@ -36,8 +37,38 @@ def load():
     return pipe, meta, ref, pre, names, coef
 
 
+@st.cache_resource
+def load_extras():
+    """Bahan fitur 6-8. Bagian yang filenya belum ada = None (fiturnya disembunyikan)."""
+    ex = {}
+    try:
+        sk = pd.read_csv(ROOT / "config" / "skills.csv", dtype=str).fillna("")
+        prem = pd.read_csv(ROOT / "results" / "rq2" / "premi_skill.csv")
+        prem = prem[prem.signifikan].merge(sk[["skill", "pola"]], on="skill")
+        prem["rx"] = [re.compile(x, re.I) for x in prem.pola]
+        ex["premi"] = prem
+    except FileNotFoundError:
+        ex["premi"] = None
+    try:
+        cp = joblib.load(ROOT / "models" / "cluster_pipe.joblib")
+        Z = np.load(ROOT / "models" / "similar_index.npz")["Z"].astype(np.float32)
+        sim_meta = pd.read_parquet(ROOT / "models" / "similar_meta.parquet")
+        lab = pd.read_csv(ROOT / "config" / "cluster_labels.csv", dtype={"nama_final": str}).fillna("")
+        lab["nama"] = np.where(lab.nama_final.str.strip() != "", lab.nama_final, lab.nama_usulan)
+        cs = pd.read_csv(ROOT / "results" / "rq3" / "cluster_salary.csv")
+        ex["cluster"] = (cp, Z, sim_meta, lab.set_index("cluster").nama, cs.set_index("cluster"))
+    except FileNotFoundError:
+        ex["cluster"] = None
+    return ex
+
+
+def num(x: float) -> str:
+    """Format angka gaya Indonesia: 3.811"""
+    return f"{x:,.0f}".replace(",", ".")
+
+
 def usd(x: float) -> str:
-    return "$" + f"{x:,.0f}".replace(",", ".")
+    return "$" + num(x)
 
 
 def explain(pre, names, coef, row: pd.DataFrame, top: int = 8):
@@ -74,6 +105,7 @@ except FileNotFoundError:
 
 ch = meta["choices"]
 m = meta["metrics_test"]
+extras = load_extras()
 
 st.title("Estimasi gaji wajar sebuah lowongan")
 st.caption("Model gabungan teks (judul + deskripsi) dan atribut lowongan. "
@@ -101,10 +133,16 @@ with st.form("input"):
     offer = st.number_input("Opsional: angka tawaran yang kamu terima (USD per tahun)", min_value=0, step=1000)
     go = st.form_submit_button("Hitung estimasi", type="primary")
 
-if not go:
+if go:     # simpan input: hasil tetap tampil saat widget fitur 6-8 diubah (Streamlit menjalankan ulang skrip)
+    st.session_state.inp = dict(title=title, desc=desc, exp=exp, work_type=work_type, state=state, remote=remote,
+                                industry=industry, size=size, period=period, offer=offer)
+if "inp" not in st.session_state:
     st.info("Isi form lalu tekan **Hitung estimasi**. Tidak perlu views/applies: model hanya memakai "
             "informasi yang tersedia saat lowongan dibuat.")
     st.stop()
+inp = st.session_state.inp
+title, desc, exp, work_type, state, remote, industry, size, period, offer = (
+    inp[k] for k in ["title", "desc", "exp", "work_type", "state", "remote", "industry", "size", "period", "offer"])
 if len((desc or "").split()) < 30:
     st.warning("Deskripsi pendek (< 30 kata): estimasi kurang andal karena teks adalah sinyal terkuat.")
 
@@ -156,7 +194,7 @@ with right:
     label = f"{exp}, {state}"
     if len(peer) < 30:
         peer, label = ref[ref.exp == exp], f"{exp}, semua state"
-    st.caption(f"Sebaran gaji {len(peer):,} lowongan sejenis ({label}) di data latih.")
+    st.caption(f"Sebaran gaji {num(len(peer))} lowongan sejenis ({label}) di data latih.")
     hist = alt.Chart(peer).mark_bar(color="#CBD5E1").encode(
         x=alt.X("normalized_salary:Q", bin=alt.Bin(maxbins=40), title="Gaji tahunan (USD)"),
         y=alt.Y("count():Q", title="Jumlah lowongan"))
@@ -165,11 +203,68 @@ with right:
     pct = (peer.normalized_salary < pred).mean() * 100
     st.write(f"Estimasi ini lebih tinggi dari **{pct:.0f}%** lowongan sejenis.")
 
+# ---------------- (6)(7)(8) Fitur tambahan ----------------
+tabs = st.tabs(["Simulasi skill", "Lowongan serupa", "Kelompok peran"])
+with tabs[0]:
+    prem = extras["premi"]
+    if prem is None:
+        st.caption("Hasil RQ2 belum ada (jalankan scripts/rq2_skills.py).")
+    else:
+        full = f"{title} . {desc}"
+        found = prem[[bool(r.search(full)) for r in prem.rx]]
+        if len(found):
+            st.write("Skill/kualifikasi yang terdeteksi di lowongan ini, dan premi gajinya di data "
+                     "(setelah senioritas, lokasi, industri, dll. dikontrol):")
+            st.dataframe(found[["skill", "kategori", "premi_pct", "n_lowongan"]].rename(columns={
+                "premi_pct": "premi (%)", "n_lowongan": "jumlah lowongan"}).round(1), hide_index=True, width="stretch")
+        else:
+            st.caption("Tidak ada skill dari kamus yang terdeteksi di teks.")
+        cand = prem[(prem.premi_pct > 0) & ~prem.skill.isin(found.skill)].copy()
+        cand["relevan"] = cand.kategori.isin(found.kategori)     # kategori yang sama dengan skill di lowongan dulu
+        cand = cand.sort_values(["relevan", "premi_pct"], ascending=False)
+        add = st.multiselect("Bagaimana jika lowongan ini juga meminta…", cand.skill.tolist())
+        if add:
+            f = float(np.prod(1 + cand.set_index("skill").premi_pct[add].values / 100))
+            st.metric("Perkiraan kasar setelah ditambah", usd(pred * f), f"{(f - 1) * 100:+.1f}%")
+        st.caption("Premi dari regresi RQ2 = **asosiasi**, bukan jaminan: lowongan yang meminta skill itu "
+                   "cenderung bergaji lebih tinggi, tapi menambah satu kata ke lowongan tidak otomatis menaikkan gaji.")
+
+clu = extras["cluster"]
+zq = None
+if clu is not None:
+    cp, Z, sim_meta, cl_names, cl_sal = clu
+    txt, _ = cluster_texts([title], [desc], cp["boiler"])
+    zq = cp["vec"].transform(txt)
+with tabs[1]:
+    if zq is None:
+        st.caption("Indeks lowongan belum ada (jalankan scripts/rq3_clusters.py).")
+    else:
+        sim = Z @ zq.ravel()
+        top = np.argsort(sim)[::-1][:5]
+        show = sim_meta.iloc[top][["title", "exp", "state", "industry", "normalized_salary"]].copy()
+        show.insert(0, "kemiripan", sim[top].round(2))
+        show["normalized_salary"] = show.normalized_salary.map(usd)
+        st.write("5 lowongan di data latih yang teksnya paling mirip, beserta gaji aslinya:")
+        st.dataframe(show.rename(columns={"title": "judul", "exp": "senioritas", "normalized_salary": "gaji"}),
+                     hide_index=True, width="stretch")
+with tabs[2]:
+    if zq is None:
+        st.caption("Model cluster belum ada (jalankan scripts/rq3_clusters.py).")
+    else:
+        c = int(cp["kmeans"].predict(zq)[0])
+        r = cl_sal.loc[c]
+        st.write(f"Lowongan ini paling dekat dengan kelompok **{cl_names[c]}** "
+                 f"({num(r.n)} lowongan di data latih).")
+        st.write(f"Gaji di kelompok ini: median **{usd(r['median'])}**, separuh lowongan berada antara "
+                 f"{usd(r.q25)} dan {usd(r.q75)}.")
+        st.caption("Kelompok dibentuk dari teks lowongan saja (KMeans, RQ3); gaji tidak dipakai saat "
+                   "pengelompokan.")
+
 # ---------------- Batasan ----------------
 with st.expander("Batasan model (wajib dibaca)", expanded=True):
     st.markdown(
-        f"- Dilatih dari lowongan **AS, April 2024**. {meta['rq4_note']} Estimasi bisa terlalu rendah untuk "
-        "kondisi sekarang.\n"
+        f"- Dilatih dari lowongan **AS, April 2024**. {meta['rq4_note']} Untuk bidang lain belum diuji; "
+        "gaji umumnya naik tiap tahun, jadi angka bisa sedikit tertinggal.\n"
         "- Hanya untuk gaji **AS dalam USD**, bukan pasar Indonesia.\n"
         "- Perkiraan pasar, **bukan** nasihat keputusan gaji perorangan.\n"
         f"- Kinerja di data test (perusahaan yang belum pernah dilihat model): MAE {usd(m['MAE'])}, "
