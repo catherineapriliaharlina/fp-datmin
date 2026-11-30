@@ -1,0 +1,12 @@
+A,B,dMAE_A_minus_B,ci_lo,ci_hi,A_lebih_baik_signifikan,B_lebih_baik_signifikan
+ridge|Fusi,ridge|Teks,-704.0,-1069.97,-340.99,True,False
+ridge|Fusi,ridge|T,-8148.67,-8980.98,-7341.73,True,False
+ridge|Teks,ridge|T,-7444.67,-8472.83,-6423.74,True,False
+ridge|Teks,ridge|Judul,-2342.63,-3011.25,-1709.89,True,False
+hgb|Fusi,hgb|Teks,-1341.29,-1990.36,-711.96,True,False
+hgb|Fusi,hgb|T,-6833.65,-7633.98,-6071.57,True,False
+hgb|Teks,hgb|T,-5492.36,-6700.18,-4355.65,True,False
+hgb|Teks,hgb|Judul,-3623.2,-4628.53,-2724.58,True,False
+hgb|Fusi,ridge|Fusi,82.68,-380.85,567.81,False,False
+ridge|Fusi,ridge|Fusi tanpa pay_period,-60.1,-301.27,200.21,False,False
+ridge|Fusi,ridge|Fusi tanpa masking,526.12,363.34,710.0,False,True

@@ -1,19 +1,19 @@
 {
- "model": "TF-IDF(judul+deskripsi masked, 20k, 1-2gram) + OneHot tabular -> Ridge(alpha=1), target log1p",
+ "model": "TF-IDF(judul+deskripsi masked, 20k, 1-2gram) + OneHot tabular -> Ridge(alpha=3, dari CV RQ1), target log1p",
  "trained_on": "LinkedIn Job Postings (Kaggle), AS, listed 2024-03-24..2024-04-20",
  "residual_log_quantiles": {
-  "q10": -0.35448110381754105,
-  "q25": -0.18685529717021376,
-  "q75": 0.1715138561058409,
-  "q90": 0.3554670426139728
+  "q10": -0.3451146543479666,
+  "q25": -0.18282279466638052,
+  "q75": 0.1664843693565583,
+  "q90": 0.34908624333960603
  },
  "metrics_test": {
   "n_train": 26986,
   "n_test": 7027,
-  "MAE": 22954,
-  "MdAPE_pct": 18.1,
-  "R2_log": 0.717,
-  "coverage_p10_p90_pct": 80.5,
+  "MAE": 22427,
+  "MdAPE_pct": 17.6,
+  "R2_log": 0.73,
+  "coverage_p10_p90_pct": 81.2,
   "baseline_median_MAE": 43725
  },
  "choices": {

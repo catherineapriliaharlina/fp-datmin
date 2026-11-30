@@ -1,0 +1,22 @@
+{
+ "n": 34013,
+ "n_skill_kamus": 171,
+ "n_skill_diuji": 166,
+ "n_signifikan_fdr5": 77,
+ "n_premi_positif_signifikan": 53,
+ "n_premi_negatif_signifikan": 24,
+ "R2": 0.5799,
+ "R2_adj": 0.5765,
+ "kontrol": [
+  "exp",
+  "state",
+  "industry",
+  "work_type",
+  "pay_period",
+  "company_size"
+ ],
+ "se": "cluster per perusahaan",
+ "min_support": 50,
+ "pct_lowongan_min1_skill": 93.8,
+ "R2_kontrol_saja": 0.4871
+}

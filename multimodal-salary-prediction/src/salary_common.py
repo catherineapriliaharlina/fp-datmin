@@ -158,3 +158,100 @@ def extract_salary(text):
 def company_groups(df: pd.DataFrame) -> pd.Series:
     """Grup untuk split per perusahaan; lowongan tanpa company_id jadi grupnya sendiri."""
     return df["company_id"].fillna(-df["job_id"]).astype("int64")
+
+
+# ---------------------------------------------------------------------------
+# Data, metrik, bootstrap (dipakai skrip RQ1-RQ4)
+# ---------------------------------------------------------------------------
+def project_root():
+    from pathlib import Path
+    return Path(__file__).resolve().parents[1]
+
+
+def load_clean() -> pd.DataFrame:
+    """clean.parquet hasil scripts/build_dataset.py (kolom split & fold sudah beku)."""
+    return pd.read_parquet(project_root() / "data" / "processed" / "clean.parquet")
+
+
+def title_text(title) -> str:
+    """Teks judul saja (untuk ablation 'Judul')."""
+    return clean_text(mask_salary(title or ""))
+
+
+def regression_metrics(y, pred) -> dict:
+    y = np.asarray(y, float)
+    pred = np.clip(np.asarray(pred, float), 1, None)
+    ly, lp = np.log(y), np.log(pred)
+    return {
+        "n": int(len(y)),
+        "MAE": float(np.mean(np.abs(pred - y))),
+        "MedAE": float(np.median(np.abs(pred - y))),
+        "RMSE": float(np.sqrt(np.mean((pred - y) ** 2))),
+        "MdAPE_pct": float(np.median(np.abs(pred / y - 1)) * 100),
+        "R2_log": float(1 - np.sum((ly - lp) ** 2) / np.sum((ly - ly.mean()) ** 2)),
+    }
+
+
+def group_bootstrap(values_by_row: dict, groups, n_boot: int = 2000, seed: int = RANDOM_STATE) -> dict:
+    """Bootstrap per grup (perusahaan) untuk rata-rata beberapa deret sekaligus.
+
+    values_by_row: {nama: array per baris}, mis. error absolut tiap model.
+    Grup di-resample dengan pengembalian; rata-rata dihitung ulang dari jumlah per grup.
+    Return {nama: array n_boot rata-rata bootstrap}.
+    """
+    g = pd.Series(np.asarray(groups))
+    codes, uniq = pd.factorize(g)
+    cnt = np.bincount(codes)
+    sums = {k: np.bincount(codes, weights=np.asarray(v, float)) for k, v in values_by_row.items()}
+    rng = np.random.default_rng(seed)
+    out = {k: np.empty(n_boot) for k in values_by_row}
+    G = len(uniq)
+    for b in range(n_boot):
+        w = np.bincount(rng.integers(0, G, G), minlength=G)
+        n = (w * cnt).sum()
+        for k in values_by_row:
+            out[k][b] = (w * sums[k]).sum() / n
+    return out
+
+
+def ci95(a) -> tuple[float, float]:
+    return float(np.percentile(a, 2.5)), float(np.percentile(a, 97.5))
+
+
+# ---------------------------------------------------------------------------
+# Teks untuk clustering peran (RQ3) dan label cluster di aplikasi
+# ---------------------------------------------------------------------------
+_SENT_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+|•|\s{3,}")
+_EEO_RE = re.compile(
+    r"gender|race|religion|national origin|disabilit|veteran|sexual orientation|equal opportunity|"
+    r"protected|marital|genetic information|ancestry|pregnan|creed", re.I)
+BOILER_MIN = 5
+
+
+def _sentences(desc):
+    desc = desc if isinstance(desc, str) else ""
+    out = []
+    for x in _SENT_SPLIT.split(desc):
+        x = re.sub(r"\s+", " ", x).strip().lower()
+        if len(x) > 25 and len(_EEO_RE.findall(x)) < 2:      # buang kalimat EEO
+            out.append(x)
+    return out
+
+
+def cluster_texts(titles, descs, boiler=None):
+    """Teks clustering: judul x3 + deskripsi tanpa kalimat template & EEO.
+
+    boiler=None -> kalimat template dihitung dari data ini (kalimat identik di >= 5 lowongan).
+    Return (texts, boiler).
+    """
+    from collections import Counter
+    sents = [_sentences(d) for d in descs]
+    if boiler is None:
+        cnt = Counter(x for ss in sents for x in set(ss))
+        boiler = {x for x, c in cnt.items() if c >= BOILER_MIN}
+    texts = []
+    for t, ss in zip(titles, sents):
+        t = t if isinstance(t, str) else ""
+        body = " . ".join(x for x in ss if x not in boiler)
+        texts.append(build_text(f"{t} . {t} . {t}", body))
+    return texts, boiler

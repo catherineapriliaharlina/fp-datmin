@@ -1,0 +1,172 @@
+skill,n_lowongan,diuji
+scikit-learn,24,False
+Kotlin,33,False
+pandas,37,False
+ServSafe,37,False
+Django/Flask,43,False
+Epic (EHR),52,True
+Penetration testing,54,True
+Airflow,62,True
+Mandarin,63,True
+Go (Golang),65,True
+Looker,66,True
+GD&T,70,True
+VBA,72,True
+TensorFlow,73,True
+Spring Boot,74,True
+Prancis,74,True
+Security+,78,True
+SIEM,81,True
+CFA,82,True
+PyTorch,82,True
+Medical coding,82,True
+PHP,86,True
+CCNA,87,True
+Predictive modeling,87,True
+Databricks,94,True
+Scala,97,True
+Ruby,100,True
+Hadoop,102,True
+MATLAB,102,True
+Series 7,107,True
+HubSpot,111,True
+NLP,111,True
+Computer vision,119,True
+SHRM,119,True
+A/B testing,120,True
+CNC,120,True
+Deep learning,122,True
+SolidWorks,123,True
+BCBA,125,True
+ITIL,137,True
+Figma,138,True
+Kafka,141,True
+Revit,142,True
+Snowflake,148,True
+Google Analytics,148,True
+Spark,149,True
+Node.js,151,True
+Phlebotomy,151,True
+TypeScript,156,True
+SAS,162,True
+CISSP,165,True
+Angular,177,True
+Terraform,179,True
+Travel nurse,184,True
+Jenkins,184,True
+REST API,185,True
+ServiceNow,192,True
+SEO,198,True
+NetSuite,198,True
+Big data,200,True
+Lisensi PE,200,True
+CNA,204,True
+R,206,True
+QuickBooks,214,True
+Pengelasan,217,True
+React,218,True
+Bash/Shell,230,True
+Microservices,230,True
+Point of sale,232,True
+ETL,245,True
+Generative AI / LLM,255,True
+Data warehouse,260,True
+LPN,268,True
+Physical therapy,275,True
+Visualisasi data,279,True
+Docker,290,True
+PMP,296,True
+C#,299,True
+ACLS,302,True
+Financial modeling,309,True
+ICU,321,True
+PLC,321,True
+Kubernetes,329,True
+P&L,333,True
+Pajak,339,True
+CDL,345,True
+Cold calling,346,True
+.NET,361,True
+Google Cloud,362,True
+Lean / Six Sigma,380,True
+AutoCAD,388,True
+Adobe Creative,399,True
+Digital marketing,408,True
+Target penjualan (quota),420,True
+C++,421,True
+HVAC,428,True
+Membaca blueprint,436,True
+Kasir / cash handling,438,True
+CI/CD,449,True
+Tableau,450,True
+DevOps,451,True
+HIPAA,452,True
+JavaScript,463,True
+Jira,465,True
+Git,467,True
+Power BI,482,True
+GAAP,519,True
+Rencana strategis,528,True
+HTML/CSS,541,True
+B2B sales,550,True
+Linux,564,True
+EMR/EHR,566,True
+Litigasi,569,True
+MBA,571,True
+Machine learning,579,True
+Accounts payable,599,True
+Security clearance,618,True
+Oracle,624,True
+Java,628,True
+Preventive maintenance,666,True
+Forklift,690,True
+Manajemen inventaris,697,True
+Workday,718,True
+Cybersecurity,739,True
+Azure,747,True
+OSHA,748,True
+SAP,753,True
+Compliance,785,True
+Gelar S3 (PhD),818,True
+Presentasi,831,True
+CPA,851,True
+Quality control,859,True
+Salesforce,873,True
+ERP,879,True
+AWS,879,True
+BLS,950,True
+Forecasting,993,True
+Budgeting,1056,True
+Gelar S2 (master),1104,True
+Supply chain,1131,True
+Payroll,1151,True
+Media sosial,1168,True
+Angkat beban berat,1197,True
+CRM,1201,True
+Statistik,1255,True
+Bilingual / Spanyol,1292,True
+Logistik,1299,True
+Python,1323,True
+SIM / driver's license,1341,True
+Kemampuan analitis,1419,True
+SQL,1421,True
+Registered nurse (RN),1429,True
+Procurement,1510,True
+Agile/Scrum,1690,True
+Manajemen waktu,2060,True
+Komisi,2338,True
+Multitasking,2546,True
+Negosiasi,2654,True
+Troubleshooting,2891,True
+Audit,2946,True
+Project management,3263,True
+Kerja tim,3315,True
+Excel,3767,True
+Microsoft Office,4981,True
+Teliti,5143,True
+Pemecahan masalah,5286,True
+Stakeholder management,5302,True
+Customer service,6083,True
+Komunikasi,8147,True
+Kepemimpinan,8445,True
+Gelar S1 (bachelor),10378,True
