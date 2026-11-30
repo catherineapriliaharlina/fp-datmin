@@ -85,7 +85,7 @@ docs/tugas/*  (panduan anggota)   docs/draf/* (draf bab)   docs/LAPORAN_KERANGKA
   - Inggris (Spearman saja).
 - **Metrik:** MAE, MdAPE, R² log, Spearman, bias median, masing-masing dengan CI bootstrap. Bootstrap per perusahaan untuk LinkedIn, per baris untuk MotherDuck karena tidak ada kolom perusahaan.
 - Uji drift 2025 H1 vs 2026 (CI selisih MdAPE).
-- Presisi ekstraksi gaji dari `rq4_manual_check.csv`. Kolom `benar` diisi usulan pengecekan dari Claude berdasarkan cuplikan teks asli, lalu diverifikasi Rayyan.
+- Presisi ekstraksi gaji dari `config/rq4_manual_labels.csv`: 3 × 100 lowongan dibaca manual (oleh Claude, dari cuplikan teks asli; Rayyan memverifikasi sebagian secara acak). Set A dan B dipakai memperbaiki ekstraktor v1 → v3; set C (baru) menjadi estimasi presisi yang jujur (94%).
 - **Output:** `rq4_table.csv`, `rq4_drift.csv`, `extraction_precision.json`, `fig_rq4.png`.
 
 ### EDA: `notebooks/03_eda.ipynb`
@@ -108,16 +108,16 @@ docs/tugas/*  (panduan anggota)   docs/draf/* (draf bab)   docs/LAPORAN_KERANGKA
 | # | Pekerjaan | Bergantung pada | Status |
 |---|---|---|---|
 | 0 | Dokumen ini | — | ✅ |
-| 1 | Helper bersama (`load_clean`, metrik, bootstrap per grup) | — | ⏳ |
-| 2 | RQ1 skrip → uji `--quick` → jalankan penuh di latar | 1 | ⏳ |
-| 3 | Kamus skill v1 + RQ2 skrip → jalankan | 1 | ⏳ |
-| 4 | RQ3 skrip → jalankan → usulan nama cluster | 1 | ⏳ |
-| 5 | Cuplikan cek manual RQ4 → usulan `benar` → RQ4 skrip → jalankan | 2 (alpha) | ⏳ |
-| 6 | Notebook EDA | — | ⏳ |
-| 7 | Fitur aplikasi 6–8 + uji AppTest + persiapan deploy | 3, 4 | ⏳ |
-| 8 | Panduan anggota (`docs/tugas/`) | 2–4 | ⏳ |
-| 9 | Kerangka laporan + draf semua bab (`docs/draf/`) | 2–6 | ⏳ |
-| 10 | Sinkronisasi RANCANGAN, README, commit lokal | semua | ⏳ |
+| 1 | Helper bersama (`load_clean`, metrik, bootstrap per grup) | — | ✅ |
+| 2 | RQ1 skrip → uji `--quick` → jalankan penuh di latar | 1 | ✅ |
+| 3 | Kamus skill v1 + RQ2 skrip → jalankan | 1 | ✅ |
+| 4 | RQ3 skrip → jalankan → usulan nama cluster | 1 | ✅ |
+| 5 | Cuplikan cek manual RQ4 → usulan `benar` → RQ4 skrip → jalankan | 2 (alpha) | ✅ |
+| 6 | Notebook EDA | — | ✅ |
+| 7 | Fitur aplikasi 6–8 + uji AppTest + persiapan deploy | 3, 4 | ✅ (deploy menunggu login Rayyan) |
+| 8 | Panduan anggota (`docs/tugas/`) | 2–4 | ✅ |
+| 9 | Kerangka laporan + draf semua bab (`docs/draf/`) | 2–6 | ✅ |
+| 10 | Sinkronisasi RANCANGAN, README, commit lokal | semua | ✅ |
 
 Tidak dikerjakan tanpa Rayyan:
 - push ke GitHub;

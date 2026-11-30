@@ -25,37 +25,69 @@ Rancangan lengkap (temuan data, kelemahan & solusi, eksperimen, jadwal, peran): 
 4. Teks = judul + deskripsi saja; skill & industri masuk blok tabular. Nilai kosong → kategori `Unknown`, bukan 0.
 5. Dedup (judul + deskripsi + perusahaan) dan buang label gaji janggal sebelum split.
 
+## Hasil utama (detail: `results/`, pembahasan: `docs/draf/`)
+| RQ | Jawaban singkat |
+|---|---|
+| RQ1 | Fusi paling akurat (Ridge MAE $22.427, MdAPE 17,6%); lebih baik dari teks saja secara signifikan tapi kecil (−$704, CI [−1.070; −341]). Teks menyumbang paling besar (−27% MAE vs tabular). |
+| RQ2 | 77/166 skill signifikan (FDR 5%). Premi positif: litigasi, lisensi PE, PhD, C++, GenAI/LLM, MBA, ML. Negatif: phlebotomy, kasir, customer service. Premi terkontrol ≪ selisih mentah. |
+| RQ3 | 17 cluster peran; gaji sangat berbeda (ε² 0,40); cluster menaikkan R² log-gaji 0,28 → 0,51 di atas senioritas + state. |
+| RQ4 | Error relatif bertahan di lowongan bidang data AS 2025–26 (MdAPE 17,5% vs 18,0%), Spearman 0,74 (Inggris 0,71); drift kecil 2025 H1 → 2026. Presisi ekstraksi gaji 94%. |
+
 ## Cara menjalankan
 ```bash
 pip install -r requirements.txt
 python scripts/build_dataset.py --postings ../archive/postings.csv   # -> data/processed/clean.parquet (34.013 baris)
-python scripts/train_baseline.py                                       # -> models/fusion_ridge.joblib, meta.json, reference.parquet
-python scripts/build_motherduck_test.py                                # RQ4 -> data/processed/test_2025_26.parquet (unduh ~231 MB)
+python scripts/rq1_ablation.py            # RQ1 (±13 menit; --quick untuk versi kecil)  -> results/rq1/
+python scripts/rq2_skills.py              # RQ2 (±8 menit)                                -> results/rq2/
+python scripts/rq2_skills.py --check "Excel"   # cek cuplikan teks satu skill
+python scripts/rq3_clusters.py            # RQ3 (±3 menit)  -> results/rq3/, models/cluster_pipe.joblib, similar_index.npz
+python scripts/build_motherduck_test.py   # data uji RQ4 (unduh ~231 MB) -> data/processed/test_2025_26.parquet
+python scripts/rq4_eval.py                # RQ4 (±4 menit)  -> results/rq4/
+python scripts/train_baseline.py          # model aplikasi (alpha dari RQ1) -> models/
 streamlit run app.py
 ```
+Notebook EDA: `notebooks/03_eda.ipynb` (sudah berisi output).
 
 ## Struktur
 ```
-src/salary_common.py          aturan bersama (pakai ini di semua notebook)
-scripts/build_dataset.py      pembersihan + split beku
-scripts/train_baseline.py     model aplikasi + rentang prediksi
-scripts/build_motherduck_test.py  data uji RQ4
-app.py                        Streamlit
-docs/RANCANGAN.md             rancangan lengkap
-notebooks/                    notebook lama (USANG, lihat di bawah)
-models/                       fusion_ridge.joblib (model aplikasi), salary_multimodal_pipeline.joblib (lama, usang)
+src/salary_common.py      aturan bersama (kolom terlarang, masking, split, metrik, bootstrap, ekstraksi gaji)
+scripts/                  build_dataset, rq1_ablation, rq2_skills, rq3_clusters, build_motherduck_test, rq4_eval, train_baseline
+config/                   skills.csv (kamus skill), cluster_labels.csv (nama cluster), rq4_manual_labels.csv (cek manual gaji)
+results/                  eda/, rq1/, rq2/, rq3/, rq4/  (CSV + PNG kecil, bisa dibuka di GitHub)
+models/                   model aplikasi + model cluster + indeks lowongan serupa
+app.py                    Streamlit (fitur 1–8)
+notebooks/03_eda.ipynb    EDA; notebook 01/02 = lama, USANG
+docs/                     RANCANGAN.md, ARSITEKTUR.md, LAPORAN_KERANGKA.md, tugas/ (panduan anggota), draf/ (draf bab 1–8)
 ```
 
 ## Aplikasi Streamlit
-Fitur wajib: form input (tanpa views/applies) → estimasi gaji + rentang 80% → "kenapa angkanya segini" (kata & atribut yang menaikkan/menurunkan) → posisi di pasar → cek tawaran. Tambahan bila sempat: simulasi skill (RQ2), lowongan serupa, label cluster (RQ3). Batasan tampil di aplikasi: data AS April 2024, USD, perkiraan pasar.
+Fitur:
+1. form input (tanpa views/applies);
+2. estimasi + rentang 80%;
+3. "kenapa angkanya segini";
+4. posisi di pasar;
+5. cek tawaran;
+6. simulasi skill (premi RQ2);
+7. lowongan serupa;
+8. kelompok peran (RQ3).
 
-Model aplikasi saat ini (fusi TF-IDF + tabular, Ridge; test per perusahaan): MAE $22.954, error relatif median 18,1%, R² log 0,717, rentang P10–P90 mencakup 80,5% gaji asli. Baseline median: MAE $43.725.
+Batasan data selalu tampil.
+
+Model aplikasi: fusi TF-IDF + tabular, Ridge alpha 3. Di test: MAE $22.427, MdAPE 17,6%, R² log 0,730, rentang P10–P90 mencakup 81,2% gaji asli.
+
+**Deploy (Streamlit Community Cloud):**
+1. Push repo ke GitHub.
+2. Di share.streamlit.io: *New app* → pilih repo, branch, dan file `multimodal-salary-prediction/app.py`.
+3. Python 3.12+.
+4. `requirements.txt` sudah mengunci versi library yang dipakai melatih model.
+
+Semua file yang dibutuhkan aplikasi (`models/`, `config/`, `results/rq2/`, `results/rq3/`) ada di repo; data besar tidak diperlukan.
 
 ## Status
 | Bagian | Status |
 |---|---|
-| Pembersihan, split beku, model aplikasi, data uji RQ4, Streamlit MVP | ✅ ada skrip & teruji |
-| Notebook EDA, ablation RQ1 + CV + bootstrap, RQ2, RQ3, evaluasi RQ4 + cek manual 100 sampel, fitur Streamlit tambahan, deploy, laporan | ⏳ dikerjakan tim |
+| Pembersihan, split beku, EDA, RQ1, RQ2, RQ3, RQ4 (+ cek manual 3×100), aplikasi fitur 1–8, panduan anggota, draf bab 1–8 | ✅ selesai (skrip + hasil di repo) |
+| Cek kamus skill & nama cluster (Anggota 3), periksa RQ1 (Anggota 2), tulis ulang bab, verifikasi acak cek manual RQ4, deploy, laporan final, PPT | ⏳ |
 
 ## Pembagian kerja (3 orang)
 Versi minimal untuk anggota. Rincian lengkap, jadwal per hari, dan titik serah terima: [docs/RANCANGAN.md bagian 8](docs/RANCANGAN.md#8-pembagian-kerja-3-orang-versi-minimal-untuk-anggota-2026-12-01).
@@ -66,6 +98,6 @@ Versi minimal untuk anggota. Rincian lengkap, jadwal per hari, dan titik serah t
 | **Anggota 2** | RQ1 (modeling) | Baca panduan & `results/rq1/` → setujui/koreksi → tulis ulang bab Metode + RQ1 dengan bahasa sendiri → latihan tanya-jawab | ±4–5 jam |
 | **Anggota 3** | RQ2, RQ3 | Setujui/ganti `config/skills.csv` & `config/cluster_labels.csv` → tulis ulang bab RQ2 + RQ3 → latihan tanya-jawab | ±5–6 jam |
 
-Anggota 2 dan 3 **tidak perlu menjalankan kode**. Hasil (CSV + grafik) ada di `results/`, panduan di `docs/tugas/`, dan draf bab di `docs/draf/`; ketiganya menyusul bersama paket tiap RQ. Cek aturan dosen soal bantuan AI: jika dilarang, draf hanya berupa kerangka poin.
+Anggota 2 dan 3 **tidak perlu menjalankan kode**. Hasil (CSV + grafik) ada di `results/`, panduan di `docs/tugas/`, dan draf bab di `docs/draf/`. Mulai dari panduan masing-masing. Cek aturan dosen soal bantuan AI: jika dilarang, draf hanya berupa kerangka poin.
 
 **Catatan notebook lama** (`notebooks/01_*`, `02_*`): memakai views/applies sebagai fitur, split acak, dan tidak me-masking angka gaji. MAE $21.907 di sana terlalu optimistis; dengan evaluasi yang benar menjadi ±$24.000. Jangan dipakai untuk laporan.

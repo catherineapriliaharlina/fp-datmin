@@ -3,6 +3,8 @@
 Dibuat: 2026-11-30. Basis: repo `fp-datmin` (notebook 01 & 02 milik tim), `catatan_proyek.md`, dan data `fp-datmin/archive/` (Kaggle arshkon, `postings.csv` 123.849 baris × 31 kolom).
 Semua angka di dokumen ini dihitung ulang dari data asli (skrip uji: Ridge + TF-IDF, satu kali split 80/20). Angka ini **uji awal**, belum hasil final.
 
+**Revisi 2026-12-01 (malam): hasil akhir RQ1–RQ4 ada di bagian 9.** Ekstraksi gaji RQ4 diperbaiki dan divalidasi (presisi ±94%); kesimpulan RQ4 berubah dari "error relatif naik 17% → 19%" menjadi "error relatif bertahan ±17,5%". Angka di bagian 4–5 adalah uji awal dan tidak dipakai lagi untuk laporan.
+
 **Revisi 2026-12-01:** pembagian kerja disesuaikan untuk 3 orang, versi minimal untuk anggota (bagian 8).
 
 **Revisi 2026-11-30 (sore):** ditambah **RQ4 — uji generalisasi ke data yang lebih baru dan negara lain** memakai korpus publik MotherDuck `job_postings` (lowongan bidang data, Jan 2025 – Agu 2026). Lihat bagian 5.
@@ -70,7 +72,7 @@ Semua angka di dokumen ini dihitung ulang dari data asli (skrip uji: Ridge + TF-
 4. **Fitur** — T: experience, work type, remote, state, industri, ukuran perusahaan, pay_period. Teks: judul + deskripsi (masked), TF-IDF uni+bigram (opsional: embedding MiniLM 384-dim, dihitung sekali). Skill: flag dari kamus.
 5. **Model** — baseline median; Ridge (teks TF-IDF); HistGradientBoosting / XGBoost (tabular + SVD teks/embedding). Budget tuning sama.
 6. **Evaluasi** — MAE & MedAE (USD), RMSE, R² (log); per kelompok (pay_period, senioritas); bootstrap CI.
-7. **RQ2 & RQ3** — kamus skill 150–300 istilah (+ sub-analisis skill AI/ML), OLS terkontrol, SHAP; KMeans k=8–20 di TF-IDF-SVD/embedding, label cluster dari top term.
+7. **RQ2 & RQ3** — kamus skill 150–300 istilah (+ sub-analisis skill AI/ML), OLS terkontrol (SHAP tidak dipakai: OLS sudah menjawab RQ2 dan lebih mudah dijelaskan); KMeans k=8–20 di TF-IDF-SVD/embedding, label cluster dari top term.
 8. **RQ4 — uji generalisasi** — ekstraksi gaji dari teks MotherDuck (regex + cek manual 100 sampel), filter peran data yang sama di kedua sumber, model teks final (dan teks + state) diuji per periode (2025 H1, 2025 H2, 2026) dan di Inggris. Fusi penuh tidak bisa diuji di sini karena MotherDuck hanya punya judul, lokasi, deskripsi.
 9. **Aplikasi Streamlit** — input: judul, deskripsi, senioritas, work type, state, remote, industri, ukuran perusahaan → estimasi gaji + rentang (quantile), skill yang menaikkan prediksi. **Tanpa views/applies.**
 
@@ -97,7 +99,7 @@ Kelompok 3 orang → lihat **bagian 8**, versi minimal untuk anggota (Rayyan: pe
 |---|---|---|
 | Hari 1–3 | Pembersihan, EDA, split dibekukan; data uji 2025–26 (ekstraksi gaji + cek manual) | `clean.parquet`, `splits.parquet`, `test_2025_26.parquet`, notebook EDA |
 | Hari 4–7 | Ablation T / Teks / Fusi × Ridge, HGB; tuning; kamus skill v1 | Tabel CV |
-| Hari 8–10 | Test + bootstrap; RQ2 (OLS + SHAP); RQ3 (KMeans); RQ4 (uji 2025–26 & Inggris) | Tabel final, grafik |
+| Hari 8–10 | Test + bootstrap; RQ2 (OLS terkontrol); RQ3 (KMeans); RQ4 (uji 2025–26 & Inggris) | Tabel final, grafik |
 | Hari 11–14 | Streamlit, laporan, slide, buffer | App, laporan, repo |
 
 ### Risiko tersisa
@@ -122,9 +124,11 @@ Kelompok 3 orang → lihat **bagian 8**, versi minimal untuk anggota (Rayyan: pe
 3. Filter: AS + USD + $15k–$500k → **29.320 lowongan (59% lowongan AS)**; 88% tahunan, 12% per jam. Inggris + GBP: 6.086.
 4. Filter peran data yang sama di kedua sumber (regex judul: data, analyst, analytics, scientist, ML, AI, BI, …): MotherDuck AS 28.442; LinkedIn 2024 2.576 (test: 559).
 5. Angka gaji di teks **di-masking** dengan fungsi yang sama seperti data latih (labelnya berasal dari teks itu sendiri, jadi ini wajib).
-6. **Belum dilakukan:** cek manual 100 sampel (`rq4_manual_check_sample.csv` sudah disiapkan di skrip uji) untuk mengukur presisi ekstraksi.
+6. **Sudah dilakukan (2026-12-01):** cek manual 3 × 100 sampel → ekstraktor diperbaiki v1 → v3; presisi v3 di sampel baru 94%. Lihat bagian 9.
 
 ### Hasil uji awal (Ridge + TF-IDF judul+deskripsi masked, dilatih di LinkedIn 2024 split per perusahaan)
+
+> **Usang.** Tabel ini memakai ekstraktor gaji v1 yang sering hanya mengambil batas bawah rentang. Hasil akhir: bagian 9.
 
 | Data uji | n | MAE (USD) | MdAPE | R² (log) | Spearman ρ | Bias median |
 |---|---|---|---|---|---|---|
@@ -185,18 +189,28 @@ RQ1 → input teks + tabular (fusi) · RQ2 → simulasi skill · RQ3 → label c
 
 ## 7. Implementasi di repo (`fp-datmin/multimodal-salary-prediction/`)
 
+Arsitektur & urutan kerja: `docs/ARSITEKTUR.md`. Status per 2026-12-01:
+
 | File | Isi | Status |
 |---|---|---|
-| `src/salary_common.py` | Aturan bersama: kolom terlarang, masking gaji, teks = judul + deskripsi, parse state, ekstraksi gaji dari teks, filter peran data, grup perusahaan | Selesai |
-| `scripts/build_dataset.py` | Tahap 1–3: pembersihan, join, fitur dasar, split beku (test 20% per perusahaan + GroupKFold 5) → `data/processed/clean.parquet` | Selesai, teruji |
-| `scripts/build_motherduck_test.py` | RQ4: unduh MotherDuck, ekstraksi gaji, filter → `test_2025_26.parquet` + `rq4_manual_check.csv` | Selesai, teruji |
-| `scripts/train_baseline.py` | Model aplikasi + rentang prediksi → `models/fusion_ridge.joblib`, `meta.json`, `reference.parquet` | Selesai, teruji |
-| `app.py` | Streamlit MVP fitur 1–5 | Selesai, teruji lokal |
-| `docs/RANCANGAN.md` | Salinan dokumen ini | — |
-| `notebooks/01_*`, `02_*` | Notebook lama tim | **Usang**: views/applies, split acak, tanpa masking → angka di dalamnya tidak dipakai |
-| `models/salary_multimodal_pipeline.joblib` | Model lama tim | **Usang** (butuh views/applies) |
+| `src/salary_common.py` | Aturan bersama: kolom terlarang, masking, split, metrik, bootstrap per grup, ekstraksi gaji v3, teks clustering | Selesai |
+| `scripts/build_dataset.py` | Pembersihan + split beku → `clean.parquet` (34.013) | Selesai, teruji |
+| `scripts/rq1_ablation.py` | RQ1: 4 set fitur × Ridge/HGB, CV GroupKFold, test, bootstrap → `results/rq1/` | Selesai, dijalankan penuh |
+| `scripts/rq2_skills.py` + `config/skills.csv` | RQ2: kamus 171 skill, OLS terkontrol, SE cluster, FDR → `results/rq2/` | Selesai; kamus menunggu cek Anggota 3 |
+| `scripts/rq3_clusters.py` + `config/cluster_labels.csv` | RQ3: KMeans k=17 tanpa kalimat template/EEO, Kruskal–Wallis → `results/rq3/`, model cluster untuk app | Selesai; nama menunggu cek Anggota 3 |
+| `scripts/build_motherduck_test.py` | RQ4: data uji 2025–26, ekstraksi gaji v3 | Selesai |
+| `scripts/rq4_eval.py` + `config/rq4_manual_labels.csv` | RQ4: evaluasi + drift + presisi ekstraksi (3×100 sampel dicek) → `results/rq4/` | Selesai; Rayyan verifikasi acak sampel cek manual |
+| `notebooks/03_eda.ipynb` | EDA lengkap + bias seleksi → `results/eda/` | Selesai |
+| `scripts/train_baseline.py` | Model aplikasi (alpha dari RQ1) → `models/` | Selesai (MAE 22.427) |
+| `app.py` | Streamlit fitur 1–8, versi library dikunci | Selesai, teruji AppTest; **deploy menunggu login Rayyan** |
+| `docs/tugas/ANGGOTA_2_RQ1.md`, `ANGGOTA_3_RQ2_RQ3.md` | Panduan anggota + latihan tanya-jawab | Selesai |
+| `docs/LAPORAN_KERANGKA.md`, `docs/draf/bab1–bab8` | Kerangka laporan + draf semua bab | Selesai (draf) |
+| `notebooks/01_*`, `02_*`, `models/salary_multimodal_pipeline.joblib` | Notebook & model lama tim | **Usang** (views/applies, split acak, tanpa masking) |
 
-**Masih TODO** (pembagian di bagian 8): notebook EDA, paket RQ1/RQ2/RQ3, evaluasi RQ4 + cek manual 100 sampel, fitur Streamlit 6–8 & deploy (Rayyan) + usulan skill, nama cluster & draf bab · periksa + tulis ulang bab Metode/RQ1 (Anggota 2) · setujui skill & nama cluster + tulis ulang bab RQ2/RQ3 (Anggota 3).
+**Masih TODO:**
+- Anggota 2: periksa hasil RQ1 + tulis ulang bab 3–4.
+- Anggota 3: cek kamus skill & nama cluster + tulis ulang bab 5.
+- Rayyan: verifikasi acak cek manual RQ4, deploy, satukan laporan, perbarui PPT (nama anggota, slide peran, angka RQ4 baru), push ke GitHub.
 
 ## 8. Pembagian kerja 3 orang, versi minimal untuk anggota (2026-12-01)
 
@@ -296,3 +310,57 @@ Tidak menambah beban anggota; memotong pekerjaan Rayyan:
 1. Uji Inggris di RQ4.
 2. Model HGB di RQ1 (Ridge saja sudah cukup menjawab RQ1).
 3. Fitur aplikasi 7 (lowongan serupa).
+
+## 9. Hasil akhir (2026-12-01)
+
+Semua angka dari `fp-datmin/multimodal-salary-prediction/results/`. Rincian dan pembahasan: `docs/draf/bab4–bab6`.
+
+### RQ1 — fusi vs teks vs tabular (test 7.027 lowongan, perusahaan belum pernah dilihat)
+| Set fitur | Ridge MAE | Ridge MdAPE | HGB MAE |
+|---|---|---|---|
+| Baseline median | 43.725 | 41,3% | — |
+| Tabular | 30.575 | 26,0% | 29.343 |
+| Judul | 25.473 | 20,0% | 27.474 |
+| Judul + deskripsi | 23.131 | 18,1% | 23.851 |
+| **Fusi** | **22.427** | **17,6%** | **22.509** |
+
+- Fusi − teks:
+  - Ridge −$704, CI 95% [−1.070; −341];
+  - HGB −$1.341, [−1.990; −712];
+  - signifikan di kedua model, tetapi kecil.
+- Teks − tabular: −$7.445, sumbangan terbesar.
+- Tanpa masking: MAE $21.901 (lebih "baik" $526 karena bocor) → masking terbukti diperlukan.
+- pay_period tidak menambah akurasi bila teks sudah ada.
+
+### RQ2 — premi skill terkontrol
+- 166 skill diuji, **77 signifikan** (FDR 5%): 53 positif, 24 negatif.
+- R² log-gaji: 0,487 → 0,580 dengan skill.
+- **Positif tertinggi:**
+  - litigasi +24,5%, lisensi PE +20,1%, PhD +19,5%;
+  - C++ +16,3%, GenAI/LLM +15,1%, MBA +14,3%, machine learning +12,1%.
+- **Negatif:** phlebotomy −21,8%, kasir −16,6%, customer service −13,9%, forklift −10,0%.
+- **Bidang data:** Python +7,3%, SQL +3,7%, AWS +7,9%; Tableau/Power BI tidak signifikan.
+- **Premi terkontrol ≪ selisih mentah** (machine learning +12% vs +101%).
+
+### RQ3 — cluster peran
+- **17 cluster** setelah kalimat template & EEO dibuang. Silhouette 0,076.
+- Kruskal–Wallis H = 13.779, **ε² = 0,40**.
+- R² log-gaji senioritas + state 0,282 → ditambah cluster 0,512.
+- **Median:**
+  - tertinggi: bisnis/analitik/produk $137.500, software/IT $135.200;
+  - terendah: ritel $42.640, gudang $44.408.
+
+### RQ4 — generalisasi (model teks, lowongan bidang data)
+| Data uji | n | MdAPE | Spearman | Bias median | Median gaji |
+|---|---|---|---|---|---|
+| LinkedIn 2024 test, peran data | 557 | 18,0% | 0,757 | +0,5% | $105.000 |
+| MotherDuck AS 2025–26 | 29.928 | **17,5%** | **0,737** | −0,4% | $142.000 |
+| · 2025 H1 / H2 / 2026 | 8.746 / 9.073 / 12.109 | 17,4 / 17,2 / 17,8% | 0,741 / 0,750 / 0,726 | −1,8 / −0,6 / +0,6% | — |
+| MotherDuck Inggris (GBP) | 7.113 | — | 0,707 | — | £65.000 |
+
+- **Error relatif bertahan**: selisih LinkedIn → MotherDuck tidak signifikan. MAE dolar naik karena gaji di data uji lebih tinggi.
+- **Drift kecil tapi signifikan** dari 2025 H1 ke 2026: bias +2,3 poin [1,4; 3,1], Spearman −0,016.
+- **Presisi ekstraksi gaji** (cek manual): v1 86% → v2 90% (sampel baru) → **v3 94%** (sampel baru). Label v1 yang bias ke batas bawah adalah penyebab "penurunan 17% → 19%" di uji awal.
+
+### Model aplikasi
+Fusi Ridge alpha 3: MAE $22.427, MdAPE 17,6%, R² log 0,730, rentang P10–P90 mencakup 81,2% gaji asli di test.
