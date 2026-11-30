@@ -58,14 +58,14 @@ Model aplikasi saat ini (fusi TF-IDF + tabular, Ridge; test per perusahaan): MAE
 | Notebook EDA, ablation RQ1 + CV + bootstrap, RQ2, RQ3, evaluasi RQ4 + cek manual 100 sampel, fitur Streamlit tambahan, deploy, laporan | ⏳ dikerjakan tim |
 
 ## Pembagian kerja (3 orang)
-Rincian lengkap, jadwal per hari, dan titik serah terima: [docs/RANCANGAN.md bagian 8](docs/RANCANGAN.md#8-pembagian-kerja-3-orang-versi-diringankan-2026-12-01).
+Versi minimal untuk anggota. Rincian lengkap, jadwal per hari, dan titik serah terima: [docs/RANCANGAN.md bagian 8](docs/RANCANGAN.md#8-pembagian-kerja-3-orang-versi-minimal-untuk-anggota-2026-12-01).
 
-| Anggota | Pegang | Yang perlu dikerjakan |
-|---|---|---|
-| **Rayyan** | Persiapan, data, RQ4, integrasi | Skrip & hasil semua RQ (komputasi berat), EDA, cek manual RQ4, fitur aplikasi 6–8 + deploy, satukan laporan |
-| **Anggota 2** | RQ1 (modeling) | Baca & periksa hasil di `results/rq1/`, tafsirkan, tulis bab Metode + RQ1 |
-| **Anggota 3** | RQ2, RQ3, isi aplikasi | Rapikan `config/skills.csv`, beri nama cluster di `config/cluster_labels.csv`, tulis bab RQ2 + RQ3, tinjau teks aplikasi |
+| Anggota | Pegang | Yang perlu dikerjakan | Beban |
+|---|---|---|---|
+| **Rayyan** | Persiapan, data, RQ4, integrasi | Skrip & hasil semua RQ, EDA, cek manual RQ4, usulan skill & nama cluster, draf semua bab, aplikasi + deploy, satukan laporan | ±30–35 jam |
+| **Anggota 2** | RQ1 (modeling) | Baca panduan & `results/rq1/` → setujui/koreksi → tulis ulang bab Metode + RQ1 dengan bahasa sendiri → latihan tanya-jawab | ±4–5 jam |
+| **Anggota 3** | RQ2, RQ3 | Setujui/ganti `config/skills.csv` & `config/cluster_labels.csv` → tulis ulang bab RQ2 + RQ3 → latihan tanya-jawab | ±5–6 jam |
 
-Anggota 2 dan 3 **tidak wajib menjalankan kode**: hasil (CSV + grafik) disimpan di `results/`, panduan tiap orang ada di `docs/tugas/` (menyusul bersama paket tugasnya).
+Anggota 2 dan 3 **tidak perlu menjalankan kode**. Hasil (CSV + grafik) ada di `results/`, panduan di `docs/tugas/`, dan draf bab di `docs/draf/`; ketiganya menyusul bersama paket tiap RQ. Cek aturan dosen soal bantuan AI: jika dilarang, draf hanya berupa kerangka poin.
 
 **Catatan notebook lama** (`notebooks/01_*`, `02_*`): memakai views/applies sebagai fitur, split acak, dan tidak me-masking angka gaji. MAE $21.907 di sana terlalu optimistis; dengan evaluasi yang benar menjadi ±$24.000. Jangan dipakai untuk laporan.
