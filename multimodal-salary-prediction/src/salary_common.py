@@ -117,8 +117,17 @@ def parse_country(location) -> str:
 # ---------------------------------------------------------------------------
 _NUM = r"(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*([kK])?"
 _CUR = r"(\$|£|€|USD|GBP|EUR)"
-_RANGE = re.compile(_CUR + r"\s?" + _NUM + r"(?:\s*(?:-|–|—|to)\s*" + _CUR + r"?\s?" + _NUM + r")?", re.I)
-_NOT_SALARY = re.compile(r"\s*(m\b|mm\b|b\b|bn\b|million|billion|trillion|\+)")
+# Akhiran setelah batas bawah ("/year", " USD", " per year") dan pemisah rentang ("-", "--", "to", "and").
+# v1 tidak mengenali ini sehingga sering hanya mengambil batas bawah (cek manual 100 sampel: 86% benar).
+_GAP = r"(?:\s*(?:USD|GBP|EUR|/\s*(?:year|yr|annum|hour|hr)|per (?:year|annum|hour)|annually|a year|\((?:min|minimum)\)))?"
+_SEP = r"\s*(?:--|-|–|—|up to|to|and)\s*"
+_RANGE = re.compile(_CUR + r"\s?" + _NUM + r"(?:" + _GAP + _SEP + r"(?:USD|GBP|EUR)?\s*" + _CUR + r"?\s?" + _NUM + r")?", re.I)
+_NOT_SALARY = re.compile(r"\s*(?:m\b|mm\b|b\b|bn\b|million|billion|trillion)")
+# "$20K bonus", "$10K housing stipend": tunjangan, bukan gaji
+_PERK = re.compile(r"\s*(?:[a-z\-]+\s)?(?:bonus|stipend|reimburs|allowance|relocation|credit)")
+# "Min $80K - Max $90K", "Minimum: $82,000 ... Maximum: $124,000" (v3)
+_MINMAX = re.compile(r"\bmin(?:imum)?\b[^$£€\n]{0,25}?" + _CUR + r"\s?" + _NUM + r"[\s\S]{0,80}?\bmax(?:imum)?\b[^$£€\n]{0,25}?"
+                     + _CUR + r"\s?" + _NUM, re.I)
 
 
 def _num(n, k):
@@ -131,17 +140,24 @@ def extract_salary(text):
 
     Return (currency, period, annual_value) atau (None, None, nan).
     Per jam hanya jika ada kata hour/hr (x2.080); per bulan x12; tahunan jika >= 15.000.
-    Angka yang diikuti million/billion/M/B/+ dibuang.
+    Angka yang diikuti million/billion/M/B/+ atau kata bonus/stipend dibuang.
+    Versi: v1 (cek manual 86%) -> v2 pemisah rentang (90% di sampel baru) -> v3 format min/max, akhiran K,
+    "up to", tunjangan (lihat config/rq4_manual_labels.csv).
     """
     text = text or ""
-    for m in _RANGE.finditer(text):
+    cands = sorted(list(_RANGE.finditer(text)) + list(_MINMAX.finditer(text)), key=lambda m: m.start())
+    for m in cands:
         cur = {"$": "USD", "£": "GBP", "€": "EUR"}.get(m.group(1).upper(), m.group(1).upper())
         lo = _num(m.group(2), m.group(3))
         hi = _num(m.group(5), m.group(6)) if m.group(5) else lo
+        if m.group(5) and m.group(6) and not m.group(3) and lo < 1000:    # "$110-130K"
+            lo *= 1000
         if hi < lo:
             continue
         ctx = text[m.end():m.end() + 40].lower()
-        if _NOT_SALARY.match(ctx):
+        # "+" tepat menempel di angka ("$5M+", "$100k+") = bukan gaji; "$225,000 + bonus" tetap gaji
+        plus_adjacent = ctx.startswith("+") and not m.group(0)[-1].isspace()
+        if plus_adjacent or _NOT_SALARY.match(ctx) or _PERK.match(ctx):
             continue
         if re.search(r"per\s*hour|/\s*h(ou)?r|hourly|an hour", ctx) and 7 <= hi <= 300:
             return cur, "HOURLY", (lo + hi) / 2 * HOURS_PER_YEAR
