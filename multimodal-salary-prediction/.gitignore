@@ -1,0 +1,5 @@
+# data besar / turunan (dibangun ulang dengan scripts/)
+data/processed/*.parquet
+data/processed/rq4_manual_check.csv
+data/external/
+__pycache__/
