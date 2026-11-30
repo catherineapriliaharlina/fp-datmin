@@ -1,0 +1,47 @@
+{
+ "n_train": 26986,
+ "n_test": 7027,
+ "best_params": {
+  "hgb|Fusi": {
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 63
+  },
+  "hgb|Judul": {
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 63
+  },
+  "hgb|T": {
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 31
+  },
+  "hgb|Teks": {
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 63
+  },
+  "ridge|Fusi": {
+   "alpha": 3.0
+  },
+  "ridge|Judul": {
+   "alpha": 1.0
+  },
+  "ridge|T": {
+   "alpha": 10.0
+  },
+  "ridge|Teks": {
+   "alpha": 3.0
+  }
+ },
+ "test_MAE": {
+  "Baseline median": 43725,
+  "ridge|T": 30575,
+  "ridge|Judul": 25473,
+  "ridge|Teks": 23131,
+  "ridge|Fusi": 22427,
+  "hgb|T": 29343,
+  "hgb|Judul": 27474,
+  "hgb|Teks": 23851,
+  "hgb|Fusi": 22509,
+  "ridge|Fusi tanpa pay_period": 22487,
+  "ridge|Fusi tanpa masking": 21901
+ }
+}

@@ -3,3 +3,4 @@ data/processed/*.parquet
 data/processed/rq4_manual_check.csv
 data/external/
 __pycache__/
+results/rq1_quick/

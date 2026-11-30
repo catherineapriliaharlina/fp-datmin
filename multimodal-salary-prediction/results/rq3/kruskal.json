@@ -1,0 +1,21 @@
+{
+ "k": 17,
+ "kalimat_template_dibuang": 16947,
+ "silhouette": 0.0762,
+ "svd_variance_explained": 0.163,
+ "kruskal_H": 13779.0,
+ "p_value": 0.0,
+ "epsilon2": 0.4048,
+ "R2_log_gaji_senioritas_state": 0.2819,
+ "R2_log_gaji_senioritas_state_cluster": 0.512,
+ "median_tertinggi": {
+  "cluster": 2,
+  "nama": "Bisnis, analitik & produk",
+  "median": 137500
+ },
+ "median_terendah": {
+  "cluster": 3,
+  "nama": "Ritel, toko & perhotelan",
+  "median": 42640
+ }
+}

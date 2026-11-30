@@ -1,0 +1,30 @@
+{
+ "hgb|Fusi": {
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 63
+ },
+ "hgb|Judul": {
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 63
+ },
+ "hgb|T": {
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 31
+ },
+ "hgb|Teks": {
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 63
+ },
+ "ridge|Fusi": {
+  "alpha": 3.0
+ },
+ "ridge|Judul": {
+  "alpha": 1.0
+ },
+ "ridge|T": {
+  "alpha": 10.0
+ },
+ "ridge|Teks": {
+  "alpha": 3.0
+ }
+}

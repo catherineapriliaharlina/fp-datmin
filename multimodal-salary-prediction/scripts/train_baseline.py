@@ -33,6 +33,18 @@ sys.path.insert(0, str(ROOT / "src"))
 from salary_common import TABULAR_CAT, TARGET, TEXT_COL  # noqa: E402
 
 
+def best_alpha() -> float:
+    """Alpha Ridge terbaik untuk set Fusi dari hasil CV RQ1 (fallback 1.0)."""
+    p = ROOT / "results" / "rq1" / "best_params.json"
+    try:
+        return float(json.loads(p.read_text())["ridge|Fusi"]["alpha"])
+    except Exception:
+        return 1.0
+
+
+ALPHA = best_alpha()
+
+
 def make_pipeline() -> Pipeline:
     pre = ColumnTransformer([
         ("text", TfidfVectorizer(max_features=20000, ngram_range=(1, 2), min_df=3, sublinear_tf=True,
@@ -40,7 +52,7 @@ def make_pipeline() -> Pipeline:
         ("tab", OneHotEncoder(handle_unknown="ignore", min_frequency=20), TABULAR_CAT),
     ])
     return Pipeline([("pre", pre), ("model", TransformedTargetRegressor(
-        regressor=Ridge(alpha=1.0), func=np.log1p, inverse_func=np.expm1))])
+        regressor=Ridge(alpha=ALPHA), func=np.log1p, inverse_func=np.expm1))])
 
 
 def main():
@@ -71,7 +83,7 @@ def main():
     choices = {c: sorted(df[c].astype(str).unique().tolist()) for c in TABULAR_CAT}
     choices["industry_top"] = df.industry.value_counts().head(60).index.tolist()
     meta = {
-        "model": "TF-IDF(judul+deskripsi masked, 20k, 1-2gram) + OneHot tabular -> Ridge(alpha=1), target log1p",
+        "model": f"TF-IDF(judul+deskripsi masked, 20k, 1-2gram) + OneHot tabular -> Ridge(alpha={ALPHA:g}, dari CV RQ1), target log1p",
         "trained_on": "LinkedIn Job Postings (Kaggle), AS, listed 2024-03-24..2024-04-20",
         "residual_log_quantiles": q, "metrics_test": metrics, "choices": choices,
         "rq4_note": "Uji awal RQ4: pada lowongan bidang data AS 2025-26 error relatif ~19% (vs ~17% di 2024), "
