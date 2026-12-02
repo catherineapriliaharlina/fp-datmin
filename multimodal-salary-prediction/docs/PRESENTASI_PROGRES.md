@@ -341,7 +341,7 @@ Contoh: "Senior Data Analyst" (SQL, Python, Tableau) → estimasi $141.449, rent
 
 **Dataset**
 1. arshkon, "LinkedIn Job Postings (2023–2024)," Kaggle, 2024. [Online]. Available: https://www.kaggle.com/datasets/arshkon/linkedin-job-postings
-2. MotherDuck, "job_postings" sample dataset (parquet), 2025–2026. [Online]. Available: https://us.data.motherduck.com/job_postings/
+2. MotherDuck, "Job Postings" sample dataset, 2025–2026. [Online]. Available: https://motherduck.com/docs/getting-started/sample-data-queries/job-postings/
 
 **IEEE**
 
