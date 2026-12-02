@@ -1,4 +1,4 @@
-# Bab 3 — Metodologi (DRAF, pemilik: Anggota 2)
+# Bab 3 — Metodologi (DRAF, pemilik: Catherine & Fauzan)
 
 > Tulis ulang dengan bahasamu sendiri. Penjelasan "kenapa" untuk tiap keputusan ada di `docs/tugas/ANGGOTA_2_RQ1.md` bagian B.
 

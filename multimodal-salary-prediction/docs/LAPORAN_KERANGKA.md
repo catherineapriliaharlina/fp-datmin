@@ -1,19 +1,19 @@
 # Kerangka Laporan
 
-Draf tiap bab ada di `docs/draf/`. Pemilik bab **menulis ulang dengan bahasanya sendiri**; Rayyan menyatukan dan menyamakan format.
+Draf tiap bab ada di `docs/draf/`. Pemilik bab **menulis ulang dengan bahasanya sendiri**, lalu semua bab disatukan dan formatnya disamakan.
 Jika dosen melarang bantuan AI dalam penulisan, pakai draf hanya sebagai daftar poin dan tulis kalimatnya sendiri.
 
 | Bab | Judul | Pemilik | Draf | Tabel/grafik |
 |---|---|---|---|---|
-| 1 | Pendahuluan (latar, rumusan masalah RQ1–RQ4, tujuan, manfaat, batasan) + tinjauan pustaka | Rayyan | `bab1_pendahuluan.md` | — |
+| 1 | Pendahuluan (latar, rumusan masalah RQ1–RQ4, tujuan, manfaat, batasan) + tinjauan pustaka | Bersama | `bab1_pendahuluan.md` | — |
 | 2 | Data & pembersihan (sumber, alur pembersihan, EDA, data uji RQ4) | Rayyan | `bab2_data.md` | Tabel alur data; `results/eda/fig_sebaran_gaji.png`, `fig_gaji_senioritas.png`, `fig_gaji_state.png`; tabel bias seleksi (notebook 03) |
-| 3 | Metodologi (aturan anti-kebocoran, split, fitur, model, evaluasi) | Anggota 2 | `bab3_metode.md` | Diagram alur (opsional) |
-| 4 | Hasil RQ1: ablation teks vs tabular vs fusi | Anggota 2 | `bab4_rq1.md` | `results/rq1/fig_ablation.png`; tabel `test_table.csv`, `bootstrap_delta.csv`, `per_group.csv` |
-| 5 | Hasil RQ2 & RQ3: premi skill & cluster peran | Anggota 3 | `bab5_rq2_rq3.md` | `results/rq2/fig_top_skill.png`, `results/rq3/fig_cluster_box.png`; tabel premi & cluster |
+| 3 | Metodologi (aturan anti-kebocoran, split, fitur, model, evaluasi) | Catherine & Fauzan | `bab3_metode.md` | Diagram alur (opsional) |
+| 4 | Hasil RQ1: ablation teks vs tabular vs fusi | Catherine & Fauzan | `bab4_rq1.md` | `results/rq1/fig_ablation.png`; tabel `test_table.csv`, `bootstrap_delta.csv`, `per_group.csv` |
+| 5 | Hasil RQ2 & RQ3: premi skill & cluster peran | Catherine & Fauzan | `bab5_rq2_rq3.md` | `results/rq2/fig_top_skill.png`, `results/rq3/fig_cluster_box.png`; tabel premi & cluster |
 | 6 | Hasil RQ4: uji generalisasi 2025–2026 & Inggris | Rayyan | `bab6_rq4.md` | `results/rq4/fig_rq4.png`; tabel `rq4_table.csv`, `rq4_drift.csv`; presisi ekstraksi |
 | 7 | Aplikasi Streamlit | Rayyan | `bab7_aplikasi.md` | Tangkapan layar aplikasi |
-| 8 | Kesimpulan, keterbatasan, saran | Rayyan | `bab8_kesimpulan.md` | — |
-| — | Daftar pustaka | Rayyan | `../../referensi.bib` (di folder proyek) | — |
+| 8 | Kesimpulan, keterbatasan, saran | Bersama | `bab8_kesimpulan.md` | — |
+| — | Daftar pustaka | Bersama | `docs/PRESENTASI_PROGRES.md` poin 11 | — |
 
 ## Aturan penulisan
 - **Angka** selalu dari `results/` (jangan diketik ulang dari ingatan). Format Indonesia: 22.427; 17,6%.
@@ -28,10 +28,5 @@ Jika dosen melarang bantuan AI dalam penulisan, pakai draf hanya sebagai daftar 
   - konversi per jam × 2.080;
   - label RQ4 dari ekstraksi teks (presisi ±94%).
 
-## Pembagian presentasi (±12–15 menit)
-| Bagian | Pembicara | Slide |
-|---|---|---|
-| Latar, data, kelemahan rancangan lama | Rayyan | 1–6 |
-| Metode + hasil RQ1 | Anggota 2 | 7–11 |
-| Hasil RQ2 + RQ3 | Anggota 3 | 12 (+ slide hasil baru) |
-| RQ4, demo aplikasi, penutup | Rayyan | 13–15 |
+## Presentasi
+Pembagian pembicara disepakati bersama sebelum presentasi. Setiap anggota membawakan bagian yang ia pegang dan siap menjawab pertanyaan tentang bagian itu.

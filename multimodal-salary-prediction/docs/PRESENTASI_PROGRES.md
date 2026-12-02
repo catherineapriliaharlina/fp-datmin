@@ -29,9 +29,9 @@ Kalau ditanya soal hal teknis yang tidak ada di file ini, jawab: "detailnya ada 
 
 | Anggota | Tugas |
 |---|---|
-| **Rayyan** | Data & pembersihan, EDA, skrip RQ1–RQ4, evaluasi RQ4 + cek manual label, aplikasi Streamlit, integrasi laporan |
-| **Catherine & Fauzan** | Pemeriksaan & penulisan **RQ1** (metode + ablation teks vs tabular) dan **RQ2 + RQ3** (premi skill, cluster peran): cek hasil, setujui kamus skill & nama cluster, tulis bab, presentasi |
-| Semua | Laporan akhir, presentasi, latihan tanya-jawab |
+| **Catherine & Fauzan** | **RQ1** (metodologi & ablation teks vs tabular vs fusi), **RQ2** (premi skill), **RQ3** (cluster peran): analisis & validasi hasil, kurasi kamus skill & nama cluster |
+| **Rayyan** | Data & preprocessing, EDA, **RQ4** (uji generalisasi 2025–2026), aplikasi Streamlit |
+| Bersama | Studi literatur, laporan, presentasi |
 
 Catatan bicara: "Proyek awal tim dimulai dari notebook prediksi gaji (25 Nov). Sejak itu rancangannya kami sempurnakan dan dipecah menjadi 4 pertanyaan penelitian."
 
@@ -321,7 +321,7 @@ Contoh: "Senior Data Analyst" (SQL, Python, Tableau) → estimasi $141.449, rent
 | Status | Pekerjaan |
 |---|---|
 | ✅ **Selesai** | Pembersihan data & split beku · EDA · RQ1 ablation · RQ2 premi skill · RQ3 cluster · RQ4 uji 2025–2026 + cek manual label · aplikasi Streamlit fitur 1–8 (lokal) · draf bab 1–8 · semua di repo |
-| ⏳ **Sedang dikerjakan** | Pemeriksaan kamus skill & nama cluster · pemeriksaan hasil RQ1 · penulisan ulang bab oleh tiap pemilik · verifikasi isi paper referensi |
+| ⏳ **Sedang dikerjakan** | Validasi kamus skill & nama cluster · validasi hasil RQ1 · penulisan bab laporan · pendalaman isi paper referensi |
 | 🎯 **Target berikutnya** | Deploy aplikasi ke Streamlit Community Cloud · laporan akhir · presentasi final · (opsional) uji embedding kalimat (MiniLM) sebagai pengganti TF-IDF |
 
 **Timeline (menyesuaikan tenggat final dari dosen):**
@@ -331,7 +331,7 @@ Contoh: "Senior Data Analyst" (SQL, Python, Tableau) → estimasi $141.449, rent
 | 1 Des | ✅ Semua hasil RQ1–RQ4, aplikasi, draf bab |
 | 2 Des | ✅ Presentasi progres (hari ini) |
 | 3–5 Des | Cek & setujui kamus skill, nama cluster, hasil RQ1; jalankan ulang bila ada koreksi |
-| 6–8 Des | Tulis ulang bab oleh tiap pemilik |
+| 6–8 Des | Penulisan bab laporan |
 | 9–11 Des | Satukan laporan, deploy aplikasi, slide final |
 | 12–14 Des | Cadangan waktu + latihan presentasi & tanya-jawab |
 

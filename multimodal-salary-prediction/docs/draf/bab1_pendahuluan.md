@@ -1,4 +1,4 @@
-# Bab 1 — Pendahuluan (DRAF, pemilik: Rayyan)
+# Bab 1 — Pendahuluan (DRAF, pemilik: bersama)
 
 ## 1.1 Latar belakang
 - **Masalahnya:** gaji adalah informasi yang paling dicari pencari kerja, tetapi tidak selalu dicantumkan. Di dataset LinkedIn Job Postings (Kaggle, 123.849 lowongan AS, Maret–April 2024), hanya **29%** lowongan menyebut gaji. Pencari kerja jadi sulit menilai apakah sebuah lowongan atau tawaran wajar; perusahaan juga perlu patokan saat menyusun rentang gaji, terutama di state yang mewajibkan transparansi gaji.

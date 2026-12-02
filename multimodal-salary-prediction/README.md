@@ -86,18 +86,18 @@ Semua file yang dibutuhkan aplikasi (`models/`, `config/`, `results/rq2/`, `resu
 ## Status
 | Bagian | Status |
 |---|---|
-| Pembersihan, split beku, EDA, RQ1, RQ2, RQ3, RQ4 (+ cek manual 3×100), aplikasi fitur 1–8, panduan anggota, draf bab 1–8 | ✅ selesai (skrip + hasil di repo) |
-| Cek kamus skill & nama cluster (Anggota 3), periksa RQ1 (Anggota 2), tulis ulang bab, verifikasi acak cek manual RQ4, deploy, laporan final, PPT | ⏳ |
+| Pembersihan, split beku, EDA, RQ1, RQ2, RQ3, RQ4 (+ cek manual 3×100), aplikasi fitur 1–8, draf bab 1–8 | ✅ selesai (skrip + hasil di repo) |
+| Validasi kamus skill & nama cluster, validasi hasil RQ1, finalisasi bab, deploy, laporan final, PPT final | ⏳ |
 
 ## Pembagian kerja (3 orang)
-Versi minimal untuk anggota. Rincian lengkap, jadwal per hari, dan titik serah terima: [docs/RANCANGAN.md bagian 8](docs/RANCANGAN.md#8-pembagian-kerja-3-orang-versi-minimal-untuk-anggota-2026-12-01).
+Rincian dan jadwal: [docs/RANCANGAN.md bagian 8](docs/RANCANGAN.md#8-pembagian-kerja-3-orang).
 
-| Anggota | Pegang | Yang perlu dikerjakan | Beban |
-|---|---|---|---|
-| **Rayyan** | Persiapan, data, RQ4, integrasi | Skrip & hasil semua RQ, EDA, cek manual RQ4, usulan skill & nama cluster, draf semua bab, aplikasi + deploy, satukan laporan | ±30–35 jam |
-| **Anggota 2** | RQ1 (modeling) | Baca panduan & `results/rq1/` → setujui/koreksi → tulis ulang bab Metode + RQ1 dengan bahasa sendiri → latihan tanya-jawab | ±4–5 jam |
-| **Anggota 3** | RQ2, RQ3 | Setujui/ganti `config/skills.csv` & `config/cluster_labels.csv` → tulis ulang bab RQ2 + RQ3 → latihan tanya-jawab | ±5–6 jam |
+| Anggota | Bagian |
+|---|---|
+| **Catherine Aprilia H** (5054251012) & **Fauzan Tamma H.K** (5054251035) | RQ1 (metodologi & ablation model), RQ2 (premi skill), RQ3 (cluster peran): analisis & validasi hasil, kurasi kamus skill & nama cluster, bab Metodologi + Hasil RQ1–RQ3 |
+| **Rayyan Muhtar Ali** (5054251051) | Data & preprocessing, EDA, RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit, integrasi laporan |
+| Bersama | Pendahuluan & tinjauan pustaka, kesimpulan, presentasi |
 
-Anggota 2 dan 3 **tidak perlu menjalankan kode**. Hasil (CSV + grafik) ada di `results/`, panduan di `docs/tugas/`, dan draf bab di `docs/draf/`. Mulai dari panduan masing-masing. Cek aturan dosen soal bantuan AI: jika dilarang, draf hanya berupa kerangka poin.
+Hasil (CSV + grafik) ada di `results/`, panduan per bagian di `docs/tugas/`, draf bab di `docs/draf/`, bahan presentasi progres di `docs/PRESENTASI_PROGRES.md`.
 
 **Catatan notebook lama** (`notebooks/01_*`, `02_*`): memakai views/applies sebagai fitur, split acak, dan tidak me-masking angka gaji. MAE $21.907 di sana terlalu optimistis; dengan evaluasi yang benar menjadi ±$24.000. Jangan dipakai untuk laporan.

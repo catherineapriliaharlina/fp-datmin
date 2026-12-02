@@ -1,4 +1,4 @@
-# Bab 4 — Hasil RQ1: teks vs tabular vs fusi (DRAF, pemilik: Anggota 2)
+# Bab 4 — Hasil RQ1: teks vs tabular vs fusi (DRAF, pemilik: Catherine & Fauzan)
 
 > Angka dari `results/rq1/`. Gambar utama: `results/rq1/fig_ablation.png`.
 
