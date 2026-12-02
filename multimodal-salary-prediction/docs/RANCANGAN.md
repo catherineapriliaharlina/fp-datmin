@@ -5,7 +5,7 @@ Semua angka di dokumen ini dihitung ulang dari data asli (skrip uji: Ridge + TF-
 
 **Revisi 2026-12-01 (malam): hasil akhir RQ1–RQ4 ada di bagian 9.** Ekstraksi gaji RQ4 diperbaiki dan divalidasi (presisi ±94%); kesimpulan RQ4 berubah dari "error relatif naik 17% → 19%" menjadi "error relatif bertahan ±17,5%". Angka di bagian 4–5 adalah uji awal dan tidak dipakai lagi untuk laporan.
 
-**Revisi 2026-12-01:** pembagian kerja disesuaikan untuk 3 orang, versi minimal untuk anggota (bagian 8).
+**Revisi 2026-12-01:** pembagian kerja disesuaikan untuk 3 orang (bagian 8).
 
 **Revisi 2026-11-30 (sore):** ditambah **RQ4 — uji generalisasi ke data yang lebih baru dan negara lain** memakai korpus publik MotherDuck `job_postings` (lowongan bidang data, Jan 2025 – Agu 2026). Lihat bagian 5.
 
@@ -92,9 +92,9 @@ Semua angka di dokumen ini dihitung ulang dari data asli (skrip uji: Ridge + TF-
 Bacaan: teks memberi lompatan terbesar; fusi menambah sedikit (~$500) di atas teks saja — inilah yang harus diuji signifikansinya dengan CV + bootstrap.
 
 ### Pembagian kerja
-Kelompok 3 orang → lihat **bagian 8**, versi minimal untuk anggota (Rayyan: persiapan, data, RQ4, integrasi · Anggota 2: RQ1 · Anggota 3: RQ2 + RQ3). Pembagian lama 5 orang (A–E) tidak dipakai lagi.
+Kelompok 3 orang → lihat **bagian 8** (Catherine & Fauzan: RQ1, RQ2, RQ3 · Rayyan: data, EDA, RQ4, aplikasi). Pembagian lama 5 orang (A–E) tidak dipakai lagi.
 
-### Jadwal (versi 2 minggu, sesuai sisa waktu; rincian per orang di bagian 8)
+### Jadwal (versi 2 minggu, sesuai sisa waktu; lihat juga bagian 8)
 | Waktu | Kegiatan | Output |
 |---|---|---|
 | Hari 1–3 | Pembersihan, EDA, split dibekukan; data uji 2025–26 (ekstraksi gaji + cek manual) | `clean.parquet`, `splits.parquet`, `test_2025_26.parquet`, notebook EDA |
@@ -212,101 +212,49 @@ Arsitektur & urutan kerja: `docs/ARSITEKTUR.md`. Status per 2026-12-01:
 - Anggota 3: cek kamus skill & nama cluster + tulis ulang bab 5.
 - Rayyan: verifikasi acak cek manual RQ4, deploy, satukan laporan, perbarui PPT (nama anggota, slide peran, angka RQ4 baru), push ke GitHub.
 
-## 8. Pembagian kerja 3 orang, versi minimal untuk anggota (2026-12-01)
+## 8. Pembagian kerja 3 orang
 
-Menggantikan pembagian 5 orang (A–E) di bagian 4. Kelompok berisi 3 orang, dan hanya Rayyan yang punya Claude Code. Disepakati versi **minimal**: beban Anggota 2 dan 3 ditekan ke ±4–6 jam per orang.
+Menggantikan pembagian 5 orang (A–E) di bagian 4.
 
-### Prinsip
-- **Rayyan (dibantu Claude Code) menyiapkan semuanya**:
-  - skrip siap jalan, dan menjalankan komputasi yang berat;
-  - hasil (tabel CSV + grafik PNG) di `results/`;
-  - **usulan** kamus skill dan nama cluster;
-  - **draf** setiap bab laporan.
-- **Anggota 2 dan 3 memeriksa, menyetujui, dan memiliki bagiannya**:
-  - menyetujui atau mengganti usulan;
-  - **menulis ulang draf bab dengan bahasa sendiri**;
-  - mempresentasikan bagiannya.
-- **Batas bawah yang tidak dilepas**: setiap anggota paham alasan metodenya dan bisa menjawab pertanyaan dosen tentang bagiannya. Karena itu latihan tanya-jawab wajib.
-- **Aturan bantuan AI**: cek aturan dosen soal bantuan AI dalam laporan. Jika dilarang, draf dari Rayyan hanya berupa **kerangka poin**, bukan kalimat jadi.
-- **Anggota tidak perlu menjalankan kode.** Semua yang mereka baca dan edit berupa CSV/PNG, yang bisa dibuka langsung di GitHub, dan file teks.
-
-### Peran
-
-| | **Rayyan** (persiapan, data, RQ4, integrasi) | **Anggota 2** (RQ1: modeling) | **Anggota 3** (RQ2, RQ3) |
-|---|---|---|---|
-| Menyiapkan & menjalankan | Semua skrip, EDA, komputasi RQ1–RQ4, cek manual 100 sampel RQ4, fitur aplikasi 6–8 + deploy | — | — |
-| Usulan untuk diperiksa | Draf bab Metode + RQ1 | — | Kamus skill v1, nama cluster, draf bab RQ2 + RQ3 |
-| Tugas anggota | Memeriksa ulang semua hasil sebelum dikirim | Baca panduan & hasil → setujui/koreksi → tulis ulang bab Metode + RQ1 → latihan tanya-jawab | Baca panduan & hasil → setujui/ganti skill & nama cluster → tulis ulang bab RQ2 + RQ3 → latihan tanya-jawab |
-| Bab laporan (versi akhir) | Pendahuluan, Data & pembersihan, RQ4, Aplikasi, Kesimpulan; menyatukan semua bab | Metode + Hasil RQ1 | Hasil RQ2 + RQ3 |
-| Presentasi | Latar, data, RQ4, demo aplikasi | Metode + RQ1 | RQ2 + RQ3 |
-| Perkiraan beban | ±30–35 jam (sebagian besar dikerjakan Claude Code; Rayyan memeriksa & menyatukan) | **±4–5 jam** | **±5–6 jam** |
-
-Rincian beban anggota:
-
-| Kegiatan | Anggota 2 | Anggota 3 |
+| | **Catherine Aprilia H** & **Fauzan Tamma H.K** | **Rayyan Muhtar Ali** |
 |---|---|---|
-| Baca panduan + hasil | 1–2 jam | 1–2 jam |
-| Periksa usulan (skill, nama cluster) | — | ±1 jam |
-| Tulis ulang draf bab dengan bahasa sendiri | ±2 jam | 2–3 jam |
-| Latihan tanya-jawab | ±1 jam | ±1 jam |
+| Bagian | RQ1 (metodologi & ablation model), RQ2 (premi skill), RQ3 (cluster peran) | Data & preprocessing, EDA, RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit |
+| Tugas | Analisis & validasi hasil RQ1–RQ3; kurasi kamus skill (`config/skills.csv`) & nama cluster (`config/cluster_labels.csv`) | Pembersihan data & split, data uji RQ4 + cek manual label, aplikasi + deploy |
+| Bab laporan | Metodologi, Hasil RQ1, Hasil RQ2 + RQ3 | Data & pembersihan, Hasil RQ4, Aplikasi |
+| Bersama | Pendahuluan & tinjauan pustaka, kesimpulan, integrasi laporan, presentasi, latihan tanya-jawab | |
 
-### Paket yang disiapkan Rayyan
+**Prinsip:** setiap anggota paham alasan metode di bagiannya dan bisa menjawab pertanyaan dosen tentang bagian itu. Jika dosen membatasi bantuan AI dalam penulisan, draf di `docs/draf/` hanya dipakai sebagai kerangka poin.
 
-| Paket | Skrip | Hasil (di repo, kecil) | Untuk anggota |
+**Panduan per bagian** (`docs/tugas/`): tujuan, file yang dibaca, daftar cek, penjelasan "kenapa begini" (split per perusahaan, masking gaji, log-gaji, bootstrap, asosiasi ≠ sebab), dan pertanyaan latihan presentasi.
+
+| Bagian | Skrip | Hasil | Panduan & draf |
 |---|---|---|---|
-| RQ1 | `scripts/rq1_ablation.py`: set fitur T / judul / judul+deskripsi / fusi × Ridge (+ HGB dengan teks diringkas SVD bila waktu cukup), GroupKFold 5 + tuning, test sekali, bootstrap per perusahaan untuk ΔMAE | `results/rq1/cv_table.csv`, `test_table.csv`, `bootstrap_delta.csv`, `per_group.csv`, `fig_ablation.png` | `docs/tugas/ANGGOTA_2_RQ1.md` + `docs/draf/bab_metode_rq1.md` |
-| RQ2 | `scripts/rq2_skills.py`: kamus `config/skills.csv` → flag skill → OLS log-gaji (kontrol senioritas, state, industri, work type), premi = exp(β) − 1, FDR, support ≥ 50 | `results/rq2/premi_skill.csv`, `fig_top_skill.png`, `skill_contoh.csv` (cuplikan teks per skill untuk cek salah tangkap) | `docs/tugas/ANGGOTA_3_RQ2_RQ3.md` + `docs/draf/bab_rq2_rq3.md` |
-| RQ3 | `scripts/rq3_clusters.py`: TF-IDF → SVD → KMeans (k = 8–20, silhouette), kata khas per cluster, Kruskal–Wallis + ε²; nama usulan di `config/cluster_labels.csv` | `results/rq3/cluster_terms.csv`, `cluster_salary.csv`, `fig_cluster_box.png` | sama |
-| RQ4 | `scripts/rq4_eval.py`: metrik per periode & Inggris + bootstrap CI, presisi ekstraksi dari cek manual | `results/rq4/*.csv`, `fig_rq4.png` | — |
-| Laporan | `docs/LAPORAN_KERANGKA.md`: urutan bab, tempat tabel/grafik | — | semua |
-
-Isi panduan tiap anggota (`docs/tugas/`):
-1. **Tujuan** bagian ini dalam satu paragraf.
-2. **File yang dibaca** dan cara membukanya di GitHub.
-3. **Daftar cek singkat**: apa yang harus disetujui atau dikoreksi, misalnya "semua model lebih baik dari baseline median" atau "skill yang cuplikannya salah tangkap dihapus".
-4. **Penjelasan "kenapa begini"**:
-   - split per perusahaan;
-   - masking gaji;
-   - log-gaji;
-   - bootstrap;
-   - asosiasi ≠ sebab.
-5. **8–10 pertanyaan latihan presentasi** beserta poin jawabannya.
+| RQ1 | `scripts/rq1_ablation.py` | `results/rq1/` | `docs/tugas/ANGGOTA_2_RQ1.md`, `docs/draf/bab3_metode.md`, `bab4_rq1.md` |
+| RQ2 + RQ3 | `scripts/rq2_skills.py`, `scripts/rq3_clusters.py` | `results/rq2/`, `results/rq3/` | `docs/tugas/ANGGOTA_3_RQ2_RQ3.md`, `docs/draf/bab5_rq2_rq3.md` |
+| RQ4 | `scripts/build_motherduck_test.py`, `scripts/rq4_eval.py` | `results/rq4/` | `docs/draf/bab6_rq4.md` |
+| Laporan | — | — | `docs/LAPORAN_KERANGKA.md` |
 
 ### Akses data
-- `clean.parquet` (126 MB) dan `test_2025_26.parquet` (85 MB) melebihi batas GitHub (100 MB per file). File ini dibagikan lewat Google Drive kelompok, hanya jika ada anggota yang ingin menjalankan sendiri.
-- Untuk tugas anggota, semua yang dibutuhkan ada di `results/`, `config/`, `docs/tugas/`, dan `docs/draf/`.
+- `clean.parquet` (126 MB) dan `test_2025_26.parquet` (85 MB) melebihi batas GitHub (100 MB per file) dan dibagikan lewat Google Drive kelompok bila diperlukan.
+- Hasil yang dibutuhkan untuk analisis dan penulisan ada di `results/`, `config/`, `docs/tugas/`, dan `docs/draf/`.
 
-### Jadwal & serah terima (Hari 1 = hari pembagian disetujui)
+### Jadwal
 
-| Hari | Rayyan | Anggota 2 | Anggota 3 |
-|---|---|---|---|
-| 1–3 | Paket RQ1 + panduan + jalankan penuh; paket RQ2/RQ3 + usulan skill & nama cluster; EDA | — | — |
-| 4–5 | Cek manual RQ4; evaluasi RQ4; draf semua bab | Baca panduan & hasil RQ1, kirim koreksi | Periksa daftar skill & nama cluster, kirim persetujuan/koreksi |
-| 6–8 | Jalankan ulang final; fitur aplikasi 6–8; kerangka laporan | Tulis ulang bab Metode + RQ1 | Tulis ulang bab RQ2 + RQ3 |
-| 9–11 | Satukan laporan; deploy; slide final | — | — |
-| 12–14 | Buffer; latihan presentasi bersama | Latihan tanya-jawab | Latihan tanya-jawab |
-
-**Titik serah terima:**
-
-| Hari | Yang harus selesai |
+| Tanggal | Kegiatan |
 |---|---|
-| 3 | Paket & draf diterima anggota |
-| 5 | Persetujuan/koreksi dari anggota |
-| 8 | Bab versi anggota masuk |
-| 11 | Laporan & aplikasi final |
+| 1 Des | Hasil RQ1–RQ4, aplikasi, draf bab |
+| 2 Des | Presentasi progres |
+| 3–5 Des | Validasi hasil RQ1, kamus skill & nama cluster; jalankan ulang bila ada koreksi |
+| 6–8 Des | Penulisan bab laporan |
+| 9–11 Des | Integrasi laporan, deploy aplikasi, slide final |
+| 12–14 Des | Cadangan waktu + latihan presentasi & tanya-jawab |
 
 ### Definisi "selesai"
-- **Anggota 2:** bab Metode + RQ1 versi sendiri sudah masuk, dan bisa menjelaskan:
-  - kenapa split dilakukan per perusahaan;
-  - kenapa angka gaji di teks di-masking;
-  - apakah fusi terbukti lebih baik, dan apa dasarnya (CI bootstrap).
-- **Anggota 3:** daftar skill dan nama cluster sudah disetujui. Bab RQ2 + RQ3 versi sendiri sudah masuk. Bisa menjelaskan:
-  - skill mana yang paling berasosiasi dengan gaji, dan kenapa itu bukan hubungan sebab;
-  - apa beda gaji antar-cluster.
-- **Rayyan:** semua skrip & hasil ada di repo, RQ4 selesai, aplikasi ter-deploy, laporan tersatukan.
+- **RQ1:** bab Metode + RQ1 final, dan bisa menjelaskan kenapa split per perusahaan, kenapa angka gaji di teks di-masking, dan apakah fusi terbukti lebih baik (CI bootstrap).
+- **RQ2 + RQ3:** kamus skill & nama cluster final, bab RQ2 + RQ3 final, dan bisa menjelaskan skill yang paling berasosiasi dengan gaji (dan kenapa bukan sebab) serta beda gaji antar-cluster.
+- **Data, RQ4, aplikasi:** skrip & hasil di repo, RQ4 selesai, aplikasi ter-deploy.
 
 ### Jika waktu mepet (urutan pemotongan)
-Tidak menambah beban anggota; memotong pekerjaan Rayyan:
 1. Uji Inggris di RQ4.
 2. Model HGB di RQ1 (Ridge saja sudah cukup menjawab RQ1).
 3. Fitur aplikasi 7 (lowongan serupa).

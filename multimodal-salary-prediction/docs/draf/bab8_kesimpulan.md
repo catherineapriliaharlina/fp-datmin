@@ -1,4 +1,4 @@
-# Bab 8 — Kesimpulan, keterbatasan, saran (DRAF, pemilik: Rayyan)
+# Bab 8 — Kesimpulan, keterbatasan, saran (DRAF, pemilik: bersama)
 
 ## 8.1 Kesimpulan
 1. **RQ1:** Fusi teks + tabular menghasilkan prediksi gaji paling akurat:

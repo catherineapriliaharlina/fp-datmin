@@ -1,6 +1,6 @@
 # Panduan Anggota 3 — RQ2 (premi skill) & RQ3 (cluster peran)
 
-**Perkiraan waktu: ±5–6 jam.** Kamu tidak perlu menjalankan kode. Yang kamu edit hanya dua file CSV (bisa dibuka di Excel/Google Sheets) dan draf bab.
+File yang dikurasi: dua file CSV (bisa dibuka di Excel/Google Sheets) dan draf bab.
 
 | Langkah | Waktu | Hasil |
 |---|---|---|
@@ -9,7 +9,7 @@
 | 3. Tulis ulang draf bab RQ2 + RQ3 dengan bahasamu sendiri | 2–3 jam | `docs/draf/bab5_rq2_rq3.md` versi kamu |
 | 4. Latihan tanya-jawab (bagian E) | 1 jam | Bisa menjawab tanpa melihat catatan |
 
-Setelah kamu mengirim koreksi, Rayyan menjalankan ulang skripnya (beberapa menit) dan angka di bab ikut diperbarui.
+Setelah koreksi masuk, skripnya dijalankan ulang (beberapa menit) dan angka di bab ikut diperbarui.
 
 ---
 
@@ -48,7 +48,7 @@ Setelah kamu mengirim koreksi, Rayyan menjalankan ulang skripnya (beberapa menit
 
 1. Untuk tiap skill, lihat cuplikannya: apakah benar yang dimaksud skill itu?
 2. Kalau sering salah tangkap, di `skills.csv` isi kolom `catatan` (mis. "salah tangkap: 'leadership' sebagai audiens, bukan skill") atau set `aktif = 0` untuk membuangnya.
-3. Kalau ada skill penting yang belum ada, tambahkan baris baru: isi `skill`, `kategori`, dan tulis contoh kata di `catatan`. Rayyan yang membuat pola regex-nya.
+3. Kalau ada skill penting yang belum ada, tambahkan baris baru: isi `skill`, `kategori`, dan tulis contoh kata di `catatan`. Pola regex-nya lalu ditambahkan ke kamus.
 
 Yang **sudah ketahuan perlu dicek** (contoh, bukan daftar lengkap):
 - **BCBA** (premi −20%): banyak lowongan *behavior technician* menulis "diawasi oleh BCBA", jadi skill itu bukan syarat. Kemungkinan salah tangkap.

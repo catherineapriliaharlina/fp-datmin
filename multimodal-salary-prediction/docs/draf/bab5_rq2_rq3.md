@@ -1,6 +1,6 @@
-# Bab 5 — Hasil RQ2 (premi skill) & RQ3 (cluster peran) (DRAF, pemilik: Anggota 3)
+# Bab 5 — Hasil RQ2 (premi skill) & RQ3 (cluster peran) (DRAF, pemilik: Catherine & Fauzan)
 
-> Angka dari `results/rq2/` dan `results/rq3/`. Jika kamus skill atau nama cluster dikoreksi, Rayyan menjalankan ulang skripnya, dan angka di bab ini perlu disesuaikan.
+> Angka dari `results/rq2/` dan `results/rq3/`. Jika kamus skill atau nama cluster dikoreksi, skripnya dijalankan ulang, dan angka di bab ini perlu disesuaikan.
 
 ## 5.1 RQ2 — Metode singkat
 - **Kamus skill:** 171 skill/kualifikasi dalam 19 kategori (pemrograman, data & AI, cloud, kesehatan, sertifikasi, pendidikan, soft skill, …), dicari di judul + deskripsi dengan pola teks (`config/skills.csv`). Kamus disusun sendiri karena kolom skill bawaan dataset hanya 35 kategori kasar. 93,8% lowongan memuat minimal satu skill dari kamus.

@@ -1,6 +1,6 @@
 # Panduan Anggota 2 — RQ1 (Modeling)
 
-**Perkiraan waktu: ±4–5 jam.** Kamu tidak perlu menjalankan kode. Semua hasil sudah ada di repo.
+Semua hasil sudah ada di repo (`results/rq1/`).
 
 | Langkah | Waktu | Hasil |
 |---|---|---|
