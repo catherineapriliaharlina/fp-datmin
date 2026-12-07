@@ -45,18 +45,29 @@ def main():
         cek(at, f"contoh 1-klik: {nama}")
         at.button(key="ubah_atas").click().run()
 
-    at.switch_page("halaman/cari_profesi.py").run()
-    cek(at, "halaman Cari profesi")
+    # mode "nama posisi" di halaman yang sama
+    at.segmented_control(key="cara").set_value("Saya baru punya nama posisi").run()
+    cek(at, "mode nama posisi")
     for profesi in ("Data Analyst", "Registered Nurse", "Paralegal"):
         at.text_input(key="cari_profesi").input(profesi).run()
-        cek(at, f"cari profesi: {profesi}")
+        cek(at, f"nama posisi: {profesi}")
         html = " ".join(str(h.proto) for h in at.get("html"))
-        assert "Posisi yang berkaitan" in html and "Yang biasanya diminta" in html and "Soft skill" in html, "hasil cari profesi tidak tampil"
+        assert "Posisi yang berkaitan" in html and "Yang biasanya diminta" in html and "Soft skill" in html, "profil tidak tampil"
+    at.segmented_control(key="cara").set_value("Saya punya iklan lowongan").run()
+    cek(at, "kembali ke mode iklan")
+
+    # hasil penelitian: 4 sub-halaman lewat node
     at.switch_page("halaman/hasil_penelitian.py").run()
-    cek(at, "halaman Hasil penelitian")
-    html = " ".join(str(h.proto) for h in at.get("html"))
-    assert "Pertanyaan 2" in html and "Pertanyaan 3" in html, "grafik RQ2/RQ3 tidak tampil"
-    assert not any("Cari profesi" in str(h.proto) and "Profesi apa" in str(h.proto) for h in at.get("html"))
+    cek(at, "halaman Hasil penelitian (RQ1)")
+    for n in (2, 3, 4, 1):
+        at.button(key=f"rq_node_{n}").click().run()
+        cek(at, f"node RQ{n}")
+        html = " ".join(str(h.proto) for h in at.get("html"))
+        assert f"Pertanyaan {n}" in html, f"isi RQ{n} tidak tampil"
+        for m in {1, 2, 3, 4} - {n}:
+            assert f">Pertanyaan {m}<" not in html, f"RQ{m} ikut tampil di sub-halaman RQ{n}"
+    at.button(key="rq_next").click().run()
+    cek(at, "tombol berikutnya")
     print("SEMUA LULUS")
 
 

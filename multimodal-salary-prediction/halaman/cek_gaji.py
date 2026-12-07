@@ -1,4 +1,6 @@
-"""Halaman 1 — Cek gaji. Dua keadaan: (a) isi iklan, (b) hasil.
+"""Halaman 1 — Gaji & profesi. Dua cara mulai:
+  - "Saya punya iklan lowongan": (a) isi iklan -> (b) hasil prediksi model + profil profesi
+  - "Saya baru punya nama posisi": ringkasan 200 iklan termirip + profil profesi
 
 Lapisan isi (piramida terbalik): jawaban -> 4 alasan utama -> rincian (dibuka bila perlu).
 """
@@ -13,6 +15,7 @@ import streamlit as st
 
 import app_data as D
 import penjelasan as P
+import profil
 import tampilan as T
 from salary_common import HOURS_PER_YEAR, TABULAR_CAT, TEXT_COL, build_text, cluster_texts
 
@@ -65,6 +68,44 @@ def ubah():
 
 
 ss.setdefault("mode", "input")
+
+MODE_IKLAN, MODE_POSISI = "Saya punya iklan lowongan", "Saya baru punya nama posisi"
+cara = st.segmented_control("Mulai dari", [MODE_IKLAN, MODE_POSISI], default=MODE_IKLAN, key="cara",
+                            label_visibility="collapsed") or MODE_IKLAN
+
+# =====================================================================================
+# Mode "nama posisi": ringkasan 200 iklan termirip (tanpa prediksi model)
+# =====================================================================================
+if cara == MODE_POSISI:
+    st.html('<h1 class="gw-h1">Profesi apa yang kamu incar?</h1>'
+            '<p class="gw-lead">Ketik nama posisinya. Kami rangkum 200 iklan yang paling mirip: gajinya, keahlian yang '
+            'biasanya diminta, posisi yang berkaitan, dan keahlian yang layak dipelajari.</p>')
+    kq, _ = st.columns([2, 1])
+    q = kq.text_input("Nama posisi", key="cari_profesi", placeholder="Contoh: Data Analyst, Registered Nurse, Accountant")
+    contoh_q = kq.pills("Contoh", ["Data Analyst", "Software Engineer", "Registered Nurse", "Accountant",
+                                   "Marketing Manager"], selection_mode="single", label_visibility="collapsed",
+                        key="cari_contoh")
+    q = (q or "").strip() or (contoh_q or "")
+    if q:
+        Cq = D.clusters()
+        sim_q = Cq["Z"] @ D.vektor_teks(q)
+        top_q = np.argsort(sim_q)[::-1][:200]
+        gaji_q = Cq["sim_meta"].normalized_salary.values[top_q]
+        nama_q = Cq["salary"].loc[D.klaster_dari_tetangga(sim_q)].nama
+        st.html(f'<div style="margin-top:22px;padding-top:16px;border-top:1px solid {T.GARIS}">'
+                f'<div style="font-size:15px;color:{T.ABU}">Gaji tengah iklan yang mirip “{T.esc(q)}”</div>'
+                f'<div class="gw-big" style="font-size:60px;margin-top:4px">{T.usd(np.median(gaji_q))}</div>'
+                f'<div style="font-size:17px;color:#3B414C;margin-top:8px">setahun · separuhnya antara <strong style="color:{T.TINTA}">'
+                f'{T.usd(np.quantile(gaji_q, .25))}</strong> dan <strong style="color:{T.TINTA}">{T.usd(np.quantile(gaji_q, .75))}'
+                f'</strong> · termasuk jenis pekerjaan <strong style="color:{T.TINTA}">{T.esc(nama_q.lower())}</strong></div>'
+                f'<p class="gw-note">Ringkasan dari 200 iklan dengan isi paling mirip. Untuk menilai satu iklan atau tawaran '
+                f'tertentu, pilih "{MODE_IKLAN}" di atas.</p></div>')
+        T.rule()
+        profil.tampilkan(top_q, q)
+    T.footer("Sumber: 34.013 iklan lowongan LinkedIn di Amerika Serikat yang mencantumkan gaji, Maret–April 2024. "
+             "Perkiraan pasar, bukan nasihat gaji perorangan.")
+    st.page_link("halaman/hasil_penelitian.py", label="Hasil penelitian & batasan →")
+    st.stop()
 
 # =====================================================================================
 # (a) Keadaan isi iklan
@@ -278,63 +319,26 @@ with st.expander("Lihat semua faktor"):
             f'menaikkan atau menurunkannya (abu-abu = belum diisi). Ditambah puluhan kata lain yang pengaruhnya kecil. '
             f'Ini pola di data, bukan sebab-akibat.</p>')
 
-# ---- jenis pekerjaan (RQ3) + iklan mirip: dihitung dulu, dipakai juga untuk saran skill
+# ---- profil profesi dari 200 iklan termirip (sama dengan mode "nama posisi")
 C = D.clusters()
 txt, _ = cluster_texts([ik["title"]], [ik["desc"]], C["cp"]["boiler"])
-zq = C["cp"]["vec"].transform(txt)
-sim = C["Z"] @ np.asarray(zq).ravel()
-top = np.argsort(sim)[::-1][:4]
-mirip = C["sim_meta"].iloc[top]
+sim = C["Z"] @ np.asarray(C["cp"]["vec"].transform(txt)).ravel()
+tetangga = np.argsort(sim)[::-1][:200]
 klaster = D.klaster_dari_tetangga(sim)
 ss.cluster_saya = klaster
 cs = C["salary"].loc[klaster]
-
-# ---- simulasi skill + iklan mirip
-T.rule()
-kiri, kanan = st.columns(2, gap="large")
 prem, _ = D.skills()
 full = f"{ik['title']} . {ik['desc']}"
 found = prem[[bool(r.search(full)) for r in prem.rx]]
-# Saran = keahlian yang sering diminta dan khas di 200 iklan paling mirip dengan iklan ini (bukan seluruh
-# jenis pekerjaan: satu jenis bisa mencampur analis data, product manager, analis keuangan, ...)
-tetangga = np.argsort(sim)[::-1][:200]
-cand = D.saran_skill(tetangga, set(found.skill))
-with kiri:
-    if len(cand):
-        c0 = cand.iloc[0]
-        T.h2(f"Minta {T.awam(c0.skill)}? Biasanya {T.pct(c0.premi_pct)}",
-             "Keahlian yang sering diminta di iklan yang mirip dengan iklan ini. Persen = beda gaji dibanding "
-             "lowongan selevel. Centang untuk mencoba.")
-        f = 1.0
-        for _, c in cand.iterrows():
-            if st.checkbox(f"{T.awam(c.skill)}  ·  {T.pct(c.premi_pct)}  ·  diminta di {c.share:.0f}% iklan mirip",
-                           key=f"sim_{c.skill}"):
-                f *= 1 + c.premi_pct / 100
-        delta = f"{T.pct((f - 1) * 100, 1)}" if f > 1 else ""
-        st.html(f'<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:4px">'
-                f'<span style="font-size:14px;color:{T.ABU}">Perkiraan jadi</span>'
-                f'<span style="font-family:{T.SERIF};font-size:30px;font-weight:700">{T.usd(pred * f)}</span>'
-                f'<span class="gw-mono" style="color:{T.NAIK}">{delta}</span></div>'
-                + (f'<p class="gw-note">Sudah disebut di iklan: {T.esc(", ".join(map(T.awam, found.skill.head(8))))}.</p>' if len(found) else "")
-                + '<p class="gw-note">Ini bukan janji. Menambahkan kata di iklan tidak otomatis membuat gajinya naik.</p>')
 
-with kanan:
-    T.h2(f"Iklan mirip dibayar {T.usd_ribu(mirip.normalized_salary.min())}–{T.usd_ribu(mirip.normalized_salary.max())}",
-         "Gaji asli dari iklan dengan isi paling mirip.")
-    rows = []
-    for _, r in mirip.iterrows():
-        tempat = T.STATE_FULL.get(r.state, r.state) if r.state != "Unknown" else ""
-        info = " · ".join(x for x in [T.LEVEL.get(r.exp, r.exp), tempat] if x and x != "Tidak disebut")
-        # selalu 2 baris: nama posisi (dipotong "…" bila kepanjangan), lalu level · lokasi
-        rows.append(f'<div class="gw-row" style="grid-template-columns:minmax(0,1fr) 100px;min-height:56px;padding:6px 0">'
-                    f'<span style="min-width:0"><span title="{T.esc(r.title)}" style="display:block;font-weight:500;'
-                    f'white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{T.esc(r.title)}</span>'
-                    f'<span style="display:block;font-size:13px;color:{T.ABU};white-space:nowrap;overflow:hidden;'
-                    f'text-overflow:ellipsis">{T.esc(info) or "&nbsp;"}</span></span>'
-                    f'<span class="gw-mono" style="text-align:right">{T.usd(r.normalized_salary)}</span></div>')
-    st.html("".join(rows) + f'<p class="gw-note" style="margin-top:10px">Termasuk jenis pekerjaan <strong>{T.esc(cs.nama)}</strong>: '
-            f'gaji tengahnya {T.usd(cs["median"])}, separuhnya antara {T.usd(cs.q25)} dan {T.usd(cs.q75)}.</p>')
-    st.page_link("halaman/hasil_penelitian.py", label="Bandingkan dengan 17 jenis pekerjaan →")
+T.rule(ink=True)
+st.html(f'<div class="gw-mono" style="font-size:13px;color:{T.ABU}">Profil profesi</div>'
+        f'<p class="gw-lead" style="margin-top:4px">Iklan ini termasuk jenis pekerjaan <strong style="color:{T.TINTA}">'
+        f'{T.esc(cs.nama.lower())}</strong>: gaji tengahnya {T.usd(cs["median"])}, separuhnya antara {T.usd(cs.q25)} dan '
+        f'{T.usd(cs.q75)}.' + (f' Keahlian yang sudah disebut di iklanmu: {T.esc(", ".join(map(T.awam, found.skill.head(8))))}.'
+                               if len(found) else "") + '</p>')
+T.rule()
+profil.tampilkan(tetangga, ik["title"] or "ini", set(found.skill), pred=pred)
 
 T.footer("Data AS 2024 · dolar AS · separuh tebakan meleset kurang dari 18% · masih berlaku di iklan 2025–2026. "
          "Perkiraan pasar, bukan nasihat gaji perorangan.")

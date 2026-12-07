@@ -1,9 +1,9 @@
-"""Gaji Wajar — aplikasi Streamlit (3 halaman).
+"""Gaji Wajar — aplikasi Streamlit (2 halaman).
 
 Halaman:
-  1. Cek gaji        (halaman/cek_gaji.py)   estimasi + rentang + alasan + simulasi skill + iklan mirip
-  2. Cari profesi       (halaman/cari_profesi.py)     gaji, keahlian yang biasanya diminta & layak dipelajari, posisi terkait
-  3. Hasil penelitian   (halaman/hasil_penelitian.py) RQ1–RQ4 + grafik keahlian & 17 jenis pekerjaan, batasan, detail teknis
+  1. Gaji & profesi     (halaman/cek_gaji.py)          mode 'punya iklan' (prediksi model) atau 'nama posisi' (ringkasan
+                                                      200 iklan termirip), keduanya diakhiri profil profesi (src/profil.py)
+  2. Hasil penelitian   (halaman/hasil_penelitian.py)  4 sub-halaman RQ1–RQ4 dengan garis 4 node, detail teknis per RQ
 
 Jalankan:  streamlit run app.py
 Butuh: models/ (train_baseline.py, rq3_clusters.py, build_app_assets.py), results/, config/
@@ -19,8 +19,7 @@ sys.path.insert(0, str(ROOT / "src"))
 st.set_page_config(page_title="Gaji Wajar", page_icon=":material/payments:", layout="wide")
 
 pg = st.navigation([
-    st.Page("halaman/cek_gaji.py", title="Cek gaji", default=True),
-    st.Page("halaman/cari_profesi.py", title="Cari profesi"),
+    st.Page("halaman/cek_gaji.py", title="Gaji & profesi", default=True),
     st.Page("halaman/hasil_penelitian.py", title="Hasil penelitian"),
 ], position="top")
 pg.run()

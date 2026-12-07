@@ -58,8 +58,8 @@ config/                   skills.csv (kamus skill), cluster_labels.csv (nama clu
 results/                  eda/, rq1/, rq2/, rq3/, rq4/  (CSV + PNG kecil, bisa dibuka di GitHub)
 models/                   model aplikasi + model cluster + indeks lowongan serupa
 app.py                    Streamlit: menu 3 halaman (st.navigation)
-halaman/                  cek_gaji.py, cari_profesi.py, hasil_penelitian.py
-src/tampilan.py           palet "Stabilo", format angka, label bahasa awam; src/penjelasan.py, src/app_data.py
+halaman/                  cek_gaji.py (Gaji & profesi), hasil_penelitian.py (RQ1–RQ4)
+src/tampilan.py           palet "Stabilo", format angka, label bahasa awam; src/penjelasan.py, src/app_data.py, src/profil.py
 .streamlit/config.toml    tema (warna + font)
 tests/test_app.py         uji asap aplikasi
 notebooks/03_eda.ipynb    EDA; notebook 01/02 = lama, USANG
@@ -67,13 +67,12 @@ docs/                     RANCANGAN.md, ARSITEKTUR.md, LAPORAN_KERANGKA.md, tuga
 ```
 
 ## Aplikasi Streamlit ("Gaji Wajar")
-Tiga halaman, bahasa awam, palet "Stabilo" (kuning hanya untuk hal yang berhubungan dengan iklan/tawaran pengguna):
+Dua halaman, bahasa awam, palet "Stabilo" (kuning hanya untuk hal yang berhubungan dengan iklan/tawaran pengguna):
 
 | Halaman | Isi |
 |---|---|
-| **Cek gaji** | (1) form tanpa views/applies + 3 contoh 1-klik; (2) estimasi + rentang 80% + plot 20 kemungkinan; (4) posisi di pasar; (5) cek tawaran langsung di hasil; (3) 4 alasan utama + kata yang distabilo di iklan + rincian; (6) simulasi skill (RQ2); (7) iklan mirip + (8) jenis pekerjaan (RQ3) |
-| **Cari profesi** | Untuk mahasiswa: ketik nama posisi → gaji tengah 200 iklan termirip, keahlian yang biasanya diminta (teknis / soft skill / pendidikan, lisensi & sertifikasi), posisi yang berkaitan, keahlian yang layak dipelajari (premi RQ2) |
-| **Hasil penelitian** | Untuk dosen/penguji: RQ1–RQ4 dalam bahasa awam beserta grafik (keahlian vs gaji RQ2, 17 jenis pekerjaan RQ3), aturan anti-kebocoran, batasan, detail teknis |
+| **Gaji & profesi** | Dua cara mulai. *Punya iklan lowongan*: form 3 langkah → perkiraan gaji model (RQ1) + rentang 80% + plot 20 kemungkinan, cek tawaran, 4 alasan utama, kata distabilo, posisi di pasar. *Baru punya nama posisi*: ringkasan 200 iklan termirip. Keduanya diakhiri **profil profesi** (`src/profil.py`): keahlian yang biasanya diminta (teknis / soft skill / pendidikan, lisensi & sertifikasi), posisi yang berkaitan, keahlian yang layak dipelajari (premi RQ2) |
+| **Hasil penelitian** | 4 sub-halaman dengan garis 4 node: RQ1 info vs isi iklan (+ alur data & aturan anti-kebocoran), RQ2 keahlian & gaji, RQ3 17 jenis pekerjaan, RQ4 uji 2025–2026. Tiap RQ punya "Detail teknis" sendiri untuk penguji |
 
 Batasan data selalu tampil (catatan kaki + halaman Hasil penelitian).
 
