@@ -80,21 +80,23 @@ if ss.mode == "input" or "iklan" not in ss:
             title = st.text_input("Nama posisi", base["title"], placeholder="mis. Senior Data Analyst")
             desc = st.text_area("Isi iklan", base["desc"], height=220, placeholder="Tempel deskripsi lengkap di sini…")
             c1, c2 = st.columns(2)
-            exp = c1.selectbox("Level", ch["exp"], index=ch["exp"].index(base["exp"]), format_func=T.LEVEL.get)
+            levels = T.urut(ch["exp"], T.URUT_LEVEL)
+            exp = c1.selectbox("Level", levels, index=levels.index(base["exp"]), format_func=T.LEVEL.get)
             states = sorted([s for s in ch["state"] if s != "Unknown"], key=lambda s: T.STATE_FULL.get(s, s)) + ["Unknown"]
             state = c2.selectbox("Negara bagian", states, index=states.index(base["state"]),
                                  format_func=lambda s: T.STATE_FULL.get(s, s))
             with st.expander("Detail lain (opsional, bikin lebih tepat)"):
                 d1, d2 = st.columns(2)
-                work_type = d1.selectbox("Tipe kerja", ch["work_type"], index=ch["work_type"].index(base["work_type"]),
-                                         format_func=T.KERJA.get)
-                inds = ["Unknown"] + [i for i in ch["industry_top"] if i != "Unknown"]
-                industry = d2.selectbox("Industri", inds, index=inds.index(base["industry"]) if base["industry"] in inds else 0,
+                kerja = T.urut(ch["work_type"], T.URUT_KERJA)
+                work_type = d1.selectbox("Tipe kerja", kerja, index=kerja.index(base["work_type"]), format_func=T.KERJA.get)
+                inds = ["Unknown"] + sorted((i for i in ch["industry_top"] if i != "Unknown"), key=str.lower)
+                industry = d2.selectbox("Industri (bisa diketik untuk mencari)", inds,
+                                        index=inds.index(base["industry"]) if base["industry"] in inds else 0,
                                         format_func=lambda v: "Belum dipilih" if v == "Unknown" else v)
-                size = d1.selectbox("Ukuran perusahaan", ch["company_size"], index=ch["company_size"].index(base["size"]),
-                                    format_func=T.ukuran)
-                period = d2.selectbox("Cara gaji dihitung", ch["pay_period"], index=ch["pay_period"].index(base["period"]),
-                                      format_func=T.SATUAN.get)
+                ukuran = T.urut(ch["company_size"], T.URUT_UKURAN)
+                size = d1.selectbox("Ukuran perusahaan", ukuran, index=ukuran.index(base["size"]), format_func=T.ukuran)
+                satuan = T.urut(ch["pay_period"], T.URUT_SATUAN)
+                period = d2.selectbox("Cara gaji dihitung", satuan, index=satuan.index(base["period"]), format_func=T.SATUAN.get)
                 remote = st.checkbox("Boleh remote", value=base["remote"] == "Yes")
             go = st.form_submit_button("Cek gajinya", type="primary")
         if go:

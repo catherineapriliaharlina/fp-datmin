@@ -35,6 +35,18 @@ SATUAN = {"YEARLY": "Per tahun", "HOURLY": "Per jam", "MONTHLY": "Per bulan", "W
           "BIWEEKLY": "Per dua minggu", "Unknown": "Tidak disebut"}
 STATE_FULL = {v: k for k, v in STATE_NAMES.items()} | {"Unknown": "Tidak disebut"}
 
+# urutan pilihan dropdown yang masuk akal (bukan abjad Inggris / frekuensi data)
+URUT_LEVEL = ["Internship", "Entry level", "Associate", "Mid-Senior level", "Director", "Executive", "Unknown"]
+URUT_KERJA = ["Full-time", "Part-time", "Contract", "Temporary", "Internship", "Volunteer", "Other"]
+URUT_SATUAN = ["YEARLY", "MONTHLY", "BIWEEKLY", "WEEKLY", "HOURLY"]
+URUT_UKURAN = ["Unknown", "1", "2", "3", "4", "5", "6", "7"]
+
+
+def urut(pilihan: list[str], urutan: list[str]) -> list[str]:
+    """Susun pilihan mengikuti `urutan`; yang tidak tercantum ditaruh di akhir (abjad)."""
+    ada = [x for x in urutan if x in pilihan]
+    return ada + sorted(x for x in pilihan if x not in urutan)
+
 
 # nama keahlian yang masih istilah teknis -> bahasa awam (sisanya tampil apa adanya)
 NAMA_AWAM = {
@@ -53,7 +65,7 @@ def awam(skill: str) -> str:
 
 
 def ukuran(v: str) -> str:
-    return "Tidak disebut" if v == "Unknown" else f"{v} dari 7" + (" (kecil)" if v in ("0", "1") else " (besar)" if v == "7" else "")
+    return "Belum dipilih" if v == "Unknown" else f"{v} dari 7" + (" (paling kecil)" if v in ("0", "1") else " (paling besar)" if v == "7" else "")
 
 
 # ---------------------------------------------------------------- format angka (gaya Indonesia)
