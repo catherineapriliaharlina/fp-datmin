@@ -2,8 +2,8 @@
 
 Halaman:
   1. Cek gaji        (halaman/cek_gaji.py)   estimasi + rentang + alasan + simulasi skill + iklan mirip
-  2. Jelajahi data   (halaman/jelajahi.py)   17 jenis pekerjaan (RQ3) + keahlian & gaji (RQ2)
-  3. Cara kerja      (halaman/cara_kerja.py) cerita penelitian RQ1–RQ4, aturan anti-kebocoran, batasan
+  2. Cari profesi       (halaman/cari_profesi.py)     gaji, keahlian yang biasanya diminta & layak dipelajari, posisi terkait
+  3. Hasil penelitian   (halaman/hasil_penelitian.py) RQ1–RQ4 + grafik keahlian & 17 jenis pekerjaan, batasan, detail teknis
 
 Jalankan:  streamlit run app.py
 Butuh: models/ (train_baseline.py, rq3_clusters.py, build_app_assets.py), results/, config/
@@ -20,7 +20,7 @@ st.set_page_config(page_title="Gaji Wajar", page_icon=":material/payments:", lay
 
 pg = st.navigation([
     st.Page("halaman/cek_gaji.py", title="Cek gaji", default=True),
-    st.Page("halaman/jelajahi.py", title="Jelajahi data"),
-    st.Page("halaman/cara_kerja.py", title="Cara kerja"),
+    st.Page("halaman/cari_profesi.py", title="Cari profesi"),
+    st.Page("halaman/hasil_penelitian.py", title="Hasil penelitian"),
 ], position="top")
 pg.run()

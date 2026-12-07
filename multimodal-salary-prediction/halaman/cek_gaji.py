@@ -334,8 +334,8 @@ with kanan:
                     f'<span class="gw-mono" style="text-align:right">{T.usd(r.normalized_salary)}</span></div>')
     st.html("".join(rows) + f'<p class="gw-note" style="margin-top:10px">Termasuk jenis pekerjaan <strong>{T.esc(cs.nama)}</strong>: '
             f'gaji tengahnya {T.usd(cs["median"])}, separuhnya antara {T.usd(cs.q25)} dan {T.usd(cs.q75)}.</p>')
-    st.page_link("halaman/jelajahi.py", label="Bandingkan dengan 17 jenis pekerjaan →")
+    st.page_link("halaman/hasil_penelitian.py", label="Bandingkan dengan 17 jenis pekerjaan →")
 
 T.footer("Data AS 2024 · dolar AS · separuh tebakan meleset kurang dari 18% · masih berlaku di iklan 2025–2026. "
          "Perkiraan pasar, bukan nasihat gaji perorangan.")
-st.page_link("halaman/cara_kerja.py", label="Cara kerja & batasan →")
+st.page_link("halaman/hasil_penelitian.py", label="Hasil penelitian & batasan →")

@@ -58,7 +58,7 @@ config/                   skills.csv (kamus skill), cluster_labels.csv (nama clu
 results/                  eda/, rq1/, rq2/, rq3/, rq4/  (CSV + PNG kecil, bisa dibuka di GitHub)
 models/                   model aplikasi + model cluster + indeks lowongan serupa
 app.py                    Streamlit: menu 3 halaman (st.navigation)
-halaman/                  cek_gaji.py, jelajahi.py, cara_kerja.py
+halaman/                  cek_gaji.py, cari_profesi.py, hasil_penelitian.py
 src/tampilan.py           palet "Stabilo", format angka, label bahasa awam; src/penjelasan.py, src/app_data.py
 .streamlit/config.toml    tema (warna + font)
 tests/test_app.py         uji asap aplikasi
@@ -72,10 +72,10 @@ Tiga halaman, bahasa awam, palet "Stabilo" (kuning hanya untuk hal yang berhubun
 | Halaman | Isi |
 |---|---|
 | **Cek gaji** | (1) form tanpa views/applies + 3 contoh 1-klik; (2) estimasi + rentang 80% + plot 20 kemungkinan; (4) posisi di pasar; (5) cek tawaran langsung di hasil; (3) 4 alasan utama + kata yang distabilo di iklan + rincian; (6) simulasi skill (RQ2); (7) iklan mirip + (8) jenis pekerjaan (RQ3) |
-| **Jelajahi data** | 17 jenis pekerjaan dan gajinya (RQ3); keahlian: beda kasar vs setelah dibanding lowongan selevel (RQ2) |
-| **Cara kerja** | RQ1–RQ4 dalam bahasa awam, aturan anti-kebocoran, batasan, detail teknis untuk penguji |
+| **Cari profesi** | Untuk mahasiswa: ketik nama posisi → gaji tengah 200 iklan termirip, keahlian yang biasanya diminta (teknis / soft skill / pendidikan, lisensi & sertifikasi), posisi yang berkaitan, keahlian yang layak dipelajari (premi RQ2) |
+| **Hasil penelitian** | Untuk dosen/penguji: RQ1–RQ4 dalam bahasa awam beserta grafik (keahlian vs gaji RQ2, 17 jenis pekerjaan RQ3), aturan anti-kebocoran, batasan, detail teknis |
 
-Batasan data selalu tampil (catatan kaki + halaman Cara kerja).
+Batasan data selalu tampil (catatan kaki + halaman Hasil penelitian).
 
 Model aplikasi: fusi TF-IDF + tabular, Ridge alpha 3. Di test: MAE $22.427, MdAPE 17,6%, R² log 0,730, rentang P10–P90 mencakup 81,2% gaji asli.
 
