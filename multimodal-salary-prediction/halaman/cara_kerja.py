@@ -142,10 +142,10 @@ kanan.html(f'<ol style="margin:0;padding:0;list-style:none;border-top:1px solid 
 # ---------------- batasan + detail teknis
 T.rule()
 T.h2("Yang perlu diingat")
-st.html(f'<ul style="margin:10px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));'
-        f'gap:6px 40px;font-size:15px;color:#3B414C"><li>Hanya iklan di Amerika Serikat, dalam dolar.</li>'
-        f'<li>Hanya iklan yang mau menyebut gaji (29% dari semua iklan).</li><li>Gaji per jam disetarakan ke gaji setahun penuh waktu.</li>'
-        f'<li>Semua temuan adalah pola di data, bukan sebab-akibat.</li></ul>')
+st.html('<ul style="margin:10px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));'
+        'gap:6px 40px;font-size:15px;color:#3B414C"><li>Hanya iklan di Amerika Serikat, dalam dolar.</li>'
+        '<li>Hanya iklan yang mau menyebut gaji (29% dari semua iklan).</li><li>Gaji per jam disetarakan ke gaji setahun penuh waktu.</li>'
+        '<li>Semua temuan adalah pola di data, bukan sebab-akibat.</li></ul>')
 
 with st.expander("Detail teknis (untuk penguji)"):
     st.markdown(

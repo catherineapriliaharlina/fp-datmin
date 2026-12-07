@@ -89,7 +89,7 @@ if q:
             + f'</span><span style="height:6px;background:{T.GARIS_TIPIS}"><span style="display:block;height:6px;'
               f'width:{min(r.share, 100):.0f}%;background:{T.TINTA}"></span></span>'
               f'<span class="gw-mono" style="text-align:right;font-size:12px">{r.share:.0f}%</span></div>'
-            for _, r in g.iterrows()) or f'<p class="gw-note">Jarang disebut di iklan sejenis.</p>'
+            for _, r in g.iterrows()) or '<p class="gw-note">Jarang disebut di iklan sejenis.</p>'
         col.html(f'<div style="font-weight:600;font-size:15px;margin:8px 0 4px">{judul}</div>{isi}')
     st.html('<p class="gw-note" style="margin-top:10px">Daftar diambil dari kamus 171 keahlian proyek ini; keahlian di luar '
             'kamus tidak terhitung.</p>')

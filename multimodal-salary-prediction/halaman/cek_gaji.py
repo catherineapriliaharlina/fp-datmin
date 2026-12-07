@@ -131,13 +131,13 @@ if ss.mode == "input" or "iklan" not in ss:
         for nama, info in zip(CONTOH, ["Senior · California · tahunan", "Pemula · Texas · per jam", "Menengah-senior · New York"]):
             st.button(f"{CONTOH[nama]['title']}  \n{info}", on_click=pakai_contoh, args=(nama,), key=f"contoh_{nama}",
                       width="stretch")
-        st.html(f'<div class="gw-aside" style="margin-top:22px"><div class="gw-aside-judul">Hasil yang ditampilkan</div>'
-                f'<ol class="gw-list"><li>Perkiraan gaji tahunan beserta rentang wajarnya</li>'
-                f'<li>Penilaian kewajaran tawaran gaji</li><li>Faktor dalam iklan yang menaikkan atau menurunkan perkiraan</li>'
-                f'<li>Keahlian yang berkaitan dengan gaji lebih tinggi untuk posisi ini</li></ol></div>'
-                f'<div class="gw-aside" style="margin-top:22px"><div class="gw-aside-judul">Cakupan data</div>'
-                f'<p class="gw-hint" style="margin-top:4px">Model dilatih dari 34 ribu iklan LinkedIn di Amerika Serikat yang mencantumkan '
-                f'gaji (2024). Perkiraan dalam dolar AS dan tidak berlaku untuk pasar kerja Indonesia.</p></div>')
+        st.html('<div class="gw-aside" style="margin-top:22px"><div class="gw-aside-judul">Hasil yang ditampilkan</div>'
+                '<ol class="gw-list"><li>Perkiraan gaji tahunan beserta rentang wajarnya</li>'
+                '<li>Penilaian kewajaran tawaran gaji</li><li>Faktor dalam iklan yang menaikkan atau menurunkan perkiraan</li>'
+                '<li>Keahlian yang berkaitan dengan gaji lebih tinggi untuk posisi ini</li></ol></div>'
+                '<div class="gw-aside" style="margin-top:22px"><div class="gw-aside-judul">Cakupan data</div>'
+                '<p class="gw-hint" style="margin-top:4px">Model dilatih dari 34 ribu iklan LinkedIn di Amerika Serikat yang mencantumkan '
+                'gaji (2024). Perkiraan dalam dolar AS dan tidak berlaku untuk pasar kerja Indonesia.</p></div>')
     st.stop()
 
 # =====================================================================================
