@@ -200,12 +200,12 @@ Arsitektur & urutan kerja: `docs/ARSITEKTUR.md`. Status per 2026-12-01:
 | `scripts/rq3_clusters.py` + `config/cluster_labels.csv` | RQ3: KMeans k=17 tanpa kalimat template/EEO, Kruskal–Wallis → `results/rq3/`, model cluster untuk app | Selesai; nama menunggu cek Anggota 3 |
 | `scripts/build_motherduck_test.py` | RQ4: data uji 2025–26, ekstraksi gaji v3 | Selesai |
 | `scripts/rq4_eval.py` + `config/rq4_manual_labels.csv` | RQ4: evaluasi + drift + presisi ekstraksi (3×100 sampel dicek) → `results/rq4/` | Selesai; Rayyan verifikasi acak sampel cek manual |
-| `notebooks/03_eda.ipynb` | EDA lengkap + bias seleksi → `results/eda/` | Selesai |
+| `notebooks/01_eda.ipynb` | EDA lengkap + bias seleksi → `results/eda/` | Selesai |
 | `scripts/train_baseline.py` | Model aplikasi (alpha dari RQ1) → `models/` | Selesai (MAE 22.427) |
 | `app.py` | Streamlit fitur 1–8, versi library dikunci | Selesai, teruji AppTest; **deploy menunggu login Rayyan** |
 | `docs/tugas/ANGGOTA_2_RQ1.md`, `ANGGOTA_3_RQ2_RQ3.md` | Panduan anggota + latihan tanya-jawab | Selesai |
 | `docs/LAPORAN_KERANGKA.md`, `docs/draf/bab1–bab8` | Kerangka laporan + draf semua bab | Selesai (draf) |
-| `notebooks/01_*`, `02_*`, `models/salary_multimodal_pipeline.joblib` | Notebook & model lama tim | **Usang** (views/applies, split acak, tanpa masking) |
+| Notebook lama tim (dihapus 7 Des, ada di riwayat git), `models/salary_multimodal_pipeline.joblib` | Notebook & model lama tim | **Usang** (views/applies, split acak, tanpa masking) |
 
 **Masih TODO:**
 - Anggota 2: periksa hasil RQ1 + tulis ulang bab 3–4.

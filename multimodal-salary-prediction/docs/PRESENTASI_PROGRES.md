@@ -128,7 +128,7 @@ Deskripsi (potongan): *"Always Connecting, Always Evolving. If you are looking f
 
 ## 5. Exploratory Data Analysis (EDA)
 
-Notebook: `notebooks/03_eda.ipynb`. Grafik: `results/eda/`.
+Notebook: `notebooks/01_eda.ipynb`. Grafik: `results/eda/`.
 
 | Temuan | Angka | Grafik |
 |---|---|---|

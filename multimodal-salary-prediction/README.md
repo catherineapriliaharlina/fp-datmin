@@ -49,7 +49,7 @@ python scripts/build_hasil_penelitian.py  # bahan halaman Hasil penelitian: cont
 streamlit run app.py
 python tests/test_app.py                  # uji asap 3 halaman (AppTest)
 ```
-Notebook EDA: `notebooks/03_eda.ipynb` (sudah berisi output).
+Notebook (sudah berisi output): `notebooks/01_eda.ipynb` (EDA) dan `notebooks/02_demo_alur.ipynb` (demo satu iklan dari data mentah sampai perkiraan gaji, memakai model & fungsi yang sama dengan aplikasi).
 
 ## Struktur
 ```
@@ -63,7 +63,7 @@ halaman/                  cek_gaji.py (Gaji & profesi), hasil_penelitian.py (RQ1
 src/tampilan.py           palet "Stabilo", format angka, label bahasa awam; src/penjelasan.py, src/app_data.py, src/profil.py
 .streamlit/config.toml    tema (warna + font)
 tests/test_app.py         uji asap aplikasi
-notebooks/03_eda.ipynb    EDA; notebook 01/02 = lama, USANG
+notebooks/                01_eda.ipynb (EDA), 02_demo_alur.ipynb (demo alur untuk presentasi)
 docs/                     RANCANGAN.md, ARSITEKTUR.md, LAPORAN_KERANGKA.md, tugas/ (panduan anggota), draf/ (draf bab 1–8)
 ```
 
@@ -104,4 +104,4 @@ Rincian dan jadwal: [docs/RANCANGAN.md bagian 8](docs/RANCANGAN.md#8-pembagian-k
 
 Hasil (CSV + grafik) ada di `results/`, panduan per bagian di `docs/tugas/`, draf bab di `docs/draf/`, bahan presentasi progres di `docs/PRESENTASI_PROGRES.md`.
 
-**Catatan notebook lama** (`notebooks/01_*`, `02_*`): memakai views/applies sebagai fitur, split acak, dan tidak me-masking angka gaji. MAE $21.907 di sana terlalu optimistis; dengan evaluasi yang benar menjadi ±$24.000. Jangan dipakai untuk laporan.
+**Catatan notebook lama tim** (sudah dihapus dari repo, masih ada di riwayat git): memakai views/applies sebagai fitur, split acak, dan tidak me-masking angka gaji. MAE $21.907 di sana terlalu optimistis; dengan evaluasi yang benar menjadi ±$24.000. Jangan dipakai untuk laporan.

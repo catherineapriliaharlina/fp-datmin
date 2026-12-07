@@ -43,7 +43,7 @@ Nilai kosong pada fitur kategorikal diberi kategori tersendiri, yaitu `Unknown`,
 
 ## 2.3 Analisis Data Eksploratif
 
-Analisis eksploratif dijalankan di `notebooks/03_eda.ipynb`, dan grafiknya disimpan di `results/eda/`.
+Analisis eksploratif dijalankan di `notebooks/01_eda.ipynb`, dan grafiknya disimpan di `results/eda/`.
 
 **Sebaran gaji.** Median gaji tahunan adalah $82.500. Sebarannya miring ke kanan dengan *skewness* 1,68, dan turun menjadi 0,10 setelah ditransformasi logaritma (Gambar 2.1). Karena itu target model adalah log-gaji, dan hasil prediksi dikembalikan ke skala dolar.
 

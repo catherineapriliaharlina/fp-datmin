@@ -16,7 +16,7 @@ data/processed/clean.parquet (34.013,              data/processed/test_2025_26.p
         ├── scripts/rq3_clusters.py   → results/rq3/  ◄── config/cluster_labels.csv (diperiksa Anggota 3)
         │        └→ models/cluster_pipe.joblib, models/similar_index.npz (dipakai app)
         ├── scripts/rq4_eval.py ◄────────────────────────┘ → results/rq4/
-        ├── notebooks/03_eda.ipynb    → results/eda/
+        ├── notebooks/01_eda.ipynb    → results/eda/
         └── scripts/train_baseline.py → models/fusion_ridge.joblib, meta.json (dipakai app)
 
 app.py  ← models/*, results/rq2/premi_skill.csv, config/cluster_labels.csv
@@ -88,7 +88,7 @@ docs/tugas/*  (panduan anggota)   docs/draf/* (draf bab)   docs/LAPORAN_KERANGKA
 - Presisi ekstraksi gaji dari `config/rq4_manual_labels.csv`: 3 × 100 lowongan dibaca manual (oleh Claude, dari cuplikan teks asli; Rayyan memverifikasi sebagian secara acak). Set A dan B dipakai memperbaiki ekstraktor v1 → v3; set C (baru) menjadi estimasi presisi yang jujur (94%).
 - **Output:** `rq4_table.csv`, `rq4_drift.csv`, `extraction_precision.json`, `fig_rq4.png`.
 
-### EDA: `notebooks/03_eda.ipynb`
+### EDA: `notebooks/01_eda.ipynb`
 - Isi:
   - distribusi gaji asli vs log;
   - gaji per senioritas, state, industri, work type;

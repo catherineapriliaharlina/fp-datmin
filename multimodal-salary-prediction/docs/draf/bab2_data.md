@@ -24,7 +24,7 @@ Fitur yang dibentuk:
 - Nilai kosong diberi kategori **Unknown**, bukan 0. Contoh: `remote_allowed` 87% kosong, dan kosong ≠ tidak remote.
 - **Kolom terlarang** dibuang sebelum apa pun: views, applies, expiry, closed_time, min/med/max_salary.
 
-## 2.3 Temuan EDA (`notebooks/03_eda.ipynb`, grafik di `results/eda/`)
+## 2.3 Temuan EDA (`notebooks/01_eda.ipynb`, grafik di `results/eda/`)
 - **Sebaran gaji** (Gambar `fig_sebaran_gaji.png`):
   - median $82.500;
   - skewness 1,68 pada skala asli dan 0,10 setelah log → target dimodelkan dalam log.
