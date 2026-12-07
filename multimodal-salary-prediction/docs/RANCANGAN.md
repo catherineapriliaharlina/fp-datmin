@@ -284,8 +284,8 @@ Semua angka dari `fp-datmin/multimodal-salary-prediction/results/`. Rincian dan 
 - 166 skill diuji, **77 signifikan** (FDR 5%): 53 positif, 24 negatif.
 - R² log-gaji: 0,487 → 0,580 dengan skill.
 - **Positif tertinggi:**
-  - litigasi +24,5%, lisensi PE +20,1%, PhD +19,5%;
-  - C++ +16,3%, GenAI/LLM +15,1%, MBA +14,3%, machine learning +12,1%.
+  - litigasi +24,6%, lisensi PE +20,0%, PhD +19,6%;
+  - C++ +16,3%, MBA +14,3%, deep learning +14,0%, machine learning +12,6%, GenAI/LLM +10,5% (setelah perbaikan pola "LLM", 7 Des).
 - **Negatif:** phlebotomy −21,8%, kasir −16,6%, customer service −13,9%, forklift −10,0%.
 - **Bidang data:** Python +7,3%, SQL +3,7%, AWS +7,9%; Tableau/Power BI tidak signifikan.
 - **Premi terkontrol ≪ selisih mentah** (machine learning +12% vs +101%).

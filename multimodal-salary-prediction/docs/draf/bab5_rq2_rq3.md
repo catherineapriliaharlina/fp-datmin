@@ -21,19 +21,20 @@
 
   | Skill | Premi | CI 95% |
   |---|---|---|
-  | Litigasi | +24,5% | [19,0; 30,3] |
-  | Lisensi PE (Professional Engineer) | +20,1% | [14,8; 25,6] |
-  | Gelar S3 | +19,5% | [15,5; 23,7] |
+  | Litigasi | +24,6% | [19,1; 30,4] |
+  | Lisensi PE (Professional Engineer) | +20,0% | [14,8; 25,5] |
+  | Gelar S3 | +19,6% | [15,6; 23,7] |
   | BLS | +16,7% | [10,0; 23,7] |
   | C++ | +16,3% | [10,8; 22,1] |
   | ACLS | +15,6% | [7,0; 24,9] |
-  | Generative AI / LLM | +15,1% | [7,4; 23,4] |
-  | MBA | +14,3% | [9,2; 19,7] |
+  | MBA | +14,3% | [9,2; 19,6] |
+  | Deep learning | +14,0% | [4,5; 24,5] |
   | PLC | +13,2% | [8,6; 18,0] |
-  | Deep learning | +13,1% | [3,5; 23,6] |
-  | React | +13,1% | [7,6; 18,9] |
-  | Machine learning | +12,1% | [6,6; 17,9] |
+  | React | +13,2% | [7,6; 19,0] |
+  | Machine learning | +12,6% | [7,1; 18,4] |
+  | Figma | +11,7% | [6,1; 17,5] |
 
+- **Perbaikan kamus (7 Des):** pola *Generative AI / LLM* semula ikut menangkap "LLM" sebagai gelar hukum *Master of Laws* (44 iklan hukum/pajak). Setelah pola diperketat, premi turun dari +15,1% menjadi +10,5% [3,0; 18,4], n = 211; skill lain berubah ≤ 1,2 poin dan jumlah skill signifikan tetap 77.
 - **Premi negatif:**
 
   | Skill | Premi |
@@ -44,21 +45,21 @@
   | Kasir | −16,6% |
   | Medical coding | −14,4% |
   | Customer service | −13,9% |
-  | HubSpot | −11,8% |
+  | HubSpot | −11,7% |
   | Forklift | −10,0% |
   | Media sosial | −8,9% |
-  | Bilingual/Spanyol | −8,6% |
+  | Bilingual / Spanyol | −8,6% |
 
 - **Bidang data & teknologi:**
-  - AWS +7,9%, Python +7,3%, Java +6,6%, SQL +3,7%;
+  - AWS +8,0%, Python +7,4%, Java +6,5%, SQL +3,6%;
   - alat BI seperti Tableau (−1,9%) dan Power BI (+0,2%) tidak signifikan.
 - **Soft skill & pendidikan:**
   - Kepemimpinan +7,0% dan Presentasi +5,3%;
   - Teliti −5,5% dan Multitasking −6,4%;
-  - Gelar S1 +2,4%, MBA +14,3%, S3 +19,5%.
+  - Gelar S1 +2,4%, MBA +14,3%, S3 +19,6%.
 
 ## 5.3 RQ2 — Pembahasan
-- **Kontrol mengubah gambaran secara besar.** Selisih median mentah lowongan yang menyebut *machine learning* +101%, tetapi premi terkontrolnya +12%. Sebagian besar "nilai" skill datang dari jenis pekerjaan, senioritas, dan lokasi tempat skill itu diminta.
+- **Kontrol mengubah gambaran secara besar.** Selisih median mentah lowongan yang menyebut *machine learning* +101%, tetapi premi terkontrolnya +13%. Sebagian besar "nilai" skill datang dari jenis pekerjaan, senioritas, dan lokasi tempat skill itu diminta.
 - **Pola premi positif:** kualifikasi profesional & lisensi (litigasi, PE, PhD, MBA), AI/ML, dan pemrograman sistem (C++).
 - **Pola premi negatif:** skill pekerjaan layanan, entry-level, atau administratif (kasir, customer service, forklift, multitasking).
 - **Contoh perlu hati-hati:**

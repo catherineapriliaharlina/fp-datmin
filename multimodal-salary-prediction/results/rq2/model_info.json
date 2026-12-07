@@ -5,8 +5,8 @@
  "n_signifikan_fdr5": 77,
  "n_premi_positif_signifikan": 53,
  "n_premi_negatif_signifikan": 24,
- "R2": 0.5799,
- "R2_adj": 0.5765,
+ "R2": 0.5796,
+ "R2_adj": 0.5763,
  "kontrol": [
   "exp",
   "state",

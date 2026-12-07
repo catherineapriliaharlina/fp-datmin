@@ -8,7 +8,7 @@
 2. **RQ2:** 77 dari 166 skill berasosiasi signifikan dengan gaji setelah dikontrol:
    - **premi positif:** kualifikasi profesional dan lisensi (litigasi, PE, PhD, MBA), AI/ML, dan pemrograman sistem;
    - **premi negatif:** skill pekerjaan layanan dan entry-level;
-   - premi terkontrol jauh lebih kecil daripada selisih mentahnya (mis. machine learning +12% vs +101%).
+   - premi terkontrol jauh lebih kecil daripada selisih mentahnya (mis. machine learning +13% vs +101%).
 3. **RQ3:** 17 kelompok peran dari teks memiliki gaji yang sangat berbeda (ε² = 0,40), dari median $42.640 (ritel) hingga $137.500 (bisnis & analitik). Kelompok peran menambah R² log-gaji dari 0,28 menjadi 0,51 di atas senioritas dan state.
 4. **RQ4:** Error relatif model teks bertahan pada lowongan bidang data AS 2025–2026:
    - MdAPE 17,5% vs 18,0% di 2024;

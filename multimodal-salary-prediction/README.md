@@ -29,7 +29,7 @@ Rancangan lengkap (temuan data, kelemahan & solusi, eksperimen, jadwal, peran): 
 | RQ | Jawaban singkat |
 |---|---|
 | RQ1 | Fusi paling akurat (Ridge MAE $22.427, MdAPE 17,6%); lebih baik dari teks saja secara signifikan tapi kecil (−$704, CI [−1.070; −341]). Teks menyumbang paling besar (−27% MAE vs tabular). |
-| RQ2 | 77/166 skill signifikan (FDR 5%). Premi positif: litigasi, lisensi PE, PhD, C++, GenAI/LLM, MBA, ML. Negatif: phlebotomy, kasir, customer service. Premi terkontrol ≪ selisih mentah. |
+| RQ2 | 77/166 skill signifikan (FDR 5%). Premi positif: litigasi, lisensi PE, PhD, C++, MBA, deep learning, ML, GenAI/LLM. Negatif: phlebotomy, kasir, customer service. Premi terkontrol ≪ selisih mentah. |
 | RQ3 | 17 cluster peran; gaji sangat berbeda (ε² 0,40); cluster menaikkan R² log-gaji 0,28 → 0,51 di atas senioritas + state. |
 | RQ4 | Error relatif bertahan di lowongan bidang data AS 2025–26 (MdAPE 17,5% vs 18,0%), Spearman 0,74 (Inggris 0,71); drift kecil 2025 H1 → 2026. Presisi ekstraksi gaji 94%. |
 

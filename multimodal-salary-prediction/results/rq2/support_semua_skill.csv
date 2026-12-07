@@ -62,6 +62,7 @@ Big data,200,True
 Lisensi PE,200,True
 CNA,204,True
 R,206,True
+Generative AI / LLM,211,True
 QuickBooks,214,True
 Pengelasan,217,True
 React,218,True
@@ -69,7 +70,6 @@ Bash/Shell,230,True
 Microservices,230,True
 Point of sale,232,True
 ETL,245,True
-Generative AI / LLM,255,True
 Data warehouse,260,True
 LPN,268,True
 Physical therapy,275,True

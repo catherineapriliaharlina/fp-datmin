@@ -27,7 +27,7 @@ Machine learning,Data & AI,\bmachine learning\b,1,
 Deep learning,Data & AI,\bdeep learning\b|\bneural network,1,
 NLP,Data & AI,\bnatural language processing\b|\bnlp\b,1,
 Computer vision,Data & AI,\bcomputer vision\b,1,
-Generative AI / LLM,Data & AI,\bgenerative ai\b|\bgen ?ai\b|\bllms?\b|\blarge language model,1,
+Generative AI / LLM,Data & AI,"\bgenerative ai\b|\bgen ?ai\b|\blarge language models?\b|\bllms\b|\bllm[\s-]*(?:based|powered|driven|models?|applications?|apps?|agents?|ops|frameworks?|tools?|solutions?|products?|systems?|pipelines?|evaluation)\b|(?:\bai\b|artificial intelligence|machine learning|\bml\b|\bnlp\b|generative|deep learning|langchain|openai|\bgpt|prompt|fine-?tun|\brag\b|chatbot|transformer|embedding|vector)[^.\n]{0,80}\bllm\b|\bllm\b[^.\n]{0,80}(?:\bai\b|artificial intelligence|machine learning|\bml\b|\bnlp\b|generative|deep learning|langchain|openai|\bgpt|prompt|fine-?tun|\brag\b|chatbot|transformer|embedding|vector)",1,"'LLM' tunggal hanya dihitung bila ada konteks AI di dekatnya: 'LLM' juga gelar hukum Master of Laws (LL.M.), 44 iklan hukum/pajak sempat salah terhitung (perbaikan 7 Des)"
 TensorFlow,Data & AI,\btensorflow\b,1,
 PyTorch,Data & AI,\bpytorch\b,1,
 scikit-learn,Data & AI,\bscikit|\bsklearn\b,1,

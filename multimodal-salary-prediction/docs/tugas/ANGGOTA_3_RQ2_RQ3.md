@@ -74,18 +74,20 @@ Yang **sudah ketahuan perlu dicek** (contoh, bukan daftar lengkap):
 
   | Skill | Premi | CI 95% | n |
   |---|---|---|---|
-  | Litigasi | +24,5% | [19,0; 30,3] | 569 |
-  | Lisensi PE | +20,1% | [14,8; 25,6] | 200 |
-  | Gelar S3 | +19,5% | [15,5; 23,7] | 818 |
+  | Litigasi | +24,6% | [19,1; 30,4] | 569 |
+  | Lisensi PE | +20,0% | [14,8; 25,5] | 200 |
+  | Gelar S3 | +19,6% | [15,6; 23,7] | 818 |
   | BLS | +16,7% | [10,0; 23,7] | 950 |
   | C++ | +16,3% | [10,8; 22,1] | 421 |
-  | Generative AI / LLM | +15,1% | [7,4; 23,4] | 255 |
-  | MBA | +14,3% | [9,2; 19,7] | 571 |
+  | ACLS | +15,6% | [7,0; 24,9] | 302 |
+  | MBA | +14,3% | [9,2; 19,6] | 571 |
+  | Deep learning | +14,0% | [4,5; 24,5] | 122 |
   | PLC | +13,2% | [8,6; 18,0] | 321 |
-  | Deep learning | +13,1% | [3,5; 23,6] | 122 |
-  | React | +13,1% | [7,6; 18,9] | 218 |
-  | Machine learning | +12,1% | [6,6; 17,9] | 579 |
+  | React | +13,2% | [7,6; 19,0] | 218 |
+  | Machine learning | +12,6% | [7,1; 18,4] | 579 |
+  | Figma | +11,7% | [6,1; 17,5] | 138 |
 
+- **Perbaikan kamus (7 Des):** pola *Generative AI / LLM* semula ikut menangkap "LLM" sebagai gelar hukum *Master of Laws* (44 iklan hukum/pajak). Setelah pola diperketat, premi turun dari +15,1% menjadi +10,5% [3,0; 18,4], n = 211; skill lain berubah ≤ 1,2 poin dan jumlah skill signifikan tetap 77. Contoh pelajaran untuk kurasi kamus: singkatan bisa punya arti lain di bidang lain.
 - **Premi negatif:**
 
   | Skill | Premi |
@@ -96,10 +98,10 @@ Yang **sudah ketahuan perlu dicek** (contoh, bukan daftar lengkap):
   | Kasir | −16,6% |
   | Medical coding | −14,4% |
   | Customer service | −13,9% |
-  | HubSpot | −11,8% |
+  | HubSpot | −11,7% |
   | Forklift | −10,0% |
   | Media sosial | −8,9% |
-  | Bilingual/Spanyol | −8,6% |
+  | Bilingual / Spanyol | −8,6% |
 
 - **Bidang data/teknologi:**
   - Python +7,3%, SQL +3,7%, AWS +7,9%;

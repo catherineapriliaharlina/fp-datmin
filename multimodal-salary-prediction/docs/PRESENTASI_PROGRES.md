@@ -80,8 +80,8 @@ Semua paper di bawah terbit di **IEEE** atau **ScienceDirect (Elsevier)** pada 2
 
 | Paper | Metode | Dataset | Hasil | Relevansi |
 |---|---|---|---|---|
-| Stephany & Teutloff, 2024 (Research Policy) | Model nilai skill berbasis **komplementaritas** | 962 skill | Skill AI menaikkan upah rata-rata **21%** | Pembanding RQ2. Hasil kami (terkontrol): Generative AI/LLM +15,1%, machine learning +12,1% |
-| Bone dkk., 2025 (Technological Forecasting & Social Change) | Regresi upah pada skill vs gelar | ±11 juta lowongan Inggris 2018–2024 | Premi skill AI 23%, gelar PhD 33%; syarat gelar untuk peran AI turun 15% | Pembanding RQ2 (kami: PhD +19,5%, MBA +14,3%) |
+| Stephany & Teutloff, 2024 (Research Policy) | Model nilai skill berbasis **komplementaritas** | 962 skill | Skill AI menaikkan upah rata-rata **21%** | Pembanding RQ2. Hasil kami (terkontrol): Generative AI/LLM +10,5%, machine learning +12,6% |
+| Bone dkk., 2025 (Technological Forecasting & Social Change) | Regresi upah pada skill vs gelar | ±11 juta lowongan Inggris 2018–2024 | Premi skill AI 23%, gelar PhD 33%; syarat gelar untuk peran AI turun 15% | Pembanding RQ2 (kami: PhD +19,6%, MBA +14,3%) |
 | Dixon dkk., 2023 (Patterns) | NLP: model asosiasi kode okupasi, skill, judul, deskripsi (paket `sockit`) | 42 juta lowongan AS (2019, 2021) | Model okupasi terbuka untuk lowongan & CV | Pembanding RQ3. Kami membuat kelompok peran tanpa label (TF-IDF + KMeans), ringan di CPU, dan mengaitkannya ke gaji |
 | Kapoor & Narayanan, 2023 (Patterns) | Survei kebocoran data di sains berbasis ML | 294 paper di 17 bidang | 8 jenis kebocoran; setelah diperbaiki, model kompleks sering tidak lebih baik dari model sederhana | Dasar **aturan anti-kebocoran** kami (kolom terlarang, split per perusahaan, masking) |
 | Shwartz-Ziv & Armon, 2022 (Information Fusion) | Perbandingan model deep learning vs XGBoost | Berbagai dataset tabular | XGBoost lebih baik dari model deep dan butuh tuning lebih sedikit | Alasan memakai model klasik (Ridge, gradient boosting), bukan deep learning |
@@ -253,7 +253,7 @@ Grafik: `results/rq1/fig_ablation.png`. Tabel: `results/rq1/test_table.csv`.
 ### RQ2 — premi skill (terkontrol)
 Grafik: `results/rq2/fig_top_skill.png`. Tabel: `results/rq2/premi_skill.csv`.
 - **77 dari 166** skill signifikan (FDR 5%); R² log-gaji 0,487 → 0,580 setelah skill ditambahkan.
-- Positif: Litigasi +24,5%, Lisensi PE +20,1%, PhD +19,5%, C++ +16,3%, Generative AI/LLM +15,1%, MBA +14,3%, Machine learning +12,1%.
+- Positif: Litigasi +24,6%, Lisensi PE +20,0%, PhD +19,6%, C++ +16,3%, MBA +14,3%, Deep learning +14,0%, Machine learning +12,6%, Generative AI/LLM +10,5%.
 - Negatif: Phlebotomy −21,8%, Kasir −16,6%, Customer service −13,9%.
 - Selisih mentah ≠ premi: lowongan ber-"machine learning" bergaji +101% (mentah), tetapi premi terkontrol hanya +12%.
 
