@@ -44,7 +44,9 @@ python scripts/rq3_clusters.py            # RQ3 (±3 menit)  -> results/rq3/, mo
 python scripts/build_motherduck_test.py   # data uji RQ4 (unduh ~231 MB) -> data/processed/test_2025_26.parquet
 python scripts/rq4_eval.py                # RQ4 (±4 menit)  -> results/rq4/
 python scripts/train_baseline.py          # model aplikasi (alpha dari RQ1) -> models/
+python scripts/build_app_assets.py        # 20 kuantil error out-of-fold untuk plot aplikasi (±3 menit) -> models/app_assets.json
 streamlit run app.py
+python tests/test_app.py                  # uji asap 3 halaman (AppTest)
 ```
 Notebook EDA: `notebooks/03_eda.ipynb` (sudah berisi output).
 
@@ -55,23 +57,25 @@ scripts/                  build_dataset, rq1_ablation, rq2_skills, rq3_clusters,
 config/                   skills.csv (kamus skill), cluster_labels.csv (nama cluster), rq4_manual_labels.csv (cek manual gaji)
 results/                  eda/, rq1/, rq2/, rq3/, rq4/  (CSV + PNG kecil, bisa dibuka di GitHub)
 models/                   model aplikasi + model cluster + indeks lowongan serupa
-app.py                    Streamlit (fitur 1–8)
+app.py                    Streamlit: menu 3 halaman (st.navigation)
+halaman/                  cek_gaji.py, jelajahi.py, cara_kerja.py
+src/tampilan.py           palet "Stabilo", format angka, label bahasa awam; src/penjelasan.py, src/app_data.py
+.streamlit/config.toml    tema (warna + font)
+tests/test_app.py         uji asap aplikasi
 notebooks/03_eda.ipynb    EDA; notebook 01/02 = lama, USANG
 docs/                     RANCANGAN.md, ARSITEKTUR.md, LAPORAN_KERANGKA.md, tugas/ (panduan anggota), draf/ (draf bab 1–8)
 ```
 
-## Aplikasi Streamlit
-Fitur:
-1. form input (tanpa views/applies);
-2. estimasi + rentang 80%;
-3. "kenapa angkanya segini";
-4. posisi di pasar;
-5. cek tawaran;
-6. simulasi skill (premi RQ2);
-7. lowongan serupa;
-8. kelompok peran (RQ3).
+## Aplikasi Streamlit ("Gaji Wajar")
+Tiga halaman, bahasa awam, palet "Stabilo" (kuning hanya untuk hal yang berhubungan dengan iklan/tawaran pengguna):
 
-Batasan data selalu tampil.
+| Halaman | Isi |
+|---|---|
+| **Cek gaji** | (1) form tanpa views/applies + 3 contoh 1-klik; (2) estimasi + rentang 80% + plot 20 kemungkinan; (4) posisi di pasar; (5) cek tawaran langsung di hasil; (3) 4 alasan utama + kata yang distabilo di iklan + rincian; (6) simulasi skill (RQ2); (7) iklan mirip + (8) jenis pekerjaan (RQ3) |
+| **Jelajahi data** | 17 jenis pekerjaan dan gajinya (RQ3); keahlian: beda kasar vs setelah dibanding lowongan selevel (RQ2) |
+| **Cara kerja** | RQ1–RQ4 dalam bahasa awam, aturan anti-kebocoran, batasan, detail teknis untuk penguji |
+
+Batasan data selalu tampil (catatan kaki + halaman Cara kerja).
 
 Model aplikasi: fusi TF-IDF + tabular, Ridge alpha 3. Di test: MAE $22.427, MdAPE 17,6%, R² log 0,730, rentang P10–P90 mencakup 81,2% gaji asli.
 
