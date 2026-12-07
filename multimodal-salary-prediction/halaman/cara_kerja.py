@@ -57,7 +57,7 @@ kiri.html(f'<div class="gw-mono" style="font-size:13px;color:{T.ABU}">Pertanyaan
           f'Kolom info seperti level, lokasi, dan industri saja meleset rata-rata {T.usd(mae("ridge|T"))}. Dengan isi iklan, '
           f'melesetnya turun ke {T.usd(mae("ridge|Teks"))}. Menggabungkan keduanya paling tepat, walau tambahannya kecil.</p>')
 q1 = pd.DataFrame({
-    "label": ["Tebak gaji tengah untuk semua", "Info lowongan saja", "Judul saja", "Judul + isi iklan", "Gabungan semuanya"],
+    "label": ["Tebak gaji tengah untuk semua", "Info lowongan saja", "Nama posisi saja", "Nama posisi + isi iklan", "Gabungan semuanya"],
     "mae": [mae("Baseline median"), mae("ridge|T"), mae("ridge|Judul"), mae("ridge|Teks"), mae("ridge|Fusi")],
 })
 q1["utama"] = q1.label == "Gabungan semuanya"
@@ -74,7 +74,7 @@ with kanan:
     st.html(f'<div style="font-size:13px;color:{T.ABU};padding-bottom:6px;border-bottom:1px solid {T.TINTA}">'
             f'Rata-rata meleset dari gaji asli, pada {T.num(mt["n_test"])} iklan uji (makin pendek makin baik)</div>')
     st.altair_chart(T.alt_theme(ch1), width="stretch")
-    st.html(f'<p class="gw-note">Selisih "gabungan" dan "judul + isi iklan" hanya {T.usd(abs(d_fusi.dMAE_A_minus_B))}, tapi '
+    st.html(f'<p class="gw-note">Selisih "gabungan" dan "nama posisi + isi iklan" hanya {T.usd(abs(d_fusi.dMAE_A_minus_B))}, tapi '
             f'konsisten: tetap ada setelah dicek dengan pengambilan sampel ulang berkali-kali.</p>')
 
 # ---------------- Pertanyaan 2 & 3

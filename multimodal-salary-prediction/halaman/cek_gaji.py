@@ -77,7 +77,7 @@ if ss.mode == "input" or "iklan" not in ss:
     kiri, _ = st.columns([3, 1])
     with kiri:
         with st.form("iklan_form", border=False):
-            title = st.text_input("Judul lowongan", base["title"], placeholder="mis. Senior Data Analyst")
+            title = st.text_input("Nama posisi", base["title"], placeholder="mis. Senior Data Analyst")
             desc = st.text_area("Isi iklan", base["desc"], height=220, placeholder="Tempel deskripsi lengkap di sini…")
             c1, c2 = st.columns(2)
             exp = c1.selectbox("Level", ch["exp"], index=ch["exp"].index(base["exp"]), format_func=T.LEVEL.get)
@@ -99,7 +99,7 @@ if ss.mode == "input" or "iklan" not in ss:
             go = st.form_submit_button("Cek gajinya", type="primary")
         if go:
             if not title.strip() and not desc.strip():
-                st.warning("Isi minimal judul atau isi iklannya dulu.")
+                st.warning("Isi minimal nama posisi atau isi iklannya dulu.")
             else:
                 ss.iklan = dict(title=title.strip(), desc=desc.strip(), exp=exp, state=state, work_type=work_type,
                                 industry=industry, size=size, period=period, remote="Yes" if remote else "Unknown")
@@ -130,7 +130,7 @@ n_kata = len((ik["desc"] or "").split())
 # ---- ringkasan iklan
 a, b = st.columns([6, 1], vertical_alignment="center")
 a.html(f'<div class="gw-summary"><span style="color:{T.ABU}">Iklan yang dicek:</span>'
-       f'<strong>{T.esc(ik["title"] or "(tanpa judul)")}</strong><span>· {T.esc(T.STATE_FULL.get(ik["state"], ik["state"]))}'
+       f'<strong>{T.esc(ik["title"] or "(tanpa nama posisi)")}</strong><span>· {T.esc(T.STATE_FULL.get(ik["state"], ik["state"]))}'
        f' · {T.esc(T.LEVEL.get(ik["exp"], ik["exp"]))} · {n_kata} kata</span></div>')
 b.button("Ubah iklan", on_click=ubah, type="tertiary", key="ubah_atas")
 if n_kata < 30:
