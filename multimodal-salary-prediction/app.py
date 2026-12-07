@@ -179,7 +179,7 @@ with left:
     if len(show):
         chart = alt.Chart(show).mark_bar(cornerRadiusEnd=3).encode(
             x=alt.X("efek_pct:Q", title="Pengaruh ke prediksi (%)"),
-            y=alt.Y("fitur:N", sort="-x", title=None),
+            y=alt.Y("fitur:N", sort="-x", title=None, axis=alt.Axis(labelLimit=260)),
             color=alt.condition("datum.efek_pct > 0", alt.value("#0D9488"), alt.value("#E11D48")),
             tooltip=["fitur", "jenis", alt.Tooltip("efek_pct:Q", format=".1f")],
         ).properties(height=28 * len(show))
@@ -222,7 +222,8 @@ with tabs[0]:
         cand = prem[(prem.premi_pct > 0) & ~prem.skill.isin(found.skill)].copy()
         cand["relevan"] = cand.kategori.isin(found.kategori)     # kategori yang sama dengan skill di lowongan dulu
         cand = cand.sort_values(["relevan", "premi_pct"], ascending=False)
-        add = st.multiselect("Bagaimana jika lowongan ini juga meminta…", cand.skill.tolist())
+        add = st.multiselect("Bagaimana jika lowongan ini juga meminta…", cand.skill.tolist(),
+                             placeholder="Pilih satu atau beberapa skill")
         if add:
             f = float(np.prod(1 + cand.set_index("skill").premi_pct[add].values / 100))
             st.metric("Perkiraan kasar setelah ditambah", usd(pred * f), f"{(f - 1) * 100:+.1f}%")

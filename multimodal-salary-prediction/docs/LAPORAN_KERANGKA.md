@@ -3,6 +3,8 @@
 Draf tiap bab ada di `docs/draf/`. Pemilik bab **menulis ulang dengan bahasanya sendiri**, lalu semua bab disatukan dan formatnya disamakan.
 Jika dosen melarang bantuan AI dalam penulisan, pakai draf hanya sebagai daftar poin dan tulis kalimatnya sendiri.
 
+**Versi laporan (prosa) yang sudah jadi** ada di `docs/laporan/`: Bab 2, Bab 6, Bab 7 (bagian Rayyan, 7 Des). Tangkapan layar aplikasi untuk Bab 7 ada di `results/app/`. URL aplikasi di Bab 7.1 diisi setelah deploy.
+
 | Bab | Judul | Pemilik | Draf | Tabel/grafik |
 |---|---|---|---|---|
 | 1 | Pendahuluan (latar, rumusan masalah RQ1–RQ4, tujuan, manfaat, batasan) + tinjauan pustaka | Bersama | `bab1_pendahuluan.md` | — |
