@@ -1,0 +1,180 @@
+{
+ "contoh": [
+  {
+   "job_id": 3901991139,
+   "sebut": "Perawat",
+   "jenis": "khas",
+   "judul": "Med Surg RN",
+   "level": "Mid-Senior level",
+   "state": "FL",
+   "industri": "Staffing and Recruiting",
+   "tipe_kerja": "Full-time",
+   "ukuran": "2",
+   "satuan": "HOURLY",
+   "gaji": 68640.0,
+   "panjang_deskripsi": 1811,
+   "tebakan": {
+    "Baseline median": 82500.0,
+    "ridge|T": 63182.0,
+    "ridge|Judul": 106572.0,
+    "ridge|Teks": 72674.0,
+    "ridge|Fusi": 72257.0
+   },
+   "deskripsi": [
+    {
+     "t": "Med Surg RN (Orthopedics) HealthCare Support is actively seeking a Med Surg RN (Orthopedics) to fill an opening with a Hospital in Gainesville, FL. Daily Responsibilities for the Med Surg RN (Orthopedics): Proficient in conducting thorough assessments of orthopedic patients, including musculoskeletal evaluations and monitoring for potential complications Demonstrates a compassionate and understanding approach when caring for orthopedic patients, recognizing the physical and emotional challenges they may face 3x12 7am – 7pm or 7pm-7am Required Qualifications for the Med Surg RN (Orthopedics): Registered Nurse in the State of Florida 1+ years' experience as RN BLS and ACLS Preferred …",
+     "gaji": false
+    }
+   ]
+  },
+  {
+   "job_id": 3901344691,
+   "sebut": "Software",
+   "jenis": "khas",
+   "judul": "Full Stack Java Developer",
+   "level": "Mid-Senior level",
+   "state": "TX",
+   "industri": "Financial Services",
+   "tipe_kerja": "Full-time",
+   "ukuran": "5",
+   "satuan": "YEARLY",
+   "gaji": 117500.0,
+   "panjang_deskripsi": 2194,
+   "tebakan": {
+    "Baseline median": 82500.0,
+    "ridge|T": 109947.0,
+    "ridge|Judul": 137611.0,
+    "ridge|Teks": 113442.0,
+    "ridge|Fusi": 120368.0
+   },
+   "deskripsi": [
+    {
+     "t": "Title: Full Stack Java Developer (Mid-Level)Duration: 6-month Contract to HireLocation: Dallas, TX - 3x week Company Overview: Our client: One of the largest financial services company in the U.SPosition/Project:Our client is expanding and taking on some exciting and new projects! The Development Manager is adding a member to the Agile Development Team to work on an enterprise modernization effort. This team will be retiring several legacy enterprise applications to rebuild modern applications with up-to-date technologies using microservices and cloud. We have an immediate need for a Full Stack Java Developer on a collaborative Agile team. The role will involve working with Java, Angular, …",
+     "gaji": false
+    }
+   ]
+  },
+  {
+   "job_id": 3898156578,
+   "sebut": "Ritel",
+   "jenis": "khas",
+   "judul": "Brand Ambassador",
+   "level": "Entry level",
+   "state": "OH",
+   "industri": "Technology, Information and Media",
+   "tipe_kerja": "Contract",
+   "ukuran": "5",
+   "satuan": "HOURLY",
+   "gaji": 49920.0,
+   "panjang_deskripsi": 2560,
+   "tebakan": {
+    "Baseline median": 82500.0,
+    "ridge|T": 69095.0,
+    "ridge|Judul": 53876.0,
+    "ridge|Teks": 50898.0,
+    "ridge|Fusi": 50536.0
+   },
+   "deskripsi": [
+    {
+     "t": "JOB TITLE: BRAND AMBASSADOR Title: Brand Ambassador Pay Rate: ",
+     "gaji": false
+    },
+    {
+     "t": "$24",
+     "gaji": true
+    },
+    {
+     "t": "/hr Duration: 2 mos + likely extensionStart: May 6thOn-site in Mason, OH OVERVIEW Our client recently acquired an AI tool to help retailers unify the in-store and online shopping experience for customers no matter how they choose to shop. Cutting-edge, AI-powered tools bring together online and offline shopping to create a completely new in-store experience for customers. About Our client builds smart shopping tools powered by deep learning and computer vision to enable a seamless grab-and-go retail experience. We differ from other emerging cashierless technologies because we are the scalable solution. The autonomous checkout …",
+     "gaji": false
+    }
+   ]
+  },
+  {
+   "job_id": 3889772325,
+   "sebut": "Hukum",
+   "jenis": "khas",
+   "judul": "Labor and Employment Associate - Top Law Firm Group",
+   "level": "Mid-Senior level",
+   "state": "NY",
+   "industri": "Law Practice",
+   "tipe_kerja": "Full-time",
+   "ukuran": "4",
+   "satuan": "YEARLY",
+   "gaji": 195000.0,
+   "panjang_deskripsi": 1524,
+   "tebakan": {
+    "Baseline median": 82500.0,
+    "ridge|T": 129118.0,
+    "ridge|Judul": 138221.0,
+    "ridge|Teks": 188326.0,
+    "ridge|Fusi": 188318.0
+   },
+   "deskripsi": [
+    {
+     "t": "The Associate for this practice group must have experience with management side labor and employment advice and counsel matters including compliance related issues and trainings, policies, employee contracts and restrictive covenants. Preferred litigation experience should include employment discrimination, harassment retaliation defense and contract disputes and in both federal and state courts. An opportunity to join the management-side employment law practice of a forward thinking, midsized firm with a generational commitment to culture and employee experience serving their mid-to-large market clients. The firm and group are busy across the labor and employment practice and are seeking …",
+     "gaji": false
+    }
+   ]
+  },
+  {
+   "job_id": 3899522544,
+   "sebut": "Meleset",
+   "jenis": "meleset",
+   "judul": "Value Added Reseller Salesperson",
+   "level": "Mid-Senior level",
+   "state": "TX",
+   "industri": "Manufacturing",
+   "tipe_kerja": "Full-time",
+   "ukuran": "1",
+   "satuan": "YEARLY",
+   "gaji": 175000.0,
+   "panjang_deskripsi": 1776,
+   "tebakan": {
+    "Baseline median": 82500.0,
+    "ridge|T": 90773.0,
+    "ridge|Judul": 86363.0,
+    "ridge|Teks": 95283.0,
+    "ridge|Fusi": 86905.0
+   },
+   "deskripsi": [
+    {
+     "t": "Join one of the fastest-growing Value-Added Resellers (VARs) in the country as a Sales Specialist. This ground-floor opportunity offers a lucrative position in a dynamic and supportive environment. Our client stands out due to its top-tier management, who are not only class acts but also deeply involved in the sales process daily. With a solid reputation and an optimal blend of experience and innovation, our client offers a stable yet exciting platform for growth. Ideal Candidate:Possess 3-5 years of VAR sales experience with a strong drive and industry passion.Experienced manufacturers' reps seeking a more lucrative and unrestricted commission structure.Ambitious individuals eager to excel …",
+     "gaji": false
+    }
+   ]
+  }
+ ],
+ "bocor": {
+  "job_id": 3889497911,
+  "judul": "Business Solutions Specialist",
+  "gaji": 150000.0,
+  "cuplikan": [
+   {
+    "t": "… of back-office systems and processes, experience working with SharePointExposure working with financial companies a plusProficiency with SQL Salary Range ",
+    "gaji": false
+   },
+   {
+    "t": "$100,000",
+    "gaji": true
+   },
+   {
+    "t": "-",
+    "gaji": false
+   },
+   {
+    "t": "$200,000",
+    "gaji": true
+   },
+   {
+    "t": "…",
+    "gaji": false
+   }
+  ],
+  "tebakan_jujur": 123654.0,
+  "tebakan_bocor": 150283.0
+ },
+ "pct_test_ada_dolar": 70.6,
+ "pct_dalam_10": 29.7,
+ "pct_dalam_25": 66.4,
+ "pct_lebih_40": 14.5
+}

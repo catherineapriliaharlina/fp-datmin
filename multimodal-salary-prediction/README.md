@@ -45,6 +45,7 @@ python scripts/build_motherduck_test.py   # data uji RQ4 (unduh ~231 MB) -> data
 python scripts/rq4_eval.py                # RQ4 (±4 menit)  -> results/rq4/
 python scripts/train_baseline.py          # model aplikasi (alpha dari RQ1) -> models/
 python scripts/build_app_assets.py        # 20 kuantil error out-of-fold untuk plot aplikasi (±3 menit) -> models/app_assets.json
+python scripts/build_hasil_penelitian.py  # bahan halaman Hasil penelitian: contoh iklan RQ1, penyusutan premi RQ2, peta 2D RQ3, konkordansi RQ4 (±12 menit)
 streamlit run app.py
 python tests/test_app.py                  # uji asap 3 halaman (AppTest)
 ```

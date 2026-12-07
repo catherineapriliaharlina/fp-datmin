@@ -141,3 +141,29 @@ def results() -> dict:
         "rq4": pd.read_csv(r / "rq4" / "rq4_table.csv"),
         "eda": pd.read_csv(r / "eda" / "ringkasan.csv"),
     }
+
+
+@st.cache_data
+def bahan_penelitian() -> dict:
+    """Bahan tambahan halaman Hasil penelitian (scripts/build_hasil_penelitian.py + hasil RQ yang sudah ada).
+    File yang belum dibuat bernilai None, supaya halaman tetap jalan dan bagian itu dilewati."""
+    r = ROOT / "results"
+
+    def baca(p: Path, fn):
+        return fn(p) if p.exists() else None
+
+    js = lambda p: json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
+    return {
+        "rq1_contoh": baca(r / "rq1" / "contoh_iklan.json", js),
+        "rq1_grup": baca(r / "rq1" / "per_group.csv", pd.read_csv),
+        "rq1_cv": baca(r / "rq1" / "cv_table.csv", pd.read_csv),
+        "rq2_susut": baca(r / "rq2" / "penyusutan.csv", pd.read_csv),
+        "rq2_contoh": baca(r / "rq2" / "skill_contoh.csv", pd.read_csv),
+        "rq3_peta": baca(r / "rq3" / "peta_2d.csv", pd.read_csv),
+        "rq3_kata": baca(r / "rq3" / "cluster_terms.csv", pd.read_csv),
+        "rq3_k": baca(r / "rq3" / "k_selection.csv", pd.read_csv),
+        "rq4_konk": baca(r / "rq4" / "konkordansi.json", js),
+        "rq4_ekstraksi": baca(r / "rq4" / "contoh_ekstraksi.csv", pd.read_csv),
+        "rq4_presisi": baca(r / "rq4" / "extraction_precision.json", js),
+        "rq4_drift": baca(r / "rq4" / "rq4_drift.csv", pd.read_csv),
+    }

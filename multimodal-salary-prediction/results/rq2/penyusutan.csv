@@ -1,0 +1,37 @@
+skill,langkah,premi_pct,urutan
+Generative AI / LLM,Tanpa pembanding,100.53,0
+Litigasi,Tanpa pembanding,44.22,0
+Gelar S3 (PhD),Tanpa pembanding,68.95,0
+C++,Tanpa pembanding,80.8,0
+Customer service,Tanpa pembanding,-33.37,0
+Phlebotomy,Tanpa pembanding,-36.88,0
+Generative AI / LLM,+ level jabatan,75.17,1
+Litigasi,+ level jabatan,40.7,1
+Gelar S3 (PhD),+ level jabatan,53.8,1
+C++,+ level jabatan,75.45,1
+Customer service,+ level jabatan,-27.98,1
+Phlebotomy,+ level jabatan,-27.45,1
+Generative AI / LLM,+ negara bagian,64.13,2
+Litigasi,+ negara bagian,35.92,2
+Gelar S3 (PhD),+ negara bagian,49.18,2
+C++,+ negara bagian,69.21,2
+Customer service,+ negara bagian,-26.9,2
+Phlebotomy,+ negara bagian,-27.95,2
+Generative AI / LLM,+ industri,46.37,3
+Litigasi,+ industri,32.19,3
+Gelar S3 (PhD),+ industri,41.4,3
+C++,+ industri,52.91,3
+Customer service,+ industri,-23.38,3
+Phlebotomy,+ industri,-28.6,3
+Generative AI / LLM,"+ tipe kerja, satuan gaji, ukuran perusahaan",37.39,4
+Litigasi,"+ tipe kerja, satuan gaji, ukuran perusahaan",22.0,4
+Gelar S3 (PhD),"+ tipe kerja, satuan gaji, ukuran perusahaan",32.59,4
+C++,"+ tipe kerja, satuan gaji, ukuran perusahaan",40.74,4
+Customer service,"+ tipe kerja, satuan gaji, ukuran perusahaan",-19.15,4
+Phlebotomy,"+ tipe kerja, satuan gaji, ukuran perusahaan",-24.22,4
+Generative AI / LLM,+ keahlian lain di iklan yang sama,10.46,5
+Litigasi,+ keahlian lain di iklan yang sama,24.63,5
+Gelar S3 (PhD),+ keahlian lain di iklan yang sama,19.58,5
+C++,+ keahlian lain di iklan yang sama,16.31,5
+Customer service,+ keahlian lain di iklan yang sama,-13.87,5
+Phlebotomy,+ keahlian lain di iklan yang sama,-21.81,5
