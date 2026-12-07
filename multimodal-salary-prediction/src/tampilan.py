@@ -114,6 +114,21 @@ CSS = f"""
 .gw-summary {{ display:flex; flex-wrap:wrap; gap:4px 16px; font-size:14px; padding:6px 0; color:{TINTA}; }}
 .gw-foot {{ border-top:1px solid {TINTA}; margin-top:40px; padding-top:10px; font-size:13px; color:{ABU}; }}
 div[data-testid="stExpander"] details {{ border-radius:3px; }}
+/* form: kotak isian putih bersih di atas kertas, garis tinta tipis */
+[data-testid="stTextArea"] > div, [data-testid="stTextInput"] > div > div,
+[data-testid="stSelectbox"] [role="group"] {{ background:#FFFFFF !important; border-color:#B9BBB3 !important; }}
+[data-testid="stTextArea"] > div:focus-within, [data-testid="stTextInput"] > div > div:focus-within,
+[data-testid="stSelectbox"] [role="group"]:focus-within {{ border-color:{TINTA} !important; }}
+[data-testid="stButton"] button p {{ line-height:1.35; }}
+[data-testid="stWidgetLabel"] p {{ font-weight:600; font-size:14px; color:{TINTA}; }}
+.gw-step {{ display:flex; align-items:baseline; gap:10px; margin:22px 0 2px; padding-top:12px; border-top:1px solid {GARIS}; }}
+.gw-step-no {{ font-family:{MONO}; font-size:13px; color:{ABU}; }}
+.gw-step-judul {{ font-family:{SERIF}; font-size:21px; font-weight:600; color:{TINTA}; }}
+.gw-step-cat {{ font-size:13px; color:{ABU}; }}
+.gw-hint {{ font-size:13px; color:{ABU}; margin:-6px 0 0; }}
+.gw-aside {{ border-left:2px solid {TINTA}; padding-left:16px; }}
+.gw-aside-judul {{ font-family:{SERIF}; font-size:19px; font-weight:600; color:{TINTA}; }}
+.gw-list {{ margin:8px 0 0; padding-left:18px; font-size:14px; color:#3B414C; line-height:1.7; }}
 </style>
 """
 

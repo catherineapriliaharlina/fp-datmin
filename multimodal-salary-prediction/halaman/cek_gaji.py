@@ -72,33 +72,50 @@ ss.setdefault("mode", "input")
 if ss.mode == "input" or "iklan" not in ss:
     base = ss.get("iklan", KOSONG)
     st.html('<h1 class="gw-h1">Berapa gaji wajar untuk lowongan ini?</h1>'
-            '<p class="gw-lead">Tempel iklan lowongan kerja di AS. Dalam beberapa detik kamu dapat perkiraan gaji, '
-            'rentang wajarnya, dan alasannya.</p>')
-    kiri, _ = st.columns([3, 1])
+            '<p class="gw-lead">Tempel iklan lowongan kerja di AS. Kami baca isinya, lalu tunjukkan perkiraan gaji, '
+            'rentang wajarnya, dan apa yang membuat angkanya naik atau turun.</p>')
+
+    def langkah(no: str, judul: str, catatan: str = ""):
+        st.html(f'<div class="gw-step"><span class="gw-step-no">{no}</span><span class="gw-step-judul">{judul}</span>'
+                + (f'<span class="gw-step-cat">{catatan}</span>' if catatan else "") + "</div>")
+
+    kiri, kanan = st.columns([1.75, 1], gap="large")
     with kiri:
         with st.form("iklan_form", border=False):
-            title = st.text_input("Nama posisi", base["title"], placeholder="mis. Senior Data Analyst")
-            desc = st.text_area("Isi iklan", base["desc"], height=220, placeholder="Tempel deskripsi lengkap di sini…")
+            langkah("01", "Deskripsi lowongan", "wajib · paling menentukan hasil")
+            title = st.text_input("Nama posisi", base["title"], placeholder="Contoh: Senior Data Analyst")
+            desc = st.text_area("Isi iklan", base["desc"], height=240,
+                                placeholder="Tempelkan bagian tanggung jawab (responsibilities) dan persyaratan "
+                                            "(requirements) dari iklan, dalam bahasa Inggris sesuai aslinya.",
+                                help="Kata-kata di iklan adalah petunjuk terkuat bagi model. Angka gaji yang tertulis "
+                                     "di iklan otomatis disembunyikan, jadi tidak ikut dihitung.")
+            st.html('<p class="gw-hint">Semakin lengkap deskripsinya, semakin akurat perkiraannya. Disarankan lebih dari 30 kata.</p>')
+
+            langkah("02", "Jabatan dan lokasi", "wajib")
             c1, c2 = st.columns(2)
             levels = T.urut(ch["exp"], T.URUT_LEVEL)
-            exp = c1.selectbox("Level", levels, index=levels.index(base["exp"]), format_func=T.LEVEL.get)
+            exp = c1.selectbox("Level jabatan", levels, index=levels.index(base["exp"]), format_func=T.LEVEL.get)
             states = sorted([s for s in ch["state"] if s != "Unknown"], key=lambda s: T.STATE_FULL.get(s, s)) + ["Unknown"]
             state = c2.selectbox("Negara bagian", states, index=states.index(base["state"]),
                                  format_func=lambda s: T.STATE_FULL.get(s, s))
-            with st.expander("Detail lain (opsional, bikin lebih tepat)"):
-                d1, d2 = st.columns(2)
-                kerja = T.urut(ch["work_type"], T.URUT_KERJA)
-                work_type = d1.selectbox("Tipe kerja", kerja, index=kerja.index(base["work_type"]), format_func=T.KERJA.get)
-                inds = ["Unknown"] + sorted((i for i in ch["industry_top"] if i != "Unknown"), key=str.lower)
-                industry = d2.selectbox("Industri (bisa diketik untuk mencari)", inds,
-                                        index=inds.index(base["industry"]) if base["industry"] in inds else 0,
-                                        format_func=lambda v: "Belum dipilih" if v == "Unknown" else v)
-                ukuran = T.urut(ch["company_size"], T.URUT_UKURAN)
-                size = d1.selectbox("Ukuran perusahaan", ukuran, index=ukuran.index(base["size"]), format_func=T.ukuran)
-                satuan = T.urut(ch["pay_period"], T.URUT_SATUAN)
-                period = d2.selectbox("Cara gaji dihitung", satuan, index=satuan.index(base["period"]), format_func=T.SATUAN.get)
-                remote = st.checkbox("Boleh remote", value=base["remote"] == "Yes")
-            go = st.form_submit_button("Cek gajinya", type="primary")
+
+            langkah("03", "Informasi tambahan", "opsional")
+            d1, d2 = st.columns(2)
+            kerja = T.urut(ch["work_type"], T.URUT_KERJA)
+            work_type = d1.selectbox("Tipe kerja", kerja, index=kerja.index(base["work_type"]), format_func=T.KERJA.get)
+            satuan = T.urut(ch["pay_period"], T.URUT_SATUAN)
+            period = d2.selectbox("Gaji di iklan ditulis", satuan, index=satuan.index(base["period"]),
+                                  format_func=T.SATUAN.get)
+            inds = ["Unknown"] + sorted((i for i in ch["industry_top"] if i != "Unknown"), key=str.lower)
+            industry = d1.selectbox("Industri perusahaan", inds,
+                                    index=inds.index(base["industry"]) if base["industry"] in inds else 0,
+                                    format_func=lambda v: "Belum dipilih" if v == "Unknown" else v,
+                                    help="Bisa diketik untuk mencari, mis. 'health' atau 'software'.")
+            ukuran = T.urut(ch["company_size"], T.URUT_UKURAN)
+            size = d2.selectbox("Ukuran perusahaan", ukuran, index=ukuran.index(base["size"]), format_func=T.ukuran)
+            remote = st.checkbox("Boleh kerja remote", value=base["remote"] == "Yes")
+            st.html('<div style="height:6px"></div>')
+            go = st.form_submit_button("Hitung gaji wajar", type="primary", width="stretch")
         if go:
             if not title.strip() and not desc.strip():
                 st.warning("Isi minimal nama posisi atau isi iklannya dulu.")
@@ -107,12 +124,20 @@ if ss.mode == "input" or "iklan" not in ss:
                                 industry=industry, size=size, period=period, remote="Yes" if remote else "Unknown")
                 ss.mode = "hasil"
                 st.rerun()
-        st.caption("Atau coba contoh:")
-        e1, e2, e3, _ = st.columns([1, 1, 1, 2])
-        for col, nama in zip((e1, e2, e3), CONTOH):
-            col.button(nama, on_click=pakai_contoh, args=(nama,), key=f"contoh_{nama}", width="stretch")
-    T.footer("Belajar dari 34 ribu iklan LinkedIn di AS yang menyebut gaji (Maret–April 2024). "
-             "Hanya untuk gaji AS dalam dolar.")
+
+    with kanan:
+        st.html('<div class="gw-aside"><div class="gw-aside-judul">Contoh lowongan</div>'
+                '<p class="gw-hint" style="margin:2px 0 10px">Pilih salah satu untuk melihat cara kerja aplikasi.</p></div>')
+        for nama, info in zip(CONTOH, ["Senior · California · tahunan", "Pemula · Texas · per jam", "Menengah-senior · New York"]):
+            st.button(f"{CONTOH[nama]['title']}  \n{info}", on_click=pakai_contoh, args=(nama,), key=f"contoh_{nama}",
+                      width="stretch")
+        st.html(f'<div class="gw-aside" style="margin-top:22px"><div class="gw-aside-judul">Hasil yang ditampilkan</div>'
+                f'<ol class="gw-list"><li>Perkiraan gaji tahunan beserta rentang wajarnya</li>'
+                f'<li>Penilaian kewajaran tawaran gaji</li><li>Faktor dalam iklan yang menaikkan atau menurunkan perkiraan</li>'
+                f'<li>Keahlian yang berkaitan dengan gaji lebih tinggi untuk posisi ini</li></ol></div>'
+                f'<div class="gw-aside" style="margin-top:22px"><div class="gw-aside-judul">Cakupan data</div>'
+                f'<p class="gw-hint" style="margin-top:4px">Model dilatih dari 34 ribu iklan LinkedIn di Amerika Serikat yang mencantumkan '
+                f'gaji (2024). Perkiraan dalam dolar AS dan tidak berlaku untuk pasar kerja Indonesia.</p></div>')
     st.stop()
 
 # =====================================================================================

@@ -22,7 +22,7 @@ def main():
     # isi form manual
     at.text_input[0].input("Senior Data Analyst")
     at.text_area[0].input("We need a Senior Data Analyst with SQL, Python, Tableau and A/B testing experience. " * 4)
-    at.button(key="FormSubmitter:iklan_form-Cek gajinya").click().run()
+    at.button(key="FormSubmitter:iklan_form-Hitung gaji wajar").click().run()
     cek(at, "submit form -> keadaan hasil")
     assert any("Gaji wajar" in str(h.proto) for h in at.get("html")), "angka utama tidak tampil"
 
