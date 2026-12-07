@@ -28,10 +28,19 @@ def residual_quantiles() -> np.ndarray:
     """20 kuantil error log out-of-fold (scripts/build_app_assets.py); cadangan: dari 4 kuantil meta."""
     p = ROOT / "models" / "app_assets.json"
     if p.exists():
-        return np.array(json.loads(p.read_text())["log_residual_quantiles"])
+        return np.array(json.loads(p.read_text(encoding="utf-8"))["log_residual_quantiles"])
     q = model()["meta"]["residual_log_quantiles"]
     return np.interp(np.arange(0.025, 1, 0.05), [0.10, 0.25, 0.5, 0.75, 0.90],
                      [q["q10"], q["q25"], 0.0, q["q75"], q["q90"]])
+
+
+@st.cache_resource
+def skills_per_cluster() -> dict:
+    """{klaster(str): [{skill, share, lift}, ...]} dari scripts/build_app_assets.py; kosong bila belum dibuat."""
+    p = ROOT / "models" / "app_assets.json"
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8")).get("skills_per_cluster", {}).get("per_cluster", {})
+    return {}
 
 
 @st.cache_resource
@@ -55,6 +64,34 @@ def clusters():
     cs = (pd.read_csv(ROOT / "results" / "rq3" / "cluster_salary.csv").drop(columns=["nama"], errors="ignore")
           .merge(lab[["cluster", "nama"]], on="cluster"))      # nama dari config (nama_final menang)
     return {"cp": cp, "Z": Z, "sim_meta": sim_meta, "salary": cs.set_index("cluster")}
+
+
+def klaster_dari_tetangga(sim: np.ndarray, k: int = 200) -> int:
+    """Jenis pekerjaan = klaster mayoritas (berbobot kemiripan) dari k iklan paling mirip.
+    Lebih stabil daripada KMeans langsung untuk teks pendek (klaster 15 banyak berisi iklan pendek/bertemplat
+    yang mirip dengan teks pendek apa pun, jadi k kecil mudah salah)."""
+    C = clusters()
+    top = np.argsort(sim)[::-1][:k]
+    w = pd.Series(np.clip(sim[top], 0, None), index=C["sim_meta"].cluster.values[top])
+    return int(w.groupby(level=0).sum().idxmax())
+
+
+def vektor_teks(judul: str, isi: str = ""):
+    from salary_common import cluster_texts
+    C = clusters()
+    txt, _ = cluster_texts([judul], [isi], C["cp"]["boiler"])
+    return np.asarray(C["cp"]["vec"].transform(txt)).ravel()
+
+
+@st.cache_resource
+def skill_flags():
+    """Matriks (iklan x skill kamus) boolean, urutan baris = similar_meta. Dari scripts/build_app_assets.py."""
+    import scipy.sparse as sp
+    p = ROOT / "models" / "skill_flags.npz"
+    if not p.exists():
+        return None, []
+    names = json.loads((ROOT / "models" / "app_assets.json").read_text(encoding="utf-8"))["skill_flags_kolom"]
+    return sp.load_npz(p).tocsr(), names
 
 
 @st.cache_data

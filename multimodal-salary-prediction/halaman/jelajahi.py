@@ -1,7 +1,16 @@
-"""Halaman 2 — Jelajahi data: 17 jenis pekerjaan (RQ3) dan keahlian yang berkaitan dengan gaji (RQ2)."""
+"""Halaman 2 — Jelajahi data.
+
+1. Cari profesi: posisi terkait, keahlian yang sering diminta, keahlian yang berpotensi menaikkan gaji
+   (dari 200 iklan paling mirip; premi dari RQ2) — untuk memotivasi mahasiswa memilih keahlian yang dipelajari.
+2. 17 jenis pekerjaan (RQ3).
+3. Keahlian yang berkaitan dengan gaji (RQ2).
+"""
 from __future__ import annotations
 
+import re
+
 import altair as alt
+import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -13,6 +22,98 @@ T.masthead()
 R = D.results()
 C = D.clusters()
 saya = st.session_state.get("cluster_saya")
+saya_label = "jenis pekerjaan iklan yang tadi kamu cek"
+
+# =========================== cari profesi
+N_MIRIP = 200
+st.html('<h1 class="gw-h1">Profesi apa yang kamu incar?</h1>'
+        '<p class="gw-lead">Ketik nama posisinya. Kami cari iklan yang paling mirip, lalu tunjukkan gajinya, posisi '
+        'yang berkaitan, dan keahlian yang layak kamu pelajari.</p>')
+ck, _ = st.columns([2, 1])
+q = ck.text_input("Nama posisi", key="cari_profesi", placeholder="mis. Data Analyst, Registered Nurse, Accountant")
+contoh = ck.pills("Contoh", ["Data Analyst", "Software Engineer", "Registered Nurse", "Accountant", "Marketing Manager"],
+                  selection_mode="single", label_visibility="collapsed", key="cari_contoh")
+q = (q or "").strip() or (contoh or "")
+
+
+def judul_pendek(t: str) -> str:
+    t = re.sub(r"\s*[\(\[|].*$", "", str(t))                 # buang "(Remote)", "| NYC", ...
+    t = re.sub(r"\s+[-–—]\s+.*$", "", t)                     # buang " - Kota/Divisi"
+    return re.sub(r"\s+", " ", t).strip(" ,-").title()
+
+
+if q:
+    sim = C["Z"] @ D.vektor_teks(q)
+    top = np.argsort(sim)[::-1][:N_MIRIP]
+    nb = C["sim_meta"].iloc[top].copy()
+    gaji = nb.normalized_salary
+    k_cari = D.klaster_dari_tetangga(sim)
+    saya, saya_label = k_cari, f"jenis pekerjaan “{q}”"
+    nama_k = C["salary"].loc[k_cari].nama
+
+    st.html(f'<div style="margin-top:22px;padding-top:16px;border-top:1px solid {T.GARIS}">'
+            f'<div style="font-size:15px;color:{T.ABU}">Gaji tengah iklan yang mirip “{T.esc(q)}”</div>'
+            f'<div style="font-family:{T.SERIF};font-weight:700;font-size:56px;line-height:1.05;margin-top:4px">{T.usd(gaji.median())}</div>'
+            f'<div style="font-size:17px;color:#3B414C;margin-top:6px">setahun · separuhnya antara <strong style="color:{T.TINTA}">'
+            f'{T.usd(gaji.quantile(.25))}</strong> dan <strong style="color:{T.TINTA}">{T.usd(gaji.quantile(.75))}</strong> · '
+            f'termasuk jenis pekerjaan <strong style="color:{T.TINTA}">{T.esc(nama_k.lower())}</strong></div>'
+            f'<p class="gw-note">Dihitung dari {N_MIRIP} iklan dengan isi paling mirip. Untuk perkiraan satu iklan tertentu, pakai halaman Cek gaji.</p></div>')
+
+    # ---- keahlian
+    M, kolom = D.skill_flags()
+    prem, _ = D.skills()
+    if M is not None:
+        share = np.asarray(M[top].mean(axis=0)).ravel() * 100
+        sk = pd.DataFrame({"skill": kolom, "share": share})
+        sig = prem[["skill", "premi_pct", "n_lowongan"]]
+        sk = sk.merge(sig, on="skill", how="left")
+        sering = sk[sk.share >= 5].sort_values("share", ascending=False).head(10)
+        potensi = sk[(sk.premi_pct > 0) & (sk.share >= 2)].sort_values("premi_pct", ascending=False).head(8)
+    else:
+        sering = potensi = pd.DataFrame()
+
+    T.rule()
+    kiri, kanan = st.columns(2, gap="large")
+    with kiri:
+        nb["posisi"] = nb.title.map(judul_pendek)
+        pos = (nb.groupby("posisi").normalized_salary.agg(["size", "median"])
+               .sort_values(["size", "median"], ascending=False).head(8))
+        T.h2("Posisi yang berkaitan", "Nama posisi yang paling sering muncul di iklan yang mirip, beserta gaji tengahnya.")
+        st.html("".join(
+            f'<div class="gw-row" style="grid-template-columns:minmax(0,1fr) 64px 100px">'
+            f'<span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="{T.esc(p)}">{T.esc(p)}</span>'
+            f'<span style="font-size:13px;color:{T.ABU};text-align:right">{int(r["size"])} iklan</span>'
+            f'<span class="gw-mono" style="text-align:right">{T.usd(r["median"])}</span></div>' for p, r in pos.iterrows()))
+    with kanan:
+        T.h2("Keahlian yang sering diminta", f"Persen iklan mirip yang menyebut keahlian ini.")
+        if len(sering):
+            st.html("".join(
+                f'<div class="gw-row" style="grid-template-columns:minmax(0,1fr) 120px 52px">'
+                f'<span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{T.esc(T.awam(r.skill))}</span>'
+                f'<span style="height:8px;background:{T.GARIS_TIPIS}"><span style="display:block;height:8px;width:{min(r.share, 100):.0f}%;'
+                f'background:{T.TINTA}"></span></span>'
+                f'<span class="gw-mono" style="text-align:right;font-size:13px">{r.share:.0f}%</span></div>' for _, r in sering.iterrows()))
+        else:
+            st.caption("Belum ada keahlian dari kamus yang sering muncul di iklan sejenis.")
+
+    T.rule()
+    if len(potensi):
+        nama3 = [T.awam(s) for s in potensi.skill.head(3)]
+        T.h2("Layak dipelajari: " + (", ".join(nama3[:-1]) + " dan " + nama3[-1] if len(nama3) > 1 else nama3[0]),
+             "Keahlian yang diminta iklan sejenis dan biasanya bergaji lebih tinggi dibanding lowongan selevel.")
+        mx = potensi.premi_pct.max()
+        st.html('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0 40px;margin-top:8px">' + "".join(
+            f'<div class="gw-row" style="grid-template-columns:minmax(0,1fr) 110px 56px;min-height:52px">'
+            f'<span style="min-width:0"><span style="display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'
+            f'{T.esc(T.awam(r.skill))}</span><span style="display:block;font-size:13px;color:{T.ABU}">diminta di {r.share:.0f}% iklan ini</span></span>'
+            f'<span style="height:8px;background:{T.GARIS_TIPIS}"><span style="display:block;height:8px;width:{r.premi_pct / mx * 100:.0f}%;'
+            f'background:{T.NAIK}"></span></span>'
+            f'<span class="gw-mono" style="text-align:right;color:{T.NAIK}">{T.pct(r.premi_pct)}</span></div>' for _, r in potensi.iterrows())
+            + '</div><p class="gw-note">Persen = beda gaji dibanding lowongan selevel (level, lokasi, industri sama). Ini pola di data: '
+              'lowongan yang meminta keahlian ini cenderung bergaji lebih tinggi, bukan jaminan gajimu naik.</p>')
+    else:
+        T.h2("Belum ada keahlian berpremi yang khas untuk posisi ini")
+    T.rule(ink=True)
 
 # =========================== jenis pekerjaan
 cs = C["salary"].reset_index().sort_values("median", ascending=False)
@@ -23,7 +124,7 @@ kali = atas["median"] / bawah["median"]
 
 kiri, kanan = st.columns([3, 1.3], gap="large", vertical_alignment="bottom")
 kali_s = f"{kali:.1f}".replace(".", ",")
-kiri.html(f'<h1 class="gw-h1">Jenis pekerjaan menentukan banyak hal</h1>'
+kiri.html(f'<h2 class="gw-h1" style="font-size:34px">Jenis pekerjaan menentukan banyak hal</h2>'
           f'<p class="gw-lead">Gaji tengah pekerjaan {T.esc(atas.nama.lower())}, {T.usd(atas["median"])}, sekitar '
           f'{kali_s} kali pekerjaan {T.esc(bawah.nama.lower())}, {T.usd(bawah["median"])}. '
           f'Kelompok ini kami bentuk hanya dari isi iklan, tanpa melihat gajinya.</p>')
@@ -36,7 +137,7 @@ leg = (f'<span style="display:inline-flex;align-items:center;gap:8px"><span styl
        f'<span style="display:inline-flex;align-items:center;gap:8px"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:{T.TINTA}"></span>gaji tengah</span>')
 if saya is not None:
     leg += (f'<span style="display:inline-flex;align-items:center;gap:8px"><span style="display:inline-block;width:36px;height:6px;background:{T.STABILO}"></span>'
-            f'jenis pekerjaan iklan yang tadi kamu cek</span>')
+            f'{T.esc(saya_label)}</span>')
 st.html(f'<div style="display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13px;color:{T.ABU};margin-top:20px">{leg}</div>')
 
 cs["saya"] = cs.cluster == saya

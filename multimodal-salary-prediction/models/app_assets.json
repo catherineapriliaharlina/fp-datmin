@@ -44,5 +44,882 @@
   0.40474442645953923,
   0.6134931799521752
  ],
- "n_train": 26986
+ "n_train": 26986,
+ "skills_per_cluster": {
+  "keterangan": "Keahlian berpremi positif & signifikan (RQ2) yang khas per klaster RQ3 (train; lift = porsi klaster / porsi semua; porsi klaster >= 3%).",
+  "per_cluster": {
+   "0": [
+    {
+     "skill": "Gelar S3 (PhD)",
+     "share": 0.0642,
+     "lift": 2.69
+    },
+    {
+     "skill": "Rencana strategis",
+     "share": 0.0357,
+     "lift": 2.31
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.3367,
+     "lift": 1.35
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.3709,
+     "lift": 1.22
+    },
+    {
+     "skill": "Stakeholder management",
+     "share": 0.1498,
+     "lift": 0.96
+    },
+    {
+     "skill": "Project management",
+     "share": 0.0485,
+     "lift": 0.5
+    }
+   ],
+   "1": [
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.2727,
+     "lift": 0.9
+    },
+    {
+     "skill": "Project management",
+     "share": 0.076,
+     "lift": 0.79
+    },
+    {
+     "skill": "Stakeholder management",
+     "share": 0.1162,
+     "lift": 0.74
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.1565,
+     "lift": 0.63
+    },
+    {
+     "skill": "Negosiasi",
+     "share": 0.0402,
+     "lift": 0.51
+    }
+   ],
+   "2": [
+    {
+     "skill": "Financial modeling",
+     "share": 0.0433,
+     "lift": 4.92
+    },
+    {
+     "skill": "MBA",
+     "share": 0.082,
+     "lift": 4.78
+    },
+    {
+     "skill": "Rencana strategis",
+     "share": 0.0534,
+     "lift": 3.46
+    },
+    {
+     "skill": "Jira",
+     "share": 0.046,
+     "lift": 3.37
+    },
+    {
+     "skill": "Stakeholder management",
+     "share": 0.5168,
+     "lift": 3.3
+    },
+    {
+     "skill": "Agile/Scrum",
+     "share": 0.1614,
+     "lift": 3.27
+    },
+    {
+     "skill": "Machine learning",
+     "share": 0.0477,
+     "lift": 3.08
+    },
+    {
+     "skill": "Presentasi",
+     "share": 0.0687,
+     "lift": 2.77
+    },
+    {
+     "skill": "Project management",
+     "share": 0.2678,
+     "lift": 2.77
+    },
+    {
+     "skill": "SQL",
+     "share": 0.1114,
+     "lift": 2.76
+    },
+    {
+     "skill": "Cybersecurity",
+     "share": 0.056,
+     "lift": 2.67
+    },
+    {
+     "skill": "Forecasting",
+     "share": 0.077,
+     "lift": 2.66
+    }
+   ],
+   "3": [
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.3118,
+     "lift": 1.25
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.0611,
+     "lift": 0.2
+    }
+   ],
+   "4": [
+    {
+     "skill": "Node.js",
+     "share": 0.055,
+     "lift": 12.37
+    },
+    {
+     "skill": "React",
+     "share": 0.0782,
+     "lift": 11.73
+    },
+    {
+     "skill": "Java",
+     "share": 0.2077,
+     "lift": 11.53
+    },
+    {
+     "skill": "AWS",
+     "share": 0.2608,
+     "lift": 10.93
+    },
+    {
+     "skill": "DevOps",
+     "share": 0.1446,
+     "lift": 10.87
+    },
+    {
+     "skill": "Linux",
+     "share": 0.1773,
+     "lift": 10.83
+    },
+    {
+     "skill": "C++",
+     "share": 0.1162,
+     "lift": 9.71
+    },
+    {
+     "skill": "Python",
+     "share": 0.3101,
+     "lift": 8.38
+    },
+    {
+     "skill": "Data warehouse",
+     "share": 0.0569,
+     "lift": 7.79
+    },
+    {
+     "skill": "SQL",
+     "share": 0.2788,
+     "lift": 6.9
+    },
+    {
+     "skill": "CISSP",
+     "share": 0.0303,
+     "lift": 6.6
+    },
+    {
+     "skill": "Machine learning",
+     "share": 0.0958,
+     "lift": 6.18
+    }
+   ],
+   "5": [
+    {
+     "skill": "Negosiasi",
+     "share": 0.2538,
+     "lift": 3.19
+    },
+    {
+     "skill": "Presentasi",
+     "share": 0.0776,
+     "lift": 3.13
+    },
+    {
+     "skill": "Forecasting",
+     "share": 0.0531,
+     "lift": 1.84
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.3193,
+     "lift": 1.05
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.2302,
+     "lift": 0.92
+    },
+    {
+     "skill": "Stakeholder management",
+     "share": 0.1176,
+     "lift": 0.75
+    },
+    {
+     "skill": "Project management",
+     "share": 0.0335,
+     "lift": 0.35
+    }
+   ],
+   "6": [
+    {
+     "skill": "GD&T",
+     "share": 0.0352,
+     "lift": 16.69
+    },
+    {
+     "skill": "Lisensi PE",
+     "share": 0.0828,
+     "lift": 15.1
+    },
+    {
+     "skill": "PLC",
+     "share": 0.0721,
+     "lift": 6.95
+    },
+    {
+     "skill": "C++",
+     "share": 0.0385,
+     "lift": 3.22
+    },
+    {
+     "skill": "Security clearance",
+     "share": 0.0549,
+     "lift": 3.09
+    },
+    {
+     "skill": "Gelar S3 (PhD)",
+     "share": 0.0639,
+     "lift": 2.67
+    },
+    {
+     "skill": "Python",
+     "share": 0.0623,
+     "lift": 1.68
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.5107,
+     "lift": 1.68
+    },
+    {
+     "skill": "Project management",
+     "share": 0.1566,
+     "lift": 1.62
+    },
+    {
+     "skill": "SAP",
+     "share": 0.0311,
+     "lift": 1.37
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.1902,
+     "lift": 0.76
+    },
+    {
+     "skill": "Stakeholder management",
+     "share": 0.1172,
+     "lift": 0.75
+    }
+   ],
+   "7": [
+    {
+     "skill": "CDL",
+     "share": 0.0986,
+     "lift": 8.69
+    },
+    {
+     "skill": "SAP",
+     "share": 0.052,
+     "lift": 2.29
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.1344,
+     "lift": 0.54
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.0532,
+     "lift": 0.18
+    }
+   ],
+   "8": [
+    {
+     "skill": "BLS",
+     "share": 0.1536,
+     "lift": 5.11
+    },
+    {
+     "skill": "ACLS",
+     "share": 0.0337,
+     "lift": 3.51
+    },
+    {
+     "skill": "Registered nurse (RN)",
+     "share": 0.1056,
+     "lift": 2.47
+    },
+    {
+     "skill": "Gelar S3 (PhD)",
+     "share": 0.0372,
+     "lift": 1.55
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.1943,
+     "lift": 0.78
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.1412,
+     "lift": 0.47
+    }
+   ],
+   "9": [
+    {
+     "skill": "Litigasi",
+     "share": 0.6132,
+     "lift": 34.84
+    },
+    {
+     "skill": "Generative AI / LLM",
+     "share": 0.0413,
+     "lift": 6.2
+    },
+    {
+     "skill": "Negosiasi",
+     "share": 0.2264,
+     "lift": 2.84
+    },
+    {
+     "skill": "Gelar S3 (PhD)",
+     "share": 0.0562,
+     "lift": 2.35
+    },
+    {
+     "skill": "Compliance",
+     "share": 0.0314,
+     "lift": 1.34
+    },
+    {
+     "skill": "Kemampuan analitis",
+     "share": 0.0463,
+     "lift": 1.08
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.1223,
+     "lift": 0.4
+    },
+    {
+     "skill": "Stakeholder management",
+     "share": 0.0479,
+     "lift": 0.31
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.0711,
+     "lift": 0.29
+    }
+   ],
+   "10": [
+    {
+     "skill": "GAAP",
+     "share": 0.2576,
+     "lift": 16.24
+    },
+    {
+     "skill": "Pajak",
+     "share": 0.1426,
+     "lift": 14.36
+    },
+    {
+     "skill": "CPA",
+     "share": 0.3417,
+     "lift": 13.56
+    },
+    {
+     "skill": "Financial modeling",
+     "share": 0.044,
+     "lift": 4.99
+    },
+    {
+     "skill": "Forecasting",
+     "share": 0.1413,
+     "lift": 4.89
+    },
+    {
+     "skill": "SAP",
+     "share": 0.0795,
+     "lift": 3.51
+    },
+    {
+     "skill": "MBA",
+     "share": 0.0578,
+     "lift": 3.37
+    },
+    {
+     "skill": "Oracle",
+     "share": 0.0506,
+     "lift": 2.7
+    },
+    {
+     "skill": "Kemampuan analitis",
+     "share": 0.1097,
+     "lift": 2.56
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.502,
+     "lift": 1.65
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.2313,
+     "lift": 0.93
+    },
+    {
+     "skill": "Stakeholder management",
+     "share": 0.1268,
+     "lift": 0.81
+    }
+   ],
+   "11": [
+    {
+     "skill": "A/B testing",
+     "share": 0.054,
+     "lift": 14.42
+    },
+    {
+     "skill": "Figma",
+     "share": 0.0357,
+     "lift": 8.92
+    },
+    {
+     "skill": "Project management",
+     "share": 0.2367,
+     "lift": 2.45
+    },
+    {
+     "skill": "Presentasi",
+     "share": 0.0523,
+     "lift": 2.11
+    },
+    {
+     "skill": "Kemampuan analitis",
+     "share": 0.0839,
+     "lift": 1.96
+    },
+    {
+     "skill": "Stakeholder management",
+     "share": 0.2674,
+     "lift": 1.71
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.3654,
+     "lift": 1.2
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.2708,
+     "lift": 1.09
+    },
+    {
+     "skill": "Negosiasi",
+     "share": 0.0855,
+     "lift": 1.07
+    }
+   ],
+   "12": [
+    {
+     "skill": "ICU",
+     "share": 0.2478,
+     "lift": 23.88
+    },
+    {
+     "skill": "Registered nurse (RN)",
+     "share": 0.9408,
+     "lift": 22.0
+    },
+    {
+     "skill": "ACLS",
+     "share": 0.1998,
+     "lift": 20.82
+    },
+    {
+     "skill": "BLS",
+     "share": 0.5,
+     "lift": 16.62
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.1674,
+     "lift": 0.67
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.1641,
+     "lift": 0.54
+    }
+   ],
+   "13": [
+    {
+     "skill": "PMP",
+     "share": 0.1162,
+     "lift": 13.69
+    },
+    {
+     "skill": "Lisensi PE",
+     "share": 0.0362,
+     "lift": 6.6
+    },
+    {
+     "skill": "Project management",
+     "share": 0.5181,
+     "lift": 5.36
+    },
+    {
+     "skill": "Stakeholder management",
+     "share": 0.361,
+     "lift": 2.3
+    },
+    {
+     "skill": "Negosiasi",
+     "share": 0.1657,
+     "lift": 2.08
+    },
+    {
+     "skill": "Forecasting",
+     "share": 0.0429,
+     "lift": 1.48
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.4133,
+     "lift": 1.36
+    },
+    {
+     "skill": "Agile/Scrum",
+     "share": 0.0638,
+     "lift": 1.29
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.32,
+     "lift": 1.28
+    },
+    {
+     "skill": "Presentasi",
+     "share": 0.0305,
+     "lift": 1.23
+    },
+    {
+     "skill": "Kemampuan analitis",
+     "share": 0.0314,
+     "lift": 0.73
+    }
+   ],
+   "14": [
+    {
+     "skill": "HVAC",
+     "share": 0.1485,
+     "lift": 11.19
+    },
+    {
+     "skill": "Pengelasan",
+     "share": 0.0689,
+     "lift": 10.22
+    },
+    {
+     "skill": "PLC",
+     "share": 0.0837,
+     "lift": 8.06
+    },
+    {
+     "skill": "CDL",
+     "share": 0.0353,
+     "lift": 3.11
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.1124,
+     "lift": 0.45
+    },
+    {
+     "skill": "Project management",
+     "share": 0.0336,
+     "lift": 0.35
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.0886,
+     "lift": 0.29
+    }
+   ],
+   "15": [
+    {
+     "skill": "CDL",
+     "share": 0.0417,
+     "lift": 3.67
+    },
+    {
+     "skill": "Registered nurse (RN)",
+     "share": 0.0319,
+     "lift": 0.75
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.1369,
+     "lift": 0.55
+    },
+    {
+     "skill": "Negosiasi",
+     "share": 0.0303,
+     "lift": 0.38
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.0525,
+     "lift": 0.17
+    }
+   ],
+   "16": [
+    {
+     "skill": "Compliance",
+     "share": 0.064,
+     "lift": 2.72
+    },
+    {
+     "skill": "Security clearance",
+     "share": 0.0371,
+     "lift": 2.09
+    },
+    {
+     "skill": "Negosiasi",
+     "share": 0.1167,
+     "lift": 1.47
+    },
+    {
+     "skill": "Gelar S1 (bachelor)",
+     "share": 0.4218,
+     "lift": 1.39
+    },
+    {
+     "skill": "Kemampuan analitis",
+     "share": 0.0577,
+     "lift": 1.35
+    },
+    {
+     "skill": "Kepemimpinan",
+     "share": 0.269,
+     "lift": 1.08
+    },
+    {
+     "skill": "Stakeholder management",
+     "share": 0.152,
+     "lift": 0.97
+    },
+    {
+     "skill": "Project management",
+     "share": 0.0901,
+     "lift": 0.93
+    }
+   ]
+  }
+ },
+ "skill_flags_kolom": [
+  "Python",
+  "SQL",
+  "Java",
+  "JavaScript",
+  "TypeScript",
+  "C++",
+  "C#",
+  ".NET",
+  "R",
+  "Go (Golang)",
+  "Scala",
+  "PHP",
+  "Ruby",
+  "Kotlin",
+  "HTML/CSS",
+  "Bash/Shell",
+  "MATLAB",
+  "SAS",
+  "VBA",
+  "React",
+  "Node.js",
+  "Angular",
+  "Django/Flask",
+  "Spring Boot",
+  "Machine learning",
+  "Deep learning",
+  "NLP",
+  "Computer vision",
+  "Generative AI / LLM",
+  "TensorFlow",
+  "PyTorch",
+  "scikit-learn",
+  "pandas",
+  "Spark",
+  "Hadoop",
+  "Databricks",
+  "Snowflake",
+  "Airflow",
+  "Kafka",
+  "Tableau",
+  "Power BI",
+  "Looker",
+  "Statistik",
+  "Visualisasi data",
+  "ETL",
+  "Data warehouse",
+  "Big data",
+  "A/B testing",
+  "Predictive modeling",
+  "AWS",
+  "Azure",
+  "Google Cloud",
+  "Docker",
+  "Kubernetes",
+  "Terraform",
+  "CI/CD",
+  "Linux",
+  "Git",
+  "Jenkins",
+  "Microservices",
+  "REST API",
+  "DevOps",
+  "Cybersecurity",
+  "SIEM",
+  "Penetration testing",
+  "Security clearance",
+  "Excel",
+  "Microsoft Office",
+  "Salesforce",
+  "SAP",
+  "Oracle",
+  "Workday",
+  "QuickBooks",
+  "NetSuite",
+  "HubSpot",
+  "Jira",
+  "ServiceNow",
+  "AutoCAD",
+  "Revit",
+  "SolidWorks",
+  "Adobe Creative",
+  "Figma",
+  "Google Analytics",
+  "SEO",
+  "Digital marketing",
+  "Media sosial",
+  "CRM",
+  "ERP",
+  "Epic (EHR)",
+  "Project management",
+  "Agile/Scrum",
+  "Lean / Six Sigma",
+  "Budgeting",
+  "Forecasting",
+  "Financial modeling",
+  "GAAP",
+  "Audit",
+  "Pajak",
+  "Accounts payable",
+  "Payroll",
+  "Rencana strategis",
+  "P&L",
+  "Negosiasi",
+  "Stakeholder management",
+  "B2B sales",
+  "Cold calling",
+  "Target penjualan (quota)",
+  "Komisi",
+  "Supply chain",
+  "Procurement",
+  "Manajemen inventaris",
+  "Logistik",
+  "PMP",
+  "CPA",
+  "CFA",
+  "Lisensi PE",
+  "Security+",
+  "CISSP",
+  "SHRM",
+  "Series 7",
+  "CDL",
+  "OSHA",
+  "ServSafe",
+  "ITIL",
+  "CCNA",
+  "Registered nurse (RN)",
+  "BLS",
+  "ACLS",
+  "CNA",
+  "LPN",
+  "BCBA",
+  "Phlebotomy",
+  "ICU",
+  "EMR/EHR",
+  "HIPAA",
+  "Medical coding",
+  "Physical therapy",
+  "Travel nurse",
+  "Litigasi",
+  "Compliance",
+  "Bilingual / Spanyol",
+  "Mandarin",
+  "Prancis",
+  "Forklift",
+  "Customer service",
+  "Kasir / cash handling",
+  "Point of sale",
+  "HVAC",
+  "PLC",
+  "CNC",
+  "Pengelasan",
+  "Membaca blueprint",
+  "GD&T",
+  "Quality control",
+  "Preventive maintenance",
+  "Troubleshooting",
+  "SIM / driver's license",
+  "Angkat beban berat",
+  "Gelar S1 (bachelor)",
+  "Gelar S2 (master)",
+  "MBA",
+  "Gelar S3 (PhD)",
+  "Komunikasi",
+  "Kepemimpinan",
+  "Kerja tim",
+  "Pemecahan masalah",
+  "Teliti",
+  "Manajemen waktu",
+  "Kemampuan analitis",
+  "Multitasking",
+  "Presentasi"
+ ]
 }

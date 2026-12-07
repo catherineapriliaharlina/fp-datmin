@@ -253,6 +253,17 @@ with st.expander("Lihat semua faktor"):
             f'menaikkan atau menurunkannya (abu-abu = belum diisi). Ditambah puluhan kata lain yang pengaruhnya kecil. '
             f'Ini pola di data, bukan sebab-akibat.</p>')
 
+# ---- jenis pekerjaan (RQ3) + iklan mirip: dihitung dulu, dipakai juga untuk saran skill
+C = D.clusters()
+txt, _ = cluster_texts([ik["title"]], [ik["desc"]], C["cp"]["boiler"])
+zq = C["cp"]["vec"].transform(txt)
+sim = C["Z"] @ np.asarray(zq).ravel()
+top = np.argsort(sim)[::-1][:4]
+mirip = C["sim_meta"].iloc[top]
+klaster = D.klaster_dari_tetangga(sim)
+ss.cluster_saya = klaster
+cs = C["salary"].loc[klaster]
+
 # ---- simulasi skill + iklan mirip
 T.rule()
 kiri, kanan = st.columns(2, gap="large")
@@ -260,17 +271,18 @@ prem, _ = D.skills()
 full = f"{ik['title']} . {ik['desc']}"
 found = prem[[bool(r.search(full)) for r in prem.rx]]
 cand = prem[(prem.premi_pct > 0) & ~prem.skill.isin(found.skill)].copy()
-# relevansi: bidang utama iklan (paling banyak skill terdeteksi, seri -> premi tertinggi) > bidang lain yang terdeteksi
-utama_kat = None
-if len(found):
-    agg = found.groupby("kategori").premi_pct.agg(["size", "max"]).sort_values(["size", "max"], ascending=False)
-    utama_kat = agg.index[0]
-cand["relevan"] = np.where(cand.kategori == utama_kat, 2, np.where(cand.kategori.isin(found.kategori), 1, 0))
-cand = cand.sort_values(["relevan", "premi_pct"], ascending=False).head(4)
+# Saran = keahlian khas jenis pekerjaan iklan ini (sering diminta di iklan sejenis, data train);
+# cadangan bila kurang dari 4: bidang yang sama dengan keahlian yang terdeteksi di iklan.
+khas = [d["skill"] for d in D.skills_per_cluster().get(str(klaster), [])]
+cand["urut_khas"] = cand.skill.map({s: i for i, s in enumerate(khas)}).fillna(999)
+kat_found = set(found.kategori)
+cand["sebidang"] = cand.kategori.isin(kat_found).astype(int)
+cand = cand.sort_values(["urut_khas", "sebidang", "premi_pct"], ascending=[True, False, False]).head(4)
 with kiri:
     if len(cand):
         c0 = cand.iloc[0]
-        T.h2(f"Minta {T.awam(c0.skill)}? Biasanya {T.pct(c0.premi_pct)}", "Dibanding lowongan selevel. Centang untuk mencoba.")
+        T.h2(f"Minta {T.awam(c0.skill)}? Biasanya {T.pct(c0.premi_pct)}",
+             f"Keahlian yang sering diminta di iklan {cs.nama.lower()}, dibanding lowongan selevel. Centang untuk mencoba.")
         f = 1.0
         for _, c in cand.iterrows():
             if st.checkbox(f"{T.awam(c.skill)}  ·  {T.pct(c.premi_pct)}", key=f"sim_{c.skill}"):
@@ -283,15 +295,6 @@ with kiri:
                 + (f'<p class="gw-note">Sudah disebut di iklan: {T.esc(", ".join(map(T.awam, found.skill.head(8))))}.</p>' if len(found) else "")
                 + '<p class="gw-note">Ini bukan janji. Menambahkan kata di iklan tidak otomatis membuat gajinya naik.</p>')
 
-C = D.clusters()
-txt, _ = cluster_texts([ik["title"]], [ik["desc"]], C["cp"]["boiler"])
-zq = C["cp"]["vec"].transform(txt)
-sim = C["Z"] @ np.asarray(zq).ravel()
-top = np.argsort(sim)[::-1][:4]
-mirip = C["sim_meta"].iloc[top]
-klaster = int(C["cp"]["kmeans"].predict(zq)[0])
-ss.cluster_saya = klaster
-cs = C["salary"].loc[klaster]
 with kanan:
     T.h2(f"Iklan mirip dibayar {T.usd_ribu(mirip.normalized_salary.min())}–{T.usd_ribu(mirip.normalized_salary.max())}",
          "Gaji asli dari iklan dengan isi paling mirip.")
@@ -299,9 +302,12 @@ with kanan:
     for _, r in mirip.iterrows():
         tempat = T.STATE_FULL.get(r.state, r.state) if r.state != "Unknown" else ""
         info = " · ".join(x for x in [T.LEVEL.get(r.exp, r.exp), tempat] if x and x != "Tidak disebut")
-        rows.append(f'<div class="gw-row" style="grid-template-columns:minmax(0,1fr) 100px">'
-                    f'<span><span style="font-weight:500">{T.esc(r.title)}</span> '
-                    f'<span style="font-size:13px;color:{T.ABU}">· {T.esc(info)}</span></span>'
+        # selalu 2 baris: nama posisi (dipotong "…" bila kepanjangan), lalu level · lokasi
+        rows.append(f'<div class="gw-row" style="grid-template-columns:minmax(0,1fr) 100px;min-height:56px;padding:6px 0">'
+                    f'<span style="min-width:0"><span title="{T.esc(r.title)}" style="display:block;font-weight:500;'
+                    f'white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{T.esc(r.title)}</span>'
+                    f'<span style="display:block;font-size:13px;color:{T.ABU};white-space:nowrap;overflow:hidden;'
+                    f'text-overflow:ellipsis">{T.esc(info) or "&nbsp;"}</span></span>'
                     f'<span class="gw-mono" style="text-align:right">{T.usd(r.normalized_salary)}</span></div>')
     st.html("".join(rows) + f'<p class="gw-note" style="margin-top:10px">Termasuk jenis pekerjaan <strong>{T.esc(cs.nama)}</strong>: '
             f'gaji tengahnya {T.usd(cs["median"])}, separuhnya antara {T.usd(cs.q25)} dan {T.usd(cs.q75)}.</p>')

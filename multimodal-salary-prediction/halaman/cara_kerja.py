@@ -160,7 +160,10 @@ with st.expander("Detail teknis (untuk penguji)"):
         f"- **RQ2:** regresi log-gaji pada flag {info['n_skill_kamus']} skill kamus, kontrol {', '.join(info['kontrol'])}; "
         f"SE cluster per perusahaan; signifikan setelah koreksi FDR 5%: {info['n_signifikan_fdr5']} dari {info['n_skill_diuji']}.\n"
         f"- **RQ3:** KMeans (k = {rq3['k']}) pada vektor SVD teks (kalimat template dibuang); Kruskal-Wallis ε² = "
-        f"{str(round(rq3['epsilon2'], 2)).replace('.', ',')}. Kemiripan iklan = cosine.\n"
+        f"{str(round(rq3['epsilon2'], 2)).replace('.', ',')}. Kemiripan iklan = cosine. Di aplikasi, jenis pekerjaan sebuah "
+        f"iklan/profesi = klaster mayoritas (berbobot kemiripan) dari 200 iklan paling mirip.\n"
+        f"- **Cari profesi & saran keahlian:** dari 200 iklan paling mirip; 'sering diminta' = porsi iklan yang menyebut "
+        f"keahlian (≥5%); 'layak dipelajari' = keahlian berpremi positif signifikan (RQ2) yang muncul di ≥2% iklan itu.\n"
         f"- **RQ4:** model teks pada {T.num(n_us)} iklan bidang data AS 2025–2026 (sampel publik MotherDuck); label gaji "
         f"diekstrak dari teks, presisi ±94% (cek manual 100 iklan).")
 
