@@ -1,6 +1,6 @@
 """Halaman 1 — Gaji & profesi. Satu alur: (a) isi form -> (b) hasil.
 
-Nama posisi wajib; isi iklan opsional (tanpa isi iklan, model memakai nama posisi + atribut saja dan hasilnya
+Nama posisi wajib; deskripsi pekerjaan opsional (tanpa deskripsi, model memakai nama posisi + atribut saja dan hasilnya
 kurang tepat). Hasil: perkiraan model + rentang + cek tawaran + alasan, lalu profil profesi (src/profil.py).
 
 Lapisan isi (piramida terbalik): jawaban -> 4 alasan utama -> rincian (dibuka bila perlu).
@@ -79,12 +79,12 @@ def ubah():
 ss.setdefault("mode", "input")
 
 # =====================================================================================
-# (a) Keadaan isi iklan
+# (a) Keadaan isi form
 # =====================================================================================
 if ss.mode == "input" or "iklan" not in ss:
     base = ss.get("iklan", KOSONG)
     st.html('<h1 class="gw-h1">Berapa gaji wajar untuk posisi ini?</h1>'
-            '<p class="gw-lead">Tulis nama posisi, dan bila ada, tempelkan iklan lowongannya. Kami tunjukkan perkiraan gaji, '
+            '<p class="gw-lead">Tulis nama posisi, dan bila ada, deskripsi pekerjaannya. Kami tunjukkan perkiraan gaji, '
             'rentang wajarnya, dan apa yang membuat angkanya naik atau turun.</p>')
 
     def langkah(no: str, judul: str, catatan: str = ""):
@@ -94,14 +94,14 @@ if ss.mode == "input" or "iklan" not in ss:
     kiri, kanan = st.columns([1.75, 1], gap="large")
     with kiri:
         with st.form("iklan_form", border=False):
-            langkah("01", "Posisi dan iklan", "nama posisi wajib · isi iklan opsional")
+            langkah("01", "Posisi dan deskripsi", "nama posisi wajib · deskripsi opsional")
             title = st.text_input("Nama posisi", base["title"], placeholder="Contoh: Senior Data Analyst")
-            desc = st.text_area("Isi iklan (opsional)", base["desc"], height=220,
-                                placeholder="Tempelkan bagian tanggung jawab (responsibilities) dan persyaratan "
+            desc = st.text_area("Deskripsi pekerjaan (opsional)", base["desc"], height=220,
+                                placeholder="Tuliskan atau tempelkan tanggung jawab (responsibilities) dan persyaratan "
                                             "(requirements) dari iklan, dalam bahasa Inggris sesuai aslinya.",
-                                help="Kata-kata di iklan adalah petunjuk terkuat bagi model. Angka gaji yang tertulis "
-                                     "di iklan otomatis disembunyikan, jadi tidak ikut dihitung.")
-            st.html('<p class="gw-hint">Boleh dikosongkan bila hanya ingin melihat gambaran posisi. Dengan isi iklan (disarankan lebih dari 30 kata), perkiraan lebih tepat.</p>')
+                                help="Kata-kata dalam deskripsi adalah petunjuk terkuat bagi model. Angka gaji yang tertulis "
+                                     "di deskripsi otomatis disembunyikan, jadi tidak ikut dihitung.")
+            st.html('<p class="gw-hint">Boleh dikosongkan bila hanya ingin melihat gambaran posisi. Dengan deskripsi (disarankan lebih dari 30 kata), perkiraan lebih tepat.</p>')
 
             langkah("02", "Jabatan dan lokasi", "wajib")
             c1, c2 = st.columns(2)
@@ -116,7 +116,7 @@ if ss.mode == "input" or "iklan" not in ss:
             kerja = T.urut(ch["work_type"], T.URUT_KERJA)
             work_type = d1.selectbox("Tipe kerja", kerja, index=kerja.index(base["work_type"]), format_func=T.KERJA.get)
             satuan = T.urut(ch["pay_period"], T.URUT_SATUAN)
-            period = d2.selectbox("Gaji di iklan ditulis", satuan, index=satuan.index(base["period"]),
+            period = d2.selectbox("Satuan gaji", satuan, index=satuan.index(base["period"]),
                                   format_func=T.SATUAN.get)
             inds = ["Unknown"] + sorted((i for i in ch["industry_top"] if i != "Unknown"), key=str.lower)
             industry = d1.selectbox("Industri perusahaan", inds,
@@ -150,7 +150,7 @@ if ss.mode == "input" or "iklan" not in ss:
             col.button(nama, on_click=pakai_judul, args=(nama,), key=f"judul_{nama}", width="stretch")
         st.html('<div class="gw-aside" style="margin-top:22px"><div class="gw-aside-judul">Hasil yang ditampilkan</div>'
                 '<ol class="gw-list"><li>Perkiraan gaji tahunan beserta rentang wajarnya</li>'
-                '<li>Penilaian kewajaran tawaran gaji</li><li>Faktor dalam iklan yang menaikkan atau menurunkan perkiraan</li>'
+                '<li>Penilaian kewajaran tawaran gaji</li><li>Faktor dalam deskripsi yang menaikkan atau menurunkan perkiraan</li>'
                 '<li>Keahlian yang berkaitan dengan gaji lebih tinggi untuk posisi ini</li></ol></div>'
                 '<div class="gw-aside" style="margin-top:22px"><div class="gw-aside-judul">Cakupan data</div>'
                 '<p class="gw-hint" style="margin-top:4px">Model dilatih dari 34 ribu iklan LinkedIn di Amerika Serikat yang mencantumkan '
@@ -175,12 +175,12 @@ n_kata = len((ik["desc"] or "").split())
 a, b = st.columns([6, 1], vertical_alignment="center")
 a.html(f'<div class="gw-summary"><span style="color:{T.ABU}">Yang dicek:</span>'
        f'<strong>{T.esc(ik["title"] or "(tanpa nama posisi)")}</strong><span>· {T.esc(T.STATE_FULL.get(ik["state"], ik["state"]))}'
-       f' · {T.esc(T.LEVEL.get(ik["exp"], ik["exp"]))} · ' + (f'{n_kata} kata iklan' if n_kata else 'tanpa isi iklan') + '</span></div>')
+       f' · {T.esc(T.LEVEL.get(ik["exp"], ik["exp"]))} · ' + (f'deskripsi {n_kata} kata' if n_kata else 'tanpa deskripsi') + '</span></div>')
 b.button("Ubah", on_click=ubah, type="tertiary", key="ubah_atas")
 if n_kata == 0:
-    st.info("Perkiraan ini hanya dari nama posisi, level, dan lokasi. Tempelkan isi iklan untuk hasil yang lebih tepat.")
+    st.info("Perkiraan ini hanya dari nama posisi, level, dan lokasi. Tambahkan deskripsi pekerjaan untuk hasil yang lebih tepat.")
 elif n_kata < 30:
-    st.warning("Isi iklannya pendek (kurang dari 30 kata). Perkiraan kurang tepat karena isi iklan adalah petunjuk terkuat.")
+    st.warning("Deskripsinya pendek (kurang dari 30 kata). Perkiraan kurang tepat karena deskripsi adalah petunjuk terkuat.")
 
 # ---- posisi di pasar (fitur 4): dibanding lowongan selevel di negara bagian yang sama
 ref = D.reference()
@@ -192,7 +192,7 @@ posisi = (peer.normalized_salary < pred).mean() * 100
 
 # ---- jawaban + tawaran
 kiri, kanan = st.columns([3, 2], gap="large", vertical_alignment="bottom")
-kiri.html(f'<div style="padding-top:18px"><div style="font-size:16px;color:{T.ABU}">Gaji wajar untuk {"iklan" if n_kata else "posisi"} ini</div>'
+kiri.html(f'<div style="padding-top:18px"><div style="font-size:16px;color:{T.ABU}">Gaji wajar untuk posisi ini</div>'
           f'<div class="gw-big" style="margin-top:6px">{T.usd(pred)}</div>'
           f'<div style="margin-top:10px;font-size:18px;color:#3B414C">setahun (≈ {T.usd(pred / HOURS_PER_YEAR)}/jam) · '
           f'biasanya antara <strong style="color:{T.TINTA}">{T.usd(lo)}</strong> dan '
@@ -258,7 +258,7 @@ if offer and xmin <= offer <= xmax:
             x=X, y=alt.Y("ty:Q", scale=SY, axis=None), text="lab:N"),
     ]
 st.altair_chart(T.alt_theme(alt.layer(*layers).properties(height=150)), width="stretch")
-st.html('<p class="gw-note">Tiap titik = satu tebakan yang masuk akal untuk gaji iklan ini. Makin rapat, makin mungkin.</p>')
+st.html('<p class="gw-note">Tiap titik = satu tebakan yang masuk akal untuk gaji posisi ini. Makin rapat, makin mungkin.</p>')
 
 # ---- alasan
 df, dasar = P.kontribusi(m, row)
@@ -277,7 +277,7 @@ for col, u in zip(cols, utama):
 tanda = P.tandai_iklan(ik["desc"], df)
 if tanda:
     st.html(f'<div style="margin-top:20px;max-width:840px"><div style="font-size:13px;font-weight:600;color:{T.ABU}">'
-            f'Yang kami tandai di iklanmu</div><p style="margin:6px 0 0;font-size:16px;line-height:1.9;color:#3B414C">'
+            f'Yang kami tandai di deskripsimu</div><p style="margin:6px 0 0;font-size:16px;line-height:1.9;color:#3B414C">'
             f'{tanda}</p><div class="gw-note">Kata yang paling menaikkan perkiraan.</div></div>')
 
 with st.expander("Lihat semua faktor"):
@@ -293,7 +293,7 @@ with st.expander("Lihat semua faktor"):
                     f'<span>{T.esc(r.label)}</span><span style="position:relative;height:8px;border-left:1px solid #A8ADB6;margin-left:30%">'
                     f'<span style="position:absolute;top:0;height:8px;left:{kiri_bar};width:{lebar:.1f}%;background:{w}"></span></span>'
                     f'<span class="gw-mono" style="text-align:right;color:{w}">{T.pct(r.pct, 1)}</span></div>')
-    st.html("".join(rows) + f'<p class="gw-note">Hitungan dimulai dari angka dasar {T.usd(dasar)}, lalu tiap hal di iklan '
+    st.html("".join(rows) + f'<p class="gw-note">Hitungan dimulai dari angka dasar {T.usd(dasar)}, lalu tiap hal di deskripsi dan isian form '
             f'menaikkan atau menurunkannya (abu-abu = belum diisi). Ditambah puluhan kata lain yang pengaruhnya kecil. '
             f'Ini pola di data, bukan sebab-akibat.</p>')
 
@@ -316,7 +316,7 @@ st.html(f'<div class="gw-mono" style="font-size:13px;color:{T.ABU}">Profil profe
         f'{T.usd(np.median(gaji_mirip))}</strong> (separuhnya antara {T.usd(np.quantile(gaji_mirip, .25))} dan '
         f'{T.usd(np.quantile(gaji_mirip, .75))}). Posisi ini termasuk jenis pekerjaan <strong style="color:{T.TINTA}">'
         f'{T.esc(cs.nama.lower())}</strong>: gaji tengahnya {T.usd(cs["median"])}, separuhnya antara {T.usd(cs.q25)} dan '
-        f'{T.usd(cs.q75)}.' + (f' Keahlian yang sudah disebut di iklanmu: {T.esc(", ".join(map(T.awam, found.skill.head(8))))}.'
+        f'{T.usd(cs.q75)}.' + (f' Keahlian yang sudah disebut di deskripsimu: {T.esc(", ".join(map(T.awam, found.skill.head(8))))}.'
                                if len(found) else "") + '</p>')
 T.rule()
 profil.tampilkan(tetangga, ik["title"] or "ini", set(found.skill), pred=pred)

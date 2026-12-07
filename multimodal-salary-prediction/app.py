@@ -1,7 +1,7 @@
 """Gaji Wajar — aplikasi Streamlit (2 halaman).
 
 Halaman:
-  1. Gaji & profesi     (halaman/cek_gaji.py)          satu form (nama posisi wajib, isi iklan opsional) -> prediksi
+  1. Gaji & profesi     (halaman/cek_gaji.py)          satu form (nama posisi wajib, deskripsi opsional) -> prediksi
                                                       model + profil profesi dari 200 iklan termirip (src/profil.py)
   2. Hasil penelitian   (halaman/hasil_penelitian.py)  4 sub-halaman RQ1–RQ4 dengan garis 4 node, detail teknis per RQ
 

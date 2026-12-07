@@ -71,7 +71,7 @@ Dua halaman, bahasa awam, palet "Stabilo" (kuning hanya untuk hal yang berhubung
 
 | Halaman | Isi |
 |---|---|
-| **Gaji & profesi** | Satu form 3 langkah: nama posisi (wajib), isi iklan (opsional, bikin lebih tepat), level & lokasi, info tambahan → perkiraan gaji model (RQ1) + rentang 80% + plot 20 kemungkinan, cek tawaran, 4 alasan utama, kata distabilo (bila ada isi iklan), posisi di pasar; lalu **profil profesi** (`src/profil.py`): keahlian yang biasanya diminta (teknis / soft skill / pendidikan, lisensi & sertifikasi), posisi yang berkaitan, keahlian yang layak dipelajari (premi RQ2) |
+| **Gaji & profesi** | Satu form 3 langkah: nama posisi (wajib), deskripsi pekerjaan (opsional, bikin lebih tepat), level & lokasi, info tambahan → perkiraan gaji model (RQ1) + rentang 80% + plot 20 kemungkinan, cek tawaran, 4 alasan utama, kata distabilo (bila ada deskripsi), posisi di pasar; lalu **profil profesi** (`src/profil.py`): keahlian yang biasanya diminta (teknis / soft skill / pendidikan, lisensi & sertifikasi), posisi yang berkaitan, keahlian yang layak dipelajari (premi RQ2) |
 | **Hasil penelitian** | 4 sub-halaman dengan garis 4 node: RQ1 info vs isi iklan (+ alur data & aturan anti-kebocoran), RQ2 keahlian & gaji, RQ3 17 jenis pekerjaan, RQ4 uji 2025–2026. Tiap RQ punya "Detail teknis" sendiri untuk penguji |
 
 Batasan data selalu tampil (catatan kaki + halaman Hasil penelitian).
