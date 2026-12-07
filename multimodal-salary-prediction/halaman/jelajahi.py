@@ -39,7 +39,7 @@ q = (q or "").strip() or (contoh or "")
 def judul_pendek(t: str) -> str:
     t = re.sub(r"\s*[\(\[|].*$", "", str(t))                 # buang "(Remote)", "| NYC", ...
     t = re.sub(r"\s+[-–—]\s+.*$", "", t)                     # buang " - Kota/Divisi"
-    return re.sub(r"\s+", " ", t).strip(" ,-").title()
+    return re.sub(r"\s+", " ", t).strip(" ,-")
 
 
 if q:
@@ -76,8 +76,11 @@ if q:
     kiri, kanan = st.columns(2, gap="large")
     with kiri:
         nb["posisi"] = nb.title.map(judul_pendek)
-        pos = (nb.groupby("posisi").normalized_salary.agg(["size", "median"])
+        nb["kunci"] = nb.posisi.str.lower()
+        tampil = nb.groupby("kunci").posisi.agg(lambda s: s.mode().iloc[0])     # ejaan yang paling sering dipakai
+        pos = (nb.groupby("kunci").normalized_salary.agg(["size", "median"])
                .sort_values(["size", "median"], ascending=False).head(8))
+        pos.index = pos.index.map(tampil)
         T.h2("Posisi yang berkaitan", "Nama posisi yang paling sering muncul di iklan yang mirip, beserta gaji tengahnya.")
         st.html("".join(
             f'<div class="gw-row" style="grid-template-columns:minmax(0,1fr) 64px 100px">'
