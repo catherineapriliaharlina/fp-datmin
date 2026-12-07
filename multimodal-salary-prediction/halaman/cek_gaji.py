@@ -1,6 +1,7 @@
-"""Halaman 1 — Gaji & profesi. Dua cara mulai:
-  - "Saya punya iklan lowongan": (a) isi iklan -> (b) hasil prediksi model + profil profesi
-  - "Saya baru punya nama posisi": ringkasan 200 iklan termirip + profil profesi
+"""Halaman 1 — Gaji & profesi. Satu alur: (a) isi form -> (b) hasil.
+
+Nama posisi wajib; isi iklan opsional (tanpa isi iklan, model memakai nama posisi + atribut saja dan hasilnya
+kurang tepat). Hasil: perkiraan model + rentang + cek tawaran + alasan, lalu profil profesi (src/profil.py).
 
 Lapisan isi (piramida terbalik): jawaban -> 4 alasan utama -> rincian (dibuka bila perlu).
 """
@@ -63,57 +64,27 @@ def pakai_contoh(nama: str):
     ss.mode = "hasil"
 
 
+JUDUL_SAJA = ["Data Analyst", "Registered Nurse", "Accountant"]
+
+
+def pakai_judul(nama: str):
+    ss.iklan = {**KOSONG, "title": nama}
+    ss.mode = "hasil"
+
+
 def ubah():
     ss.mode = "input"
 
 
 ss.setdefault("mode", "input")
 
-MODE_IKLAN, MODE_POSISI = "Saya punya iklan lowongan", "Saya baru punya nama posisi"
-cara = st.segmented_control("Mulai dari", [MODE_IKLAN, MODE_POSISI], default=MODE_IKLAN, key="cara",
-                            label_visibility="collapsed") or MODE_IKLAN
-
-# =====================================================================================
-# Mode "nama posisi": ringkasan 200 iklan termirip (tanpa prediksi model)
-# =====================================================================================
-if cara == MODE_POSISI:
-    st.html('<h1 class="gw-h1">Profesi apa yang kamu incar?</h1>'
-            '<p class="gw-lead">Ketik nama posisinya. Kami rangkum 200 iklan yang paling mirip: gajinya, keahlian yang '
-            'biasanya diminta, posisi yang berkaitan, dan keahlian yang layak dipelajari.</p>')
-    kq, _ = st.columns([2, 1])
-    q = kq.text_input("Nama posisi", key="cari_profesi", placeholder="Contoh: Data Analyst, Registered Nurse, Accountant")
-    contoh_q = kq.pills("Contoh", ["Data Analyst", "Software Engineer", "Registered Nurse", "Accountant",
-                                   "Marketing Manager"], selection_mode="single", label_visibility="collapsed",
-                        key="cari_contoh")
-    q = (q or "").strip() or (contoh_q or "")
-    if q:
-        Cq = D.clusters()
-        sim_q = Cq["Z"] @ D.vektor_teks(q)
-        top_q = np.argsort(sim_q)[::-1][:200]
-        gaji_q = Cq["sim_meta"].normalized_salary.values[top_q]
-        nama_q = Cq["salary"].loc[D.klaster_dari_tetangga(sim_q)].nama
-        st.html(f'<div style="margin-top:22px;padding-top:16px;border-top:1px solid {T.GARIS}">'
-                f'<div style="font-size:15px;color:{T.ABU}">Gaji tengah iklan yang mirip “{T.esc(q)}”</div>'
-                f'<div class="gw-big" style="font-size:60px;margin-top:4px">{T.usd(np.median(gaji_q))}</div>'
-                f'<div style="font-size:17px;color:#3B414C;margin-top:8px">setahun · separuhnya antara <strong style="color:{T.TINTA}">'
-                f'{T.usd(np.quantile(gaji_q, .25))}</strong> dan <strong style="color:{T.TINTA}">{T.usd(np.quantile(gaji_q, .75))}'
-                f'</strong> · termasuk jenis pekerjaan <strong style="color:{T.TINTA}">{T.esc(nama_q.lower())}</strong></div>'
-                f'<p class="gw-note">Ringkasan dari 200 iklan dengan isi paling mirip. Untuk menilai satu iklan atau tawaran '
-                f'tertentu, pilih "{MODE_IKLAN}" di atas.</p></div>')
-        T.rule()
-        profil.tampilkan(top_q, q)
-    T.footer("Sumber: 34.013 iklan lowongan LinkedIn di Amerika Serikat yang mencantumkan gaji, Maret–April 2024. "
-             "Perkiraan pasar, bukan nasihat gaji perorangan.")
-    st.page_link("halaman/hasil_penelitian.py", label="Hasil penelitian & batasan →")
-    st.stop()
-
 # =====================================================================================
 # (a) Keadaan isi iklan
 # =====================================================================================
 if ss.mode == "input" or "iklan" not in ss:
     base = ss.get("iklan", KOSONG)
-    st.html('<h1 class="gw-h1">Berapa gaji wajar untuk lowongan ini?</h1>'
-            '<p class="gw-lead">Tempel iklan lowongan kerja di AS. Kami baca isinya, lalu tunjukkan perkiraan gaji, '
+    st.html('<h1 class="gw-h1">Berapa gaji wajar untuk posisi ini?</h1>'
+            '<p class="gw-lead">Tulis nama posisi, dan bila ada, tempelkan iklan lowongannya. Kami tunjukkan perkiraan gaji, '
             'rentang wajarnya, dan apa yang membuat angkanya naik atau turun.</p>')
 
     def langkah(no: str, judul: str, catatan: str = ""):
@@ -123,14 +94,14 @@ if ss.mode == "input" or "iklan" not in ss:
     kiri, kanan = st.columns([1.75, 1], gap="large")
     with kiri:
         with st.form("iklan_form", border=False):
-            langkah("01", "Deskripsi lowongan", "wajib · paling menentukan hasil")
+            langkah("01", "Posisi dan iklan", "nama posisi wajib · isi iklan opsional")
             title = st.text_input("Nama posisi", base["title"], placeholder="Contoh: Senior Data Analyst")
-            desc = st.text_area("Isi iklan", base["desc"], height=240,
+            desc = st.text_area("Isi iklan (opsional)", base["desc"], height=220,
                                 placeholder="Tempelkan bagian tanggung jawab (responsibilities) dan persyaratan "
                                             "(requirements) dari iklan, dalam bahasa Inggris sesuai aslinya.",
                                 help="Kata-kata di iklan adalah petunjuk terkuat bagi model. Angka gaji yang tertulis "
                                      "di iklan otomatis disembunyikan, jadi tidak ikut dihitung.")
-            st.html('<p class="gw-hint">Semakin lengkap deskripsinya, semakin akurat perkiraannya. Disarankan lebih dari 30 kata.</p>')
+            st.html('<p class="gw-hint">Boleh dikosongkan bila hanya ingin melihat gambaran posisi. Dengan isi iklan (disarankan lebih dari 30 kata), perkiraan lebih tepat.</p>')
 
             langkah("02", "Jabatan dan lokasi", "wajib")
             c1, c2 = st.columns(2)
@@ -158,8 +129,8 @@ if ss.mode == "input" or "iklan" not in ss:
             st.html('<div style="height:6px"></div>')
             go = st.form_submit_button("Hitung gaji wajar", type="primary", width="stretch")
         if go:
-            if not title.strip() and not desc.strip():
-                st.warning("Isi minimal nama posisi atau isi iklannya dulu.")
+            if not title.strip():
+                st.warning("Isi nama posisinya dulu.")
             else:
                 ss.iklan = dict(title=title.strip(), desc=desc.strip(), exp=exp, state=state, work_type=work_type,
                                 industry=industry, size=size, period=period, remote="Yes" if remote else "Unknown")
@@ -172,6 +143,11 @@ if ss.mode == "input" or "iklan" not in ss:
         for nama, info in zip(CONTOH, ["Senior · California · tahunan", "Pemula · Texas · per jam", "Menengah-senior · New York"]):
             st.button(f"{CONTOH[nama]['title']}  \n{info}", on_click=pakai_contoh, args=(nama,), key=f"contoh_{nama}",
                       width="stretch")
+        st.html('<div class="gw-aside" style="margin-top:22px"><div class="gw-aside-judul">Cukup nama posisi</div>'
+                '<p class="gw-hint" style="margin:2px 0 10px">Tanpa iklan: gambaran gaji dan keahlian untuk posisi ini.</p></div>')
+        cj = st.columns(3)
+        for col, nama in zip(cj, JUDUL_SAJA):
+            col.button(nama, on_click=pakai_judul, args=(nama,), key=f"judul_{nama}", width="stretch")
         st.html('<div class="gw-aside" style="margin-top:22px"><div class="gw-aside-judul">Hasil yang ditampilkan</div>'
                 '<ol class="gw-list"><li>Perkiraan gaji tahunan beserta rentang wajarnya</li>'
                 '<li>Penilaian kewajaran tawaran gaji</li><li>Faktor dalam iklan yang menaikkan atau menurunkan perkiraan</li>'
@@ -197,11 +173,13 @@ n_kata = len((ik["desc"] or "").split())
 
 # ---- ringkasan iklan
 a, b = st.columns([6, 1], vertical_alignment="center")
-a.html(f'<div class="gw-summary"><span style="color:{T.ABU}">Iklan yang dicek:</span>'
+a.html(f'<div class="gw-summary"><span style="color:{T.ABU}">Yang dicek:</span>'
        f'<strong>{T.esc(ik["title"] or "(tanpa nama posisi)")}</strong><span>· {T.esc(T.STATE_FULL.get(ik["state"], ik["state"]))}'
-       f' · {T.esc(T.LEVEL.get(ik["exp"], ik["exp"]))} · {n_kata} kata</span></div>')
-b.button("Ubah iklan", on_click=ubah, type="tertiary", key="ubah_atas")
-if n_kata < 30:
+       f' · {T.esc(T.LEVEL.get(ik["exp"], ik["exp"]))} · ' + (f'{n_kata} kata iklan' if n_kata else 'tanpa isi iklan') + '</span></div>')
+b.button("Ubah", on_click=ubah, type="tertiary", key="ubah_atas")
+if n_kata == 0:
+    st.info("Perkiraan ini hanya dari nama posisi, level, dan lokasi. Tempelkan isi iklan untuk hasil yang lebih tepat.")
+elif n_kata < 30:
     st.warning("Isi iklannya pendek (kurang dari 30 kata). Perkiraan kurang tepat karena isi iklan adalah petunjuk terkuat.")
 
 # ---- posisi di pasar (fitur 4): dibanding lowongan selevel di negara bagian yang sama
@@ -214,7 +192,7 @@ posisi = (peer.normalized_salary < pred).mean() * 100
 
 # ---- jawaban + tawaran
 kiri, kanan = st.columns([3, 2], gap="large", vertical_alignment="bottom")
-kiri.html(f'<div style="padding-top:18px"><div style="font-size:16px;color:{T.ABU}">Gaji wajar untuk iklan ini</div>'
+kiri.html(f'<div style="padding-top:18px"><div style="font-size:16px;color:{T.ABU}">Gaji wajar untuk {"iklan" if n_kata else "posisi"} ini</div>'
           f'<div class="gw-big" style="margin-top:6px">{T.usd(pred)}</div>'
           f'<div style="margin-top:10px;font-size:18px;color:#3B414C">setahun (≈ {T.usd(pred / HOURS_PER_YEAR)}/jam) · '
           f'biasanya antara <strong style="color:{T.TINTA}">{T.usd(lo)}</strong> dan '
@@ -319,7 +297,7 @@ with st.expander("Lihat semua faktor"):
             f'menaikkan atau menurunkannya (abu-abu = belum diisi). Ditambah puluhan kata lain yang pengaruhnya kecil. '
             f'Ini pola di data, bukan sebab-akibat.</p>')
 
-# ---- profil profesi dari 200 iklan termirip (sama dengan mode "nama posisi")
+# ---- profil profesi dari 200 iklan termirip
 C = D.clusters()
 txt, _ = cluster_texts([ik["title"]], [ik["desc"]], C["cp"]["boiler"])
 sim = C["Z"] @ np.asarray(C["cp"]["vec"].transform(txt)).ravel()
@@ -330,10 +308,13 @@ cs = C["salary"].loc[klaster]
 prem, _ = D.skills()
 full = f"{ik['title']} . {ik['desc']}"
 found = prem[[bool(r.search(full)) for r in prem.rx]]
+gaji_mirip = C["sim_meta"].normalized_salary.values[tetangga]
 
 T.rule(ink=True)
 st.html(f'<div class="gw-mono" style="font-size:13px;color:{T.ABU}">Profil profesi</div>'
-        f'<p class="gw-lead" style="margin-top:4px">Iklan ini termasuk jenis pekerjaan <strong style="color:{T.TINTA}">'
+        f'<p class="gw-lead" style="margin-top:4px">Di 200 iklan yang paling mirip, gaji tengahnya <strong style="color:{T.TINTA}">'
+        f'{T.usd(np.median(gaji_mirip))}</strong> (separuhnya antara {T.usd(np.quantile(gaji_mirip, .25))} dan '
+        f'{T.usd(np.quantile(gaji_mirip, .75))}). Posisi ini termasuk jenis pekerjaan <strong style="color:{T.TINTA}">'
         f'{T.esc(cs.nama.lower())}</strong>: gaji tengahnya {T.usd(cs["median"])}, separuhnya antara {T.usd(cs.q25)} dan '
         f'{T.usd(cs.q75)}.' + (f' Keahlian yang sudah disebut di iklanmu: {T.esc(", ".join(map(T.awam, found.skill.head(8))))}.'
                                if len(found) else "") + '</p>')

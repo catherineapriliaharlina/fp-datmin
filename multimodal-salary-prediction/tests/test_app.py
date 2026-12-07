@@ -45,16 +45,19 @@ def main():
         cek(at, f"contoh 1-klik: {nama}")
         at.button(key="ubah_atas").click().run()
 
-    # mode "nama posisi" di halaman yang sama
-    at.segmented_control(key="cara").set_value("Saya baru punya nama posisi").run()
-    cek(at, "mode nama posisi")
-    for profesi in ("Data Analyst", "Registered Nurse", "Paralegal"):
-        at.text_input(key="cari_profesi").input(profesi).run()
-        cek(at, f"nama posisi: {profesi}")
-        html = " ".join(str(h.proto) for h in at.get("html"))
-        assert "Posisi yang berkaitan" in html and "Yang biasanya diminta" in html and "Soft skill" in html, "profil tidak tampil"
-    at.segmented_control(key="cara").set_value("Saya punya iklan lowongan").run()
-    cek(at, "kembali ke mode iklan")
+    # cukup nama posisi (isi iklan kosong), lewat form
+    at.text_input[0].input("Data Analyst")
+    at.text_area[0].input("")
+    at.button(key="FormSubmitter:iklan_form-Hitung gaji wajar").click().run()
+    cek(at, "cukup nama posisi lewat form")
+    html = " ".join(str(h.proto) for h in at.get("html"))
+    assert "Gaji wajar" in html and "Posisi yang berkaitan" in html and "Soft skill" in html, "hasil/profil tidak tampil"
+    assert any("hanya dari nama posisi" in str(i.proto) for i in at.info), "catatan tanpa isi iklan tidak tampil"
+    at.button(key="ubah_atas").click().run()
+    for nama in ("Registered Nurse", "Accountant"):
+        at.button(key=f"judul_{nama}").click().run()
+        cek(at, f"tombol cepat nama posisi: {nama}")
+        at.button(key="ubah_atas").click().run()
 
     # hasil penelitian: 4 sub-halaman lewat node
     at.switch_page("halaman/hasil_penelitian.py").run()
