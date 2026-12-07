@@ -295,22 +295,20 @@ kiri, kanan = st.columns(2, gap="large")
 prem, _ = D.skills()
 full = f"{ik['title']} . {ik['desc']}"
 found = prem[[bool(r.search(full)) for r in prem.rx]]
-cand = prem[(prem.premi_pct > 0) & ~prem.skill.isin(found.skill)].copy()
-# Saran = keahlian khas jenis pekerjaan iklan ini (sering diminta di iklan sejenis, data train);
-# cadangan bila kurang dari 4: bidang yang sama dengan keahlian yang terdeteksi di iklan.
-khas = [d["skill"] for d in D.skills_per_cluster().get(str(klaster), [])]
-cand["urut_khas"] = cand.skill.map({s: i for i, s in enumerate(khas)}).fillna(999)
-kat_found = set(found.kategori)
-cand["sebidang"] = cand.kategori.isin(kat_found).astype(int)
-cand = cand.sort_values(["urut_khas", "sebidang", "premi_pct"], ascending=[True, False, False]).head(4)
+# Saran = keahlian yang sering diminta dan khas di 200 iklan paling mirip dengan iklan ini (bukan seluruh
+# jenis pekerjaan: satu jenis bisa mencampur analis data, product manager, analis keuangan, ...)
+tetangga = np.argsort(sim)[::-1][:200]
+cand = D.saran_skill(tetangga, set(found.skill))
 with kiri:
     if len(cand):
         c0 = cand.iloc[0]
         T.h2(f"Minta {T.awam(c0.skill)}? Biasanya {T.pct(c0.premi_pct)}",
-             f"Keahlian yang sering diminta di iklan {cs.nama.lower()}, dibanding lowongan selevel. Centang untuk mencoba.")
+             "Keahlian yang sering diminta di iklan yang mirip dengan iklan ini. Persen = beda gaji dibanding "
+             "lowongan selevel. Centang untuk mencoba.")
         f = 1.0
         for _, c in cand.iterrows():
-            if st.checkbox(f"{T.awam(c.skill)}  ·  {T.pct(c.premi_pct)}", key=f"sim_{c.skill}"):
+            if st.checkbox(f"{T.awam(c.skill)}  ·  {T.pct(c.premi_pct)}  ·  diminta di {c.share:.0f}% iklan mirip",
+                           key=f"sim_{c.skill}"):
                 f *= 1 + c.premi_pct / 100
         delta = f"{T.pct((f - 1) * 100, 1)}" if f > 1 else ""
         st.html(f'<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:4px">'

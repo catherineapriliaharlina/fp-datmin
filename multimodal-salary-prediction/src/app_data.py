@@ -95,6 +95,37 @@ def skill_flags():
 
 
 @st.cache_data
+def kamus() -> pd.DataFrame:
+    """Kamus skill lengkap (config/skills.csv): skill, kategori, pola."""
+    return pd.read_csv(ROOT / "config" / "skills.csv", dtype=str).fillna("")
+
+
+def frekuensi_skill(top: np.ndarray) -> pd.DataFrame:
+    """Porsi (%) iklan di `top` yang menyebut tiap skill kamus + lift (porsi / porsi di semua iklan)."""
+    M, kolom = skill_flags()
+    if M is None:
+        return pd.DataFrame(columns=["skill", "share", "lift"])
+    semua = np.asarray(M.mean(axis=0)).ravel()
+    sh = np.asarray(M[top].mean(axis=0)).ravel()
+    return pd.DataFrame({"skill": kolom, "share": sh * 100, "lift": sh / np.clip(semua, 1e-6, None)})
+
+
+def saran_skill(top: np.ndarray, sudah: set[str] = frozenset(), n: int = 4, min_share: float = 3.0,
+                min_premi: float = 5.0) -> pd.DataFrame:
+    """Keahlian yang layak dipelajari untuk iklan/profesi yang tetangganya `top` (200 iklan termirip).
+
+    Syarat: premi positif & signifikan (RQ2) minimal `min_premi`%, muncul di >= `min_share`% iklan tetangga,
+    bukan gelar pendidikan (bukan keahlian yang bisa dipelajari dalam waktu singkat), belum disebut di iklan.
+    Urutan relevansi = porsi x log(1 + lift): sering diminta DAN khas untuk jenis iklan ini.
+    """
+    prem, _ = skills()
+    f = frekuensi_skill(top).merge(prem[["skill", "kategori", "premi_pct", "n_lowongan"]], on="skill")
+    f = f[(f.premi_pct >= min_premi) & (f.share >= min_share) & (f.kategori != "Pendidikan") & ~f.skill.isin(sudah)]
+    f = f.assign(skor=f.share * np.log1p(f.lift)).sort_values("skor", ascending=False)
+    return f.head(n).reset_index(drop=True)
+
+
+@st.cache_data
 def reference() -> pd.DataFrame:
     return pd.read_parquet(ROOT / "models" / "reference.parquet")
 

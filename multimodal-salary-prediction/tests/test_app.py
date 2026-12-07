@@ -51,7 +51,7 @@ def main():
         at.text_input(key="cari_profesi").input(profesi).run()
         cek(at, f"cari profesi: {profesi}")
         html = " ".join(str(h.proto) for h in at.get("html"))
-        assert "Posisi yang berkaitan" in html and "Keahlian yang sering diminta" in html, "hasil cari profesi tidak tampil"
+        assert "Posisi yang berkaitan" in html and "Yang biasanya diminta" in html and "Soft skill" in html, "hasil cari profesi tidak tampil"
     at.switch_page("halaman/cara_kerja.py").run()
     cek(at, "halaman Cara kerja")
     print("SEMUA LULUS")

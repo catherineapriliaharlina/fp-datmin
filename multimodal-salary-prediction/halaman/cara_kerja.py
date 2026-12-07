@@ -163,7 +163,7 @@ with st.expander("Detail teknis (untuk penguji)"):
         f"{str(round(rq3['epsilon2'], 2)).replace('.', ',')}. Kemiripan iklan = cosine. Di aplikasi, jenis pekerjaan sebuah "
         f"iklan/profesi = klaster mayoritas (berbobot kemiripan) dari 200 iklan paling mirip.\n"
         f"- **Cari profesi & saran keahlian:** dari 200 iklan paling mirip; 'sering diminta' = porsi iklan yang menyebut "
-        f"keahlian (≥5%); 'layak dipelajari' = keahlian berpremi positif signifikan (RQ2) yang muncul di ≥2% iklan itu.\n"
+        f"keahlian (≥3%), dikelompokkan menjadi teknis, soft skill, serta pendidikan, lisensi & sertifikasi (Komisi & Target penjualan tidak ditampilkan: skema gaji, dan \"commission\" sering berarti Joint Commission); 'layak dipelajari' (juga saran di Cek gaji) = keahlian berpremi signifikan ≥ +5% (RQ2), bukan gelar pendidikan, muncul di ≥3% iklan itu, diurutkan menurut porsi × log(1 + lift).\n"
         f"- **RQ4:** model teks pada {T.num(n_us)} iklan bidang data AS 2025–2026 (sampel publik MotherDuck); label gaji "
         f"diekstrak dari teks, presisi ±94% (cek manual 100 iklan).")
 

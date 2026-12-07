@@ -59,18 +59,40 @@ if q:
             f'termasuk jenis pekerjaan <strong style="color:{T.TINTA}">{T.esc(nama_k.lower())}</strong></div>'
             f'<p class="gw-note">Dihitung dari {N_MIRIP} iklan dengan isi paling mirip. Untuk perkiraan satu iklan tertentu, pakai halaman Cek gaji.</p></div>')
 
-    # ---- keahlian
-    M, kolom = D.skill_flags()
+    # ---- yang biasanya diminta: dikelompokkan teknis / soft skill / pendidikan & sertifikasi
     prem, _ = D.skills()
-    if M is not None:
-        share = np.asarray(M[top].mean(axis=0)).ravel() * 100
-        sk = pd.DataFrame({"skill": kolom, "share": share})
-        sig = prem[["skill", "premi_pct", "n_lowongan"]]
-        sk = sk.merge(sig, on="skill", how="left")
-        sering = sk[sk.share >= 5].sort_values("share", ascending=False).head(10)
-        potensi = sk[(sk.premi_pct > 0) & (sk.share >= 2)].sort_values("premi_pct", ascending=False).head(8)
-    else:
-        sering = potensi = pd.DataFrame()
+    fr = D.frekuensi_skill(top).merge(D.kamus()[["skill", "kategori"]], on="skill")
+    fr = fr.merge(prem[["skill", "premi_pct"]], on="skill", how="left")
+    SOFT = {"Soft skill", "Bahasa"}
+    LISENSI = ["Registered nurse (RN)", "BLS", "ACLS", "PALS", "CNA", "BCBA"]          # lisensi/sertifikat kesehatan
+    BUKAN_SKILL = ["Komisi", "Target penjualan (quota)"]   # skema gaji, bukan keahlian; "commission" juga sering
+    fr = fr[~fr.skill.isin(BUKAN_SKILL)]                    # = "Joint Commission"/EEO Commission (salah tangkap)
+    fr["kelompok"] = np.select(
+        [fr.kategori.isin(SOFT) | fr.skill.isin(["Stakeholder management", "Negosiasi"]),
+         fr.kategori.isin({"Pendidikan", "Sertifikasi"}) | fr.skill.isin(LISENSI)],
+        ["soft", "didik"], "teknis")
+    potensi = D.saran_skill(top, n=8)
+
+    T.rule()
+    T.h2(f"Yang biasanya diminta untuk posisi “{q}”",
+         f"Persen = berapa banyak dari {N_MIRIP} iklan yang mirip menyebutnya. Tanda ▲ = biasanya bergaji lebih tinggi "
+         f"dibanding lowongan selevel.")
+    kolom3 = st.columns(3, gap="large")
+    for col, (kode, judul) in zip(kolom3, [("teknis", "Keahlian teknis"), ("soft", "Soft skill"),
+                                           ("didik", "Pendidikan, lisensi & sertifikasi")]):
+        g = fr[(fr.kelompok == kode) & (fr.share >= 3)].sort_values("share", ascending=False).head(8)
+        isi = "".join(
+            f'<div class="gw-row" style="grid-template-columns:minmax(0,1fr) 70px 40px;min-height:36px;font-size:14px">'
+            f'<span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{T.esc(T.awam(r.skill))}'
+            + (f' <span style="color:{T.NAIK};font-size:12px" title="Premi {T.pct(r.premi_pct)} dibanding lowongan selevel">▲</span>'
+               if pd.notna(r.premi_pct) and r.premi_pct >= 5 else "")
+            + f'</span><span style="height:6px;background:{T.GARIS_TIPIS}"><span style="display:block;height:6px;'
+              f'width:{min(r.share, 100):.0f}%;background:{T.TINTA}"></span></span>'
+              f'<span class="gw-mono" style="text-align:right;font-size:12px">{r.share:.0f}%</span></div>'
+            for _, r in g.iterrows()) or f'<p class="gw-note">Jarang disebut di iklan sejenis.</p>'
+        col.html(f'<div style="font-weight:600;font-size:15px;margin:8px 0 4px">{judul}</div>{isi}')
+    st.html('<p class="gw-note" style="margin-top:10px">Daftar diambil dari kamus 171 keahlian proyek ini; keahlian di luar '
+            'kamus tidak terhitung.</p>')
 
     T.rule()
     kiri, kanan = st.columns(2, gap="large")
@@ -88,34 +110,22 @@ if q:
             f'<span style="font-size:13px;color:{T.ABU};text-align:right">{int(r["size"])} iklan</span>'
             f'<span class="gw-mono" style="text-align:right">{T.usd(r["median"])}</span></div>' for p, r in pos.iterrows()))
     with kanan:
-        T.h2("Keahlian yang sering diminta", f"Persen iklan mirip yang menyebut keahlian ini.")
-        if len(sering):
+        if len(potensi):
+            nama3 = [T.awam(s) for s in potensi.skill.head(3)]
+            T.h2("Layak dipelajari: " + (", ".join(nama3[:-1]) + " dan " + nama3[-1] if len(nama3) > 1 else nama3[0]),
+                 "Sering diminta di iklan sejenis dan biasanya bergaji lebih tinggi dibanding lowongan selevel.")
+            mx = potensi.premi_pct.max()
             st.html("".join(
-                f'<div class="gw-row" style="grid-template-columns:minmax(0,1fr) 120px 52px">'
-                f'<span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{T.esc(T.awam(r.skill))}</span>'
-                f'<span style="height:8px;background:{T.GARIS_TIPIS}"><span style="display:block;height:8px;width:{min(r.share, 100):.0f}%;'
-                f'background:{T.TINTA}"></span></span>'
-                f'<span class="gw-mono" style="text-align:right;font-size:13px">{r.share:.0f}%</span></div>' for _, r in sering.iterrows()))
+                f'<div class="gw-row" style="grid-template-columns:minmax(0,1fr) 90px 52px;min-height:52px">'
+                f'<span style="min-width:0"><span style="display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'
+                f'{T.esc(T.awam(r.skill))}</span><span style="display:block;font-size:13px;color:{T.ABU}">diminta di {r.share:.0f}% iklan ini</span></span>'
+                f'<span style="height:8px;background:{T.GARIS_TIPIS}"><span style="display:block;height:8px;width:{r.premi_pct / mx * 100:.0f}%;'
+                f'background:{T.NAIK}"></span></span>'
+                f'<span class="gw-mono" style="text-align:right;color:{T.NAIK}">{T.pct(r.premi_pct)}</span></div>' for _, r in potensi.iterrows())
+                + '<p class="gw-note">Persen = beda gaji dibanding lowongan selevel (level, lokasi, industri sama). Ini pola di data, '
+                  'bukan jaminan gaji naik.</p>')
         else:
-            st.caption("Belum ada keahlian dari kamus yang sering muncul di iklan sejenis.")
-
-    T.rule()
-    if len(potensi):
-        nama3 = [T.awam(s) for s in potensi.skill.head(3)]
-        T.h2("Layak dipelajari: " + (", ".join(nama3[:-1]) + " dan " + nama3[-1] if len(nama3) > 1 else nama3[0]),
-             "Keahlian yang diminta iklan sejenis dan biasanya bergaji lebih tinggi dibanding lowongan selevel.")
-        mx = potensi.premi_pct.max()
-        st.html('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0 40px;margin-top:8px">' + "".join(
-            f'<div class="gw-row" style="grid-template-columns:minmax(0,1fr) 110px 56px;min-height:52px">'
-            f'<span style="min-width:0"><span style="display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'
-            f'{T.esc(T.awam(r.skill))}</span><span style="display:block;font-size:13px;color:{T.ABU}">diminta di {r.share:.0f}% iklan ini</span></span>'
-            f'<span style="height:8px;background:{T.GARIS_TIPIS}"><span style="display:block;height:8px;width:{r.premi_pct / mx * 100:.0f}%;'
-            f'background:{T.NAIK}"></span></span>'
-            f'<span class="gw-mono" style="text-align:right;color:{T.NAIK}">{T.pct(r.premi_pct)}</span></div>' for _, r in potensi.iterrows())
-            + '</div><p class="gw-note">Persen = beda gaji dibanding lowongan selevel (level, lokasi, industri sama). Ini pola di data: '
-              'lowongan yang meminta keahlian ini cenderung bergaji lebih tinggi, bukan jaminan gajimu naik.</p>')
-    else:
-        T.h2("Belum ada keahlian berpremi yang khas untuk posisi ini")
+            T.h2("Belum ada keahlian berpremi yang khas untuk posisi ini")
     T.rule(ink=True)
 
 # =========================== jenis pekerjaan
