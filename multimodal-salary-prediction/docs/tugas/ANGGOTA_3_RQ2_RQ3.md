@@ -25,8 +25,8 @@ Setelah koreksi masuk, skripnya dijalankan ulang (beberapa menit) dan angka di b
 | Keputusan | Alasan |
 |---|---|
 | **Kamus skill sendiri** (`config/skills.csv`, 171 skill, 19 kategori) | Kolom skill bawaan dataset hanya 35 kategori kasar (IT, Sales, …), terlalu umum. Kamus dicari di judul + deskripsi dengan pola teks (regex). |
-| **Regresi OLS pada log(gaji)** dengan kontrol | Tanpa kontrol, skill tampak "bernilai" hanya karena muncul di pekerjaan yang memang mahal. Contoh: lowongan yang menyebut *machine learning* bergaji **+101%** lebih tinggi secara mentah, tapi setelah dikontrol premi-nya **+12%**. |
-| **Premi = exp(β) − 1** | Karena target log, koefisien β dibaca sebagai persen. β = 0,114 → premi ≈ +12%. |
+| **Regresi OLS pada log(gaji)** dengan kontrol | Tanpa kontrol, skill tampak "bernilai" hanya karena muncul di pekerjaan yang memang mahal. Contoh: lowongan yang menyebut *machine learning* bergaji **+101%** lebih tinggi secara mentah, tapi setelah dikontrol premi-nya **+13%**. |
+| **Premi = exp(β) − 1** | Karena target log, koefisien β dibaca sebagai persen. β = 0,118 → premi ≈ +13%. |
 | **Standard error cluster per perusahaan** | Lowongan dari perusahaan yang sama mirip satu sama lain (tidak independen). Tanpa ini, CI terlalu sempit. |
 | **Koreksi FDR (Benjamini–Hochberg)** | Kami menguji 166 skill sekaligus. Kalau tiap uji memakai p < 0,05, sekitar 8 skill akan "signifikan" hanya karena kebetulan. FDR mengendalikan proporsi temuan palsu. |
 | **Support ≥ 50 lowongan** | Skill yang jarang muncul memberi estimasi yang tidak stabil. |
@@ -104,7 +104,7 @@ Yang **sudah ketahuan perlu dicek** (contoh, bukan daftar lengkap):
   | Bilingual / Spanyol | −8,6% |
 
 - **Bidang data/teknologi:**
-  - Python +7,3%, SQL +3,7%, AWS +7,9%;
+  - Python +7,4%, SQL +3,6%, AWS +8,0%;
   - Tableau −1,9% dan Power BI +0,2% (keduanya tidak signifikan).
   - Artinya, alat visualisasi BI tidak membawa premi setelah peran dikontrol, sedangkan skill AI/ML dan pemrograman sistem (C++) membawa premi.
 - **Soft skill:**
