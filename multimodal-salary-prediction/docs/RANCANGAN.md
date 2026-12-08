@@ -203,8 +203,8 @@ Arsitektur & urutan kerja: `docs/ARSITEKTUR.md`. Status per 2026-12-01:
 | `notebooks/01_eda.ipynb` | EDA lengkap + bias seleksi → `results/eda/` | Selesai |
 | `scripts/train_baseline.py` | Model aplikasi (alpha dari RQ1) → `models/` | Selesai (MAE 22.427) |
 | `app.py` | Streamlit fitur 1–8, versi library dikunci | Selesai, teruji AppTest; **deploy menunggu login Rayyan** |
-| `docs/tugas/ANGGOTA_2_RQ1.md`, `ANGGOTA_3_RQ2_RQ3.md` | Panduan anggota + latihan tanya-jawab | Selesai |
-| `docs/LAPORAN_KERANGKA.md`, `docs/draf/bab1–bab8` | Kerangka laporan + draf semua bab | Selesai (draf) |
+| `docs/tugas/`, `docs/draf/`, `docs/LAPORAN_KERANGKA.md`, `docs/PRESENTASI_PROGRES.md` | Panduan anggota, draf bab, kerangka laporan, bahan presentasi progres | **Dihapus 9 Des** (ada di riwayat git); daftar pustaka dipindah ke `docs/laporan/daftar_pustaka.md` |
+| `notebooks/03_rq1_ablation_model` … `06_rq4_generalisasi` | RQ1–RQ4 langkah demi langkah, dicocokkan dengan `results/` | Selesai |
 | Notebook lama tim (dihapus 7 Des, ada di riwayat git), `models/salary_multimodal_pipeline.joblib` | Notebook & model lama tim | **Usang** (views/applies, split acak, tanpa masking) |
 
 **Masih TODO:**
@@ -223,20 +223,18 @@ Menggantikan pembagian 5 orang (A–E) di bagian 4.
 | Bab laporan | Metodologi, Hasil RQ1, Hasil RQ2 + RQ3 | Data & pembersihan, Hasil RQ4, Aplikasi |
 | Bersama | Pendahuluan & tinjauan pustaka, kesimpulan, integrasi laporan, presentasi, latihan tanya-jawab | |
 
-**Prinsip:** setiap anggota paham alasan metode di bagiannya dan bisa menjawab pertanyaan dosen tentang bagian itu. Jika dosen membatasi bantuan AI dalam penulisan, draf di `docs/draf/` hanya dipakai sebagai kerangka poin.
+**Prinsip:** setiap anggota paham alasan metode di bagiannya dan bisa menjawab pertanyaan dosen tentang bagian itu. Jika dosen membatasi bantuan AI dalam penulisan, setiap anggota menulis babnya sendiri dari `results/` dan notebook.
 
-**Panduan per bagian** (`docs/tugas/`): tujuan, file yang dibaca, daftar cek, penjelasan "kenapa begini" (split per perusahaan, masking gaji, log-gaji, bootstrap, asosiasi ≠ sebab), dan pertanyaan latihan presentasi.
-
-| Bagian | Skrip | Hasil | Panduan & draf |
+| Bagian | Skrip | Hasil | Notebook / bab |
 |---|---|---|---|
-| RQ1 | `scripts/rq1_ablation.py` | `results/rq1/` | `docs/tugas/ANGGOTA_2_RQ1.md`, `docs/draf/bab3_metode.md`, `bab4_rq1.md` |
-| RQ2 + RQ3 | `scripts/rq2_skills.py`, `scripts/rq3_clusters.py` | `results/rq2/`, `results/rq3/` | `docs/tugas/ANGGOTA_3_RQ2_RQ3.md`, `docs/draf/bab5_rq2_rq3.md` |
-| RQ4 | `scripts/build_motherduck_test.py`, `scripts/rq4_eval.py` | `results/rq4/` | `docs/draf/bab6_rq4.md` |
-| Laporan | — | — | `docs/LAPORAN_KERANGKA.md` |
+| RQ1 | `scripts/rq1_ablation.py` | `results/rq1/` | `notebooks/03_rq1_ablation_model.ipynb` |
+| RQ2 + RQ3 | `scripts/rq2_skills.py`, `scripts/rq3_clusters.py` | `results/rq2/`, `results/rq3/` | `notebooks/04_rq2_premi_skill.ipynb`, `05_rq3_klaster_profesi.ipynb` |
+| RQ4 | `scripts/build_motherduck_test.py`, `scripts/rq4_eval.py` | `results/rq4/` | `notebooks/06_rq4_generalisasi.ipynb`, `docs/laporan/bab6_rq4.md` |
+| Laporan | — | — | `docs/laporan/` |
 
 ### Akses data
 - `clean.parquet` (126 MB) dan `test_2025_26.parquet` (85 MB) melebihi batas GitHub (100 MB per file) dan dibagikan lewat Google Drive kelompok bila diperlukan.
-- Hasil yang dibutuhkan untuk analisis dan penulisan ada di `results/`, `config/`, `docs/tugas/`, dan `docs/draf/`.
+- Hasil yang dibutuhkan untuk analisis dan penulisan ada di `results/`, `config/`, dan `notebooks/`.
 
 ### Jadwal
 
@@ -261,7 +259,7 @@ Menggantikan pembagian 5 orang (A–E) di bagian 4.
 
 ## 9. Hasil akhir (2026-12-01)
 
-Semua angka dari `fp-datmin/multimodal-salary-prediction/results/`. Rincian dan pembahasan: `docs/draf/bab4–bab6`.
+Semua angka dari `fp-datmin/multimodal-salary-prediction/results/`. Rincian: notebook 03–06 dan `docs/laporan/bab6_rq4.md`.
 
 ### RQ1 — fusi vs teks vs tabular (test 7.027 lowongan, perusahaan belum pernah dilihat)
 | Set fitur | Ridge MAE | Ridge MdAPE | HGB MAE |

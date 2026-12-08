@@ -22,7 +22,7 @@ data/processed/clean.parquet (34.013,              data/processed/test_2025_26.p
         └── scripts/train_baseline.py → models/fusion_ridge.joblib, meta.json (dipakai app)
 
 app.py  ← models/*, results/rq2/premi_skill.csv, config/cluster_labels.csv
-docs/tugas/*  (panduan anggota)   docs/draf/* (draf bab)   docs/LAPORAN_KERANGKA.md
+docs/laporan/*  (bab 2, 6, 7 + daftar pustaka)
 ```
 
 ## 2. Aturan yang berlaku di semua skrip
@@ -117,8 +117,8 @@ docs/tugas/*  (panduan anggota)   docs/draf/* (draf bab)   docs/LAPORAN_KERANGKA
 | 5 | Cuplikan cek manual RQ4 → usulan `benar` → RQ4 skrip → jalankan | 2 (alpha) | ✅ |
 | 6 | Notebook EDA | — | ✅ |
 | 7 | Fitur aplikasi 6–8 + uji AppTest + persiapan deploy | 3, 4 | ✅ (deploy menunggu login Rayyan) |
-| 8 | Panduan anggota (`docs/tugas/`) | 2–4 | ✅ |
-| 9 | Kerangka laporan + draf semua bab (`docs/draf/`) | 2–6 | ✅ |
+| 8 | Panduan anggota (`docs/tugas/`, dihapus 9 Des) | 2–4 | ✅ |
+| 9 | Kerangka laporan + draf semua bab (`docs/draf/`, dihapus 9 Des) | 2–6 | ✅ |
 | 10 | Sinkronisasi RANCANGAN, README, commit lokal | semua | ✅ |
 
 Tidak dikerjakan tanpa Rayyan:

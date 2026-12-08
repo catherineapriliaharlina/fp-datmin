@@ -25,7 +25,7 @@ Rancangan lengkap (temuan data, kelemahan & solusi, eksperimen, jadwal, peran): 
 4. Teks = judul + deskripsi saja; skill & industri masuk blok tabular. Nilai kosong → kategori `Unknown`, bukan 0.
 5. Dedup (judul + deskripsi + perusahaan) dan buang label gaji janggal sebelum split.
 
-## Hasil utama (detail: `results/`, pembahasan: `docs/draf/`)
+## Hasil utama (detail: `results/`, langkah demi langkah: notebook 03–06)
 | RQ | Jawaban singkat |
 |---|---|
 | RQ1 | Fusi paling akurat (Ridge MAE $22.427, MdAPE 17,6%); lebih baik dari teks saja secara signifikan tapi kecil (−$704, CI [−1.070; −341]). Teks menyumbang paling besar (−27% MAE vs tabular). |
@@ -71,7 +71,7 @@ src/tampilan.py           palet "Stabilo", format angka, label bahasa awam; src/
 .streamlit/config.toml    tema (warna + font)
 tests/test_app.py         uji asap aplikasi
 notebooks/                01_eda, 02_preprocessing, 03_rq1_ablation_model, 04_rq2_premi_skill, 05_rq3_klaster_profesi, 06_rq4_generalisasi (berurutan, sudah berisi output)
-docs/                     RANCANGAN.md, ARSITEKTUR.md, LAPORAN_KERANGKA.md, tugas/ (panduan anggota), draf/ (draf bab 1–8)
+docs/                     RANCANGAN.md, ARSITEKTUR.md, laporan/ (bab 2, 6, 7 + daftar pustaka)
 ```
 
 ## Aplikasi Streamlit ("Gaji Wajar")
@@ -97,7 +97,7 @@ Semua file yang dibutuhkan aplikasi (`models/`, `config/`, `results/rq2/`, `resu
 ## Status
 | Bagian | Status |
 |---|---|
-| Pembersihan, split beku, EDA, RQ1, RQ2, RQ3, RQ4 (+ cek manual 3×100), aplikasi fitur 1–8, draf bab 1–8 | ✅ selesai (skrip + hasil di repo) |
+| Pembersihan, split beku, EDA, RQ1, RQ2, RQ3, RQ4 (+ cek manual 3×100), aplikasi fitur 1–8, notebook RQ1–RQ4 | ✅ selesai (skrip + hasil di repo) |
 | Validasi kamus skill & nama cluster, validasi hasil RQ1, finalisasi bab, deploy, laporan final, PPT final | ⏳ |
 
 ## Pembagian kerja (3 orang)
@@ -109,6 +109,6 @@ Rincian dan jadwal: [docs/RANCANGAN.md bagian 8](docs/RANCANGAN.md#8-pembagian-k
 | **Rayyan Muhtar Ali** (5054251051) | Data & preprocessing, EDA, RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit, integrasi laporan |
 | Bersama | Pendahuluan & tinjauan pustaka, kesimpulan, presentasi |
 
-Hasil (CSV + grafik) ada di `results/`, panduan per bagian di `docs/tugas/`, draf bab di `docs/draf/`, bahan presentasi progres di `docs/PRESENTASI_PROGRES.md`.
+Hasil (CSV + grafik) ada di `results/`, langkah demi langkahnya di `notebooks/`, bab laporan yang sudah jadi dan daftar pustaka di `docs/laporan/`.
 
 **Catatan notebook lama tim** (sudah dihapus dari repo, masih ada di riwayat git): memakai views/applies sebagai fitur, split acak, dan tidak me-masking angka gaji. MAE $21.907 di sana terlalu optimistis; dengan evaluasi yang benar menjadi ±$24.000. Jangan dipakai untuk laporan.
