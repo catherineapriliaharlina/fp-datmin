@@ -49,7 +49,14 @@ python scripts/build_hasil_penelitian.py  # bahan halaman Hasil penelitian: cont
 streamlit run app.py
 python tests/test_app.py                  # uji asap 3 halaman (AppTest)
 ```
-Notebook (sudah berisi output): `notebooks/01_eda.ipynb` (EDA) dan `notebooks/02_demo_alur.ipynb` (demo satu iklan dari data mentah sampai perkiraan gaji, memakai model & fungsi yang sama dengan aplikasi).
+Notebook (sudah berisi output, dibaca berurutan):
+1. `notebooks/01_eda.ipynb`: EDA data mentah (dasar aturan pembersihan) + EDA data bersih (dasar keputusan modeling).
+2. `notebooks/02_preprocessing.ipynb`: logika `build_dataset.py` langkah demi langkah + split per perusahaan; hasilnya dicocokkan dengan `clean.parquet`.
+3. `notebooks/03_rq1_ablation_model.ipynb`: RQ1 dengan kode `rq1_ablation.py`: fitur, Ridge, CV, test, bootstrap, ablation masking (±4 menit; HGB dibaca dari `results/rq1/`).
+4. `notebooks/04_rq2_premi_skill.ipynb`: RQ2 dengan kode `rq2_skills.py` + `config/skills.csv`: regex skill (termasuk perbaikan pola "LLM"), batas 50 iklan, OLS + SE cluster, FDR, penyusutan premi (±4 menit).
+5. `notebooks/05_rq3_klaster_profesi.ipynb`: RQ3 dengan kode `rq3_clusters.py` + `config/cluster_labels.csv`: buang kalimat template/EEO, TF-IDF → SVD → KMeans, pilih k = 17 dengan silhouette, Kruskal–Wallis + ε² (±2 menit).
+6. `notebooks/06_rq4_generalisasi.ipynb`: RQ4 dengan kode `build_motherduck_test.py` + `rq4_eval.py`: ekstraksi gaji v3, cek manual (`config/rq4_manual_labels.csv`), artefak "17% → 19%", MdAPE/Spearman + bootstrap, drift (±7 menit; unduhan MotherDuck ±231 MB bila belum ada).
+Notebook 03–06 menjalankan ulang kode skripnya lalu mencocokkan hasilnya dengan `results/rq1`–`rq4/` di sel terakhir; notebook tidak menulis ke `results/`, `config/`, atau `models/`.
 
 ## Struktur
 ```
@@ -63,7 +70,7 @@ halaman/                  cek_gaji.py (Gaji & profesi), hasil_penelitian.py (RQ1
 src/tampilan.py           palet "Stabilo", format angka, label bahasa awam; src/penjelasan.py, src/app_data.py, src/profil.py
 .streamlit/config.toml    tema (warna + font)
 tests/test_app.py         uji asap aplikasi
-notebooks/                01_eda.ipynb (EDA), 02_demo_alur.ipynb (demo alur untuk presentasi)
+notebooks/                01_eda, 02_preprocessing, 03_rq1_ablation_model, 04_rq2_premi_skill, 05_rq3_klaster_profesi, 06_rq4_generalisasi (berurutan, sudah berisi output)
 docs/                     RANCANGAN.md, ARSITEKTUR.md, LAPORAN_KERANGKA.md, tugas/ (panduan anggota), draf/ (draf bab 1–8)
 ```
 

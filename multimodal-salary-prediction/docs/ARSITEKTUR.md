@@ -16,7 +16,9 @@ data/processed/clean.parquet (34.013,              data/processed/test_2025_26.p
         ├── scripts/rq3_clusters.py   → results/rq3/  ◄── config/cluster_labels.csv (diperiksa Anggota 3)
         │        └→ models/cluster_pipe.joblib, models/similar_index.npz (dipakai app)
         ├── scripts/rq4_eval.py ◄────────────────────────┘ → results/rq4/
-        ├── notebooks/01_eda.ipynb    → results/eda/
+        ├── notebooks/01_eda.ipynb    → results/eda/   (02_preprocessing, 03_rq1_ablation_model, 04_rq2_premi_skill,
+        │                                                 05_rq3_klaster_profesi, 06_rq4_generalisasi
+        │                                                 = versi langkah demi langkah; 03–06 dicocokkan dengan results/rq1–rq4)
         └── scripts/train_baseline.py → models/fusion_ridge.joblib, meta.json (dipakai app)
 
 app.py  ← models/*, results/rq2/premi_skill.csv, config/cluster_labels.csv
