@@ -216,12 +216,12 @@ Arsitektur & urutan kerja: `docs/ARSITEKTUR.md`. Status per 2026-12-01:
 
 Menggantikan pembagian 5 orang (A–E) di bagian 4.
 
-| | **Catherine Aprilia H** & **Fauzan Tamma H.K** | **Rayyan Muhtar Ali** |
-|---|---|---|
-| Bagian | RQ1 (metodologi & ablation model), RQ2 (premi skill), RQ3 (cluster peran) | Data & preprocessing, EDA, RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit |
-| Tugas | Analisis & validasi hasil RQ1–RQ3; kurasi kamus skill (`config/skills.csv`) & nama cluster (`config/cluster_labels.csv`) | Pembersihan data & split, data uji RQ4 + cek manual label, aplikasi + deploy |
-| Bab laporan | Metodologi, Hasil RQ1, Hasil RQ2 + RQ3 | Data & pembersihan, Hasil RQ4, Aplikasi |
-| Bersama | Pendahuluan & tinjauan pustaka, kesimpulan, integrasi laporan, presentasi, latihan tanya-jawab | |
+| | **Catherine Aprilia H** | **Fauzan Tamma H.K** | **Rayyan Muhtar Ali** |
+|---|---|---|---|
+| Bagian | RQ1 (metodologi & ablation model) | RQ2 (premi skill), RQ3 (cluster peran) | Data & preprocessing, EDA, RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit |
+| Tugas | Analisis & validasi hasil RQ1 | Analisis & validasi hasil RQ2–RQ3; kurasi kamus skill (`config/skills.csv`) & nama cluster (`config/cluster_labels.csv`) | Pembersihan data & split, data uji RQ4 + cek manual label, aplikasi + deploy |
+| Bab laporan | Metodologi, Hasil RQ1 | Hasil RQ2 + RQ3 | Data & pembersihan, Hasil RQ4, Aplikasi |
+| Bersama | Pendahuluan & tinjauan pustaka, kesimpulan, integrasi laporan, presentasi, latihan tanya-jawab | | |
 
 **Prinsip:** setiap anggota paham alasan metode di bagiannya dan bisa menjawab pertanyaan dosen tentang bagian itu. Jika dosen membatasi bantuan AI dalam penulisan, setiap anggota menulis babnya sendiri dari `results/` dan notebook.
 
