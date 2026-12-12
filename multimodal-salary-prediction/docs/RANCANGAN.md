@@ -220,8 +220,8 @@ Menggantikan pembagian 5 orang (A–E) di bagian 4.
 |---|---|---|---|
 | Bagian | RQ3 (klaster profesi) | RQ2 (premi skill) | Data & preprocessing, EDA, RQ1 (ablation model), RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit |
 | Tugas | Analisis & validasi hasil RQ3; kurasi nama klaster (`config/cluster_labels.csv`) | Analisis & validasi hasil RQ2; kurasi kamus skill (`config/skills.csv`) | Pembersihan data & split, ablation RQ1, data uji RQ4 + cek manual label, aplikasi + deploy, integrasi laporan |
-| Bab laporan | Hasil RQ3 | Hasil RQ2 | Data & pembersihan, Metodologi + Hasil RQ1, Hasil RQ4, Aplikasi |
-| Bersama | Pendahuluan & tinjauan pustaka, kesimpulan, presentasi, latihan tanya-jawab | | |
+| Bab laporan | Bab 5 Hasil RQ3, Bab 8 Kesimpulan & saran | Bab 1 Pendahuluan & tinjauan pustaka (selesai), Bab 4 Hasil RQ2 (selesai) | Bab 2 Data & pembersihan, Bab 3 RQ1, Bab 6 RQ4, Bab 7 Aplikasi (semua selesai) |
+| Bersama | Presentasi, latihan tanya-jawab | | |
 
 **Prinsip:** setiap anggota paham alasan metode di bagiannya dan bisa menjawab pertanyaan dosen tentang bagian itu. Jika dosen membatasi bantuan AI dalam penulisan, setiap anggota menulis babnya sendiri dari `results/` dan notebook.
 

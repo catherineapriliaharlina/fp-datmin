@@ -46,7 +46,7 @@ src/                      tampilan.py, penjelasan.py, app_data.py, profil.py (pe
 .streamlit/config.toml    tema (warna + font)
 tests/test_app.py         tes aplikasi
 notebooks/                01_eda, 02_preprocessing, 03_rq1_ablation_model, 04_rq2_premi_skill, 05_rq3_klaster_profesi, 06_rq4_generalisasi (berurutan, sudah berisi output)
-docs/                     RANCANGAN.md, ARSITEKTUR.md, laporan/ (bab 2, 6, 7 + daftar pustaka)
+docs/                     RANCANGAN.md, ARSITEKTUR.md, laporan/ (bab 1–4, 6, 7 + daftar pustaka)
 ```
 
 ## Aplikasi Streamlit ("Gaji Wajar")
@@ -70,9 +70,9 @@ Semua file yang dibutuhkan aplikasi (`models/`, `config/`, `results/rq2/`, `resu
 ## Pembagian kerja
 | Anggota | Bagian |
 |---|---|
-| Catherine Aprilia H (5054251012) | RQ3 (klaster profesi): analisis & validasi hasil, kurasi nama klaster, bab Hasil RQ3 |
-| Fauzan Tamma H.K (5054251035) | RQ2 (premi skill): analisis & validasi hasil, kurasi kamus skill, bab Hasil RQ2 |
-| Rayyan Muhtar Ali (5054251051) | Data & preprocessing, EDA, RQ1 (ablation model), RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit, integrasi laporan |
-| Bersama | Pendahuluan & tinjauan pustaka, kesimpulan, presentasi |
+| Catherine Aprilia H (5054251012) | RQ3 (klaster profesi): analisis & validasi hasil, kurasi nama klaster, Bab 5 (RQ3), Bab 8 (kesimpulan) |
+| Fauzan Tamma H.K (5054251035) | RQ2 (premi skill): analisis & validasi hasil, kurasi kamus skill, Bab 1 (pendahuluan & tinjauan pustaka), Bab 4 (RQ2) |
+| Rayyan Muhtar Ali (5054251051) | Data & preprocessing, EDA, RQ1 (ablation model), RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit, Bab 2, 3, 6, 7, integrasi laporan |
+| Bersama | Presentasi, latihan tanya-jawab |
 
 Rincian dan jadwal: [docs/RANCANGAN.md bagian 8](docs/RANCANGAN.md#8-pembagian-kerja-3-orang).

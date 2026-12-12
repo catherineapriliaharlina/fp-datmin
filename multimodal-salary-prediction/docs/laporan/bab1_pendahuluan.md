@@ -22,7 +22,7 @@ Berdasarkan latar belakang tersebut, permasalahan yang menjadi dasar penelitian 
 
 1. Informasi yang relevan untuk memperkirakan gaji tersebar pada teks bebas dan atribut tabular, sehingga perlu diketahui kontribusi masing-masing sumber informasi serta manfaat penggabungannya.
 2. Deskripsi pekerjaan memuat keterampilan dalam bentuk istilah, singkatan, dan variasi penulisan. Oleh karena itu, keterampilan perlu diekstraksi dengan aturan yang konsisten sebelum hubungan keterampilan dan gaji dianalisis.
-3. Perbedaan gaji ant iklan tidak hanya berkaitan dengan keterampilan. Senioritas, lokasi, industri, jenis pekerjaan, periode pembayaran, dan ukuran perusahaan juga dapat berkaitan dengan gaji sehingga perlu diperhitungkan dalam analisis premi keterampilan.
+3. Perbedaan gaji antariklan tidak hanya berkaitan dengan keterampilan. Senioritas, lokasi, industri, jenis pekerjaan, periode pembayaran, dan ukuran perusahaan juga dapat berkaitan dengan gaji sehingga perlu diperhitungkan dalam analisis premi keterampilan.
 4. Lowongan dari profesi yang berbeda dapat memiliki pola teks dan distribusi gaji yang berbeda. Pengelompokan berdasarkan teks dapat digunakan untuk mengeksplorasi pola tersebut.
 5. Model yang dilatih menggunakan data dari periode tertentu perlu diuji pada data yang lebih baru agar diketahui apakah hubungan antara informasi teks dan gaji tetap terlihat pada data di luar periode pelatihan.
 
@@ -120,7 +120,7 @@ Khusus pada RQ2, pendekatan penelitian ini menggunakan kamus regex yang disusun 
 
 ## 1.10 Sistematika Penulisan
 
-Laporan penelitian disusun dalam beberapa bab. Bab I memuat pendahuluan dan tinjauan pustaka yang menjelaskan latar belakang, rumusan masalah, tujuan, manfaat, batasan, serta penelitian terdahulu. Bab II menjelaskan sumber data, struktur dataset, proses pembersihan, dan hasil EDA. Bab III membahas metodologi dan hasil RQ1 mengenai kontribusi fitur teks, tabular, dan fusi terhadap prediksi gaji. Bab IV membahas RQ2 mengenai ekstraksi keterampilan dan estimasi premi gaji. Bab V membahas RQ3 mengenai klaster profesi dan perbedaan distribusi gaji. Bab VI membahas RQ4 mengenai pengujian generalisasi pada data lebih baru dan negara lain. Bab berikutnya menjelaskan aplikasi dan kesimpulan penelitian.
+Laporan penelitian disusun dalam beberapa bab. Bab I memuat pendahuluan dan tinjauan pustaka yang menjelaskan latar belakang, rumusan masalah, tujuan, manfaat, batasan, serta penelitian terdahulu. Bab II menjelaskan sumber data, struktur dataset, proses pembersihan, dan hasil EDA. Bab III membahas metodologi dan hasil RQ1 mengenai kontribusi fitur teks, tabular, dan fusi terhadap prediksi gaji. Bab IV membahas RQ2 mengenai ekstraksi keterampilan dan estimasi premi gaji. Bab V membahas RQ3 mengenai klaster profesi dan perbedaan distribusi gaji. Bab VI membahas RQ4 mengenai pengujian generalisasi pada data lebih baru dan negara lain. Bab VII menjelaskan aplikasi estimasi gaji "Gaji Wajar" yang dibangun dari hasil penelitian. Bab VIII memuat kesimpulan dan saran.
 
 ## Daftar Pustaka
 
