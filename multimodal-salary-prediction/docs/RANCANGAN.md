@@ -218,17 +218,18 @@ Menggantikan pembagian 5 orang (A–E) di bagian 4.
 
 | | **Catherine Aprilia H** | **Fauzan Tamma H.K** | **Rayyan Muhtar Ali** |
 |---|---|---|---|
-| Bagian | RQ1 (metodologi & ablation model) | RQ2 (premi skill), RQ3 (cluster peran) | Data & preprocessing, EDA, RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit |
-| Tugas | Analisis & validasi hasil RQ1 | Analisis & validasi hasil RQ2–RQ3; kurasi kamus skill (`config/skills.csv`) & nama cluster (`config/cluster_labels.csv`) | Pembersihan data & split, data uji RQ4 + cek manual label, aplikasi + deploy |
-| Bab laporan | Metodologi, Hasil RQ1 | Hasil RQ2 + RQ3 | Data & pembersihan, Hasil RQ4, Aplikasi |
-| Bersama | Pendahuluan & tinjauan pustaka, kesimpulan, integrasi laporan, presentasi, latihan tanya-jawab | | |
+| Bagian | RQ3 (klaster profesi) | RQ2 (premi skill) | Data & preprocessing, EDA, RQ1 (ablation model), RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit |
+| Tugas | Analisis & validasi hasil RQ3; kurasi nama klaster (`config/cluster_labels.csv`) | Analisis & validasi hasil RQ2; kurasi kamus skill (`config/skills.csv`) | Pembersihan data & split, ablation RQ1, data uji RQ4 + cek manual label, aplikasi + deploy, integrasi laporan |
+| Bab laporan | Hasil RQ3 | Hasil RQ2 | Data & pembersihan, Metodologi + Hasil RQ1, Hasil RQ4, Aplikasi |
+| Bersama | Pendahuluan & tinjauan pustaka, kesimpulan, presentasi, latihan tanya-jawab | | |
 
 **Prinsip:** setiap anggota paham alasan metode di bagiannya dan bisa menjawab pertanyaan dosen tentang bagian itu. Jika dosen membatasi bantuan AI dalam penulisan, setiap anggota menulis babnya sendiri dari `results/` dan notebook.
 
 | Bagian | Skrip | Hasil | Notebook / bab |
 |---|---|---|---|
 | RQ1 | `scripts/rq1_ablation.py` | `results/rq1/` | `notebooks/03_rq1_ablation_model.ipynb` |
-| RQ2 + RQ3 | `scripts/rq2_skills.py`, `scripts/rq3_clusters.py` | `results/rq2/`, `results/rq3/` | `notebooks/04_rq2_premi_skill.ipynb`, `05_rq3_klaster_profesi.ipynb` |
+| RQ2 | `scripts/rq2_skills.py` | `results/rq2/` | `notebooks/04_rq2_premi_skill.ipynb` |
+| RQ3 | `scripts/rq3_clusters.py` | `results/rq3/` | `notebooks/05_rq3_klaster_profesi.ipynb` |
 | RQ4 | `scripts/build_motherduck_test.py`, `scripts/rq4_eval.py` | `results/rq4/` | `notebooks/06_rq4_generalisasi.ipynb`, `docs/laporan/bab6_rq4.md` |
 | Laporan | — | — | `docs/laporan/` |
 

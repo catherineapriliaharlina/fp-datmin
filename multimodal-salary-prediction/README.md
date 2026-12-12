@@ -57,6 +57,8 @@ docs/                     RANCANGAN.md, ARSITEKTUR.md, laporan/ (bab 2, 6, 7 + d
 
 Model aplikasi: fusi TF-IDF + tabular, Ridge alpha 3. Di test: MAE $22.427, MdAPE 17,6%, R² log 0,730, rentang P10–P90 mencakup 81,2% gaji asli.
 
+Aplikasi online: https://fp-datmin-7frdvmaxugxfwzsflwhkuw.streamlit.app/
+
 Deploy (Streamlit Community Cloud):
 1. Push repo ke GitHub.
 2. Di share.streamlit.io: *New app* → pilih repo, branch, dan file `multimodal-salary-prediction/app.py`.
@@ -68,9 +70,9 @@ Semua file yang dibutuhkan aplikasi (`models/`, `config/`, `results/rq2/`, `resu
 ## Pembagian kerja
 | Anggota | Bagian |
 |---|---|
-| Catherine Aprilia H (5054251012) | RQ1 (metodologi & ablation model): analisis & validasi hasil, bab Metodologi + Hasil RQ1 |
-| Fauzan Tamma H.K (5054251035) | RQ2 (premi skill) & RQ3 (cluster peran): analisis & validasi hasil, kurasi kamus skill & nama cluster, bab Hasil RQ2–RQ3 |
-| Rayyan Muhtar Ali (5054251051) | Data & preprocessing, EDA, RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit, integrasi laporan |
+| Catherine Aprilia H (5054251012) | RQ3 (klaster profesi): analisis & validasi hasil, kurasi nama klaster, bab Hasil RQ3 |
+| Fauzan Tamma H.K (5054251035) | RQ2 (premi skill): analisis & validasi hasil, kurasi kamus skill, bab Hasil RQ2 |
+| Rayyan Muhtar Ali (5054251051) | Data & preprocessing, EDA, RQ1 (ablation model), RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit, integrasi laporan |
 | Bersama | Pendahuluan & tinjauan pustaka, kesimpulan, presentasi |
 
 Rincian dan jadwal: [docs/RANCANGAN.md bagian 8](docs/RANCANGAN.md#8-pembagian-kerja-3-orang).

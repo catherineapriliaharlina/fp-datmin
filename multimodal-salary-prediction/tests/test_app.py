@@ -66,9 +66,9 @@ def main():
         at.button(key=f"rq_node_{n}").click().run()
         cek(at, f"node RQ{n}")
         html = " ".join(str(h.proto) for h in at.get("html"))
-        assert f"Pertanyaan {n}" in html, f"isi RQ{n} tidak tampil"
+        assert f"Pertanyaan penelitian {n}" in html, f"isi RQ{n} tidak tampil"
         for m in {1, 2, 3, 4} - {n}:
-            assert f">Pertanyaan {m}<" not in html, f"RQ{m} ikut tampil di sub-halaman RQ{n}"
+            assert f">Pertanyaan penelitian {m}<" not in html, f"RQ{m} ikut tampil di sub-halaman RQ{n}"
     at.button(key="rq_next").click().run()
     cek(at, "tombol berikutnya")
     print("SEMUA LULUS")
