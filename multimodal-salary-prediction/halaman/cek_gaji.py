@@ -60,6 +60,7 @@ CONTOH = {
 
 
 def pakai_contoh(nama: str):
+    ss.pop("tawaran", None)     # tawaran milik iklan sebelumnya; tanpa ini nilainya tetap dipakai walau kolomnya tampil kosong
     ss.iklan = {**KOSONG, **CONTOH[nama]}
     ss.mode = "hasil"
 
@@ -68,6 +69,7 @@ JUDUL_SAJA = ["Data Analyst", "Registered Nurse", "Accountant"]
 
 
 def pakai_judul(nama: str):
+    ss.pop("tawaran", None)
     ss.iklan = {**KOSONG, "title": nama}
     ss.mode = "hasil"
 
@@ -132,6 +134,7 @@ if ss.mode == "input" or "iklan" not in ss:
             if not title.strip():
                 st.warning("Isi nama posisinya dulu.")
             else:
+                ss.pop("tawaran", None)
                 ss.iklan = dict(title=title.strip(), desc=desc.strip(), exp=exp, state=state, work_type=work_type,
                                 industry=industry, size=size, period=period, remote="Yes" if remote else "Unknown")
                 ss.mode = "hasil"
@@ -310,16 +313,17 @@ full = f"{ik['title']} . {ik['desc']}"
 found = prem[[bool(r.search(full)) for r in prem.rx]]
 gaji_mirip = C["sim_meta"].normalized_salary.values[tetangga]
 
+sumber = "deskripsimu" if n_kata else "nama posisi"
 T.rule(ink=True)
 st.html(f'<div class="gw-mono" style="font-size:13px;color:{T.ABU}">Profil profesi</div>'
         f'<p class="gw-lead" style="margin-top:4px">Di 200 iklan yang paling mirip, gaji tengahnya <strong style="color:{T.TINTA}">'
         f'{T.usd(np.median(gaji_mirip))}</strong> (separuhnya antara {T.usd(np.quantile(gaji_mirip, .25))} dan '
         f'{T.usd(np.quantile(gaji_mirip, .75))}). Posisi ini termasuk jenis pekerjaan <strong style="color:{T.TINTA}">'
         f'{T.esc(cs.nama.lower())}</strong>: gaji tengahnya {T.usd(cs["median"])}, separuhnya antara {T.usd(cs.q25)} dan '
-        f'{T.usd(cs.q75)}.' + (f' Keahlian yang sudah disebut di deskripsimu: {T.esc(", ".join(map(T.awam, found.skill.head(8))))}.'
+        f'{T.usd(cs.q75)}.' + (f' Keahlian yang sudah disebut di {sumber}: {T.esc(", ".join(map(T.awam, found.skill.head(8))))}.'
                                if len(found) else "") + '</p>')
 T.rule()
-profil.tampilkan(tetangga, ik["title"] or "ini", set(found.skill), pred=pred)
+profil.tampilkan(tetangga, ik["title"] or "ini", set(found.skill), pred=pred, sumber=sumber)
 
 T.footer("Data AS 2024 · dolar AS · separuh tebakan meleset kurang dari 18% · masih berlaku di iklan 2025–2026. "
          "Perkiraan pasar, bukan nasihat gaji perorangan.")

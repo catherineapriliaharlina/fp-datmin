@@ -26,7 +26,8 @@ def judul_pendek(t: str) -> str:
     return re.sub(r"\s+", " ", t).strip(" ,-")
 
 
-def tampilkan(top: np.ndarray, label: str, sudah: set[str] = frozenset(), pred: float | None = None):
+def tampilkan(top: np.ndarray, label: str, sudah: set[str] = frozenset(), pred: float | None = None,
+              sumber: str = "deskripsimu"):
     """Render profil profesi untuk tetangga `top`. `sudah` = keahlian yang sudah disebut di deskripsi (tidak disarankan
     lagi). `pred` = perkiraan gaji iklan (bila ada) untuk menunjukkan perkiraan kasar setelah keahlian ditambahkan."""
     C = D.clusters()
@@ -84,7 +85,7 @@ def tampilkan(top: np.ndarray, label: str, sudah: set[str] = frozenset(), pred: 
             nama3 = [T.awam(s) for s in potensi.skill.head(3)]
             T.h2("Layak dipelajari: " + (", ".join(nama3[:-1]) + " dan " + nama3[-1] if len(nama3) > 1 else nama3[0]),
                  "Sering diminta di iklan sejenis dan biasanya bergaji lebih tinggi dibanding lowongan selevel"
-                 + (", belum disebut di deskripsimu." if sudah else "."))
+                 + (f", belum disebut di {sumber}." if sudah else "."))
             mx = potensi.premi_pct.max()
             baris = []
             for _, r in potensi.iterrows():

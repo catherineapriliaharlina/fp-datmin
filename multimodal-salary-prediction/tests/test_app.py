@@ -43,6 +43,8 @@ def main():
     for nama in ("Perawat", "Quant Researcher", "Data Analyst"):
         at.button(key=f"contoh_{nama}").click().run()
         cek(at, f"contoh 1-klik: {nama}")
+        html = " ".join(str(h.proto) for h in at.get("html"))
+        assert "Punya tawaran?" in html, f"tawaran iklan sebelumnya masih terpakai di contoh {nama}"
         at.button(key="ubah_atas").click().run()
 
     # cukup nama posisi (isi iklan kosong), lewat form
@@ -53,6 +55,7 @@ def main():
     html = " ".join(str(h.proto) for h in at.get("html"))
     assert "Gaji wajar" in html and "Posisi yang berkaitan" in html and "Soft skill" in html, "hasil/profil tidak tampil"
     assert any("hanya dari nama posisi" in str(i.proto) for i in at.info), "catatan tanpa isi iklan tidak tampil"
+    assert "disebut di deskripsimu" not in html, "tanpa deskripsi tapi menyebut 'deskripsimu'"
     at.button(key="ubah_atas").click().run()
     for nama in ("Registered Nurse", "Accountant"):
         at.button(key=f"judul_{nama}").click().run()
