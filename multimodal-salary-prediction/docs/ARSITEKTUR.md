@@ -87,7 +87,7 @@ docs/laporan/*  (bab 1–8 + daftar pustaka)
   - Inggris (Spearman saja).
 - **Metrik:** MAE, MdAPE, R² log, Spearman, bias median, masing-masing dengan CI bootstrap. Bootstrap per perusahaan untuk LinkedIn, per baris untuk MotherDuck karena tidak ada kolom perusahaan.
 - Uji drift 2025 H1 vs 2026 (CI selisih MdAPE).
-- Presisi ekstraksi gaji dari `config/rq4_manual_labels.csv`: 3 × 100 lowongan dilabeli manual dari cuplikan teks asli (pelabelan dibantu Claude, sebagian diverifikasi acak oleh Rayyan). Set A dan B dipakai memperbaiki ekstraktor v1 → v3; set C (baru) menjadi estimasi presisi yang jujur (94%).
+- Presisi ekstraksi gaji dari `config/rq4_manual_labels.csv`: 3 × 100 lowongan diberi label gaji acuan dari cuplikan teks asli, dan sebagian label dicek ulang secara acak. Set A dan B dipakai memperbaiki ekstraktor v1 → v3; set C (baru) menjadi estimasi presisi yang jujur (94%).
 - **Output:** `rq4_table.csv`, `rq4_drift.csv`, `extraction_precision.json`, `fig_rq4.png`.
 
 ### EDA: `notebooks/01_eda.ipynb`

@@ -79,7 +79,7 @@ Data uji RQ4 dibangun dari data MotherDuck dengan skrip `scripts/build_motherduc
 4. **Filter**: lokasi AS, mata uang USD, gaji $15.000–$500.000, dan judul yang termasuk peran bidang data. Hasilnya **29.928 lowongan**, terdiri dari 8.746 pada semester pertama 2025, 9.073 pada semester kedua 2025, dan 12.109 pada Januari–Agustus 2026. Untuk uji lintas negara diperoleh 7.113 lowongan Inggris dengan gaji dalam GBP.
 5. **Masking** angka gaji di teks dengan fungsi yang sama seperti pada data latih.
 
-Karena label gaji RQ4 diambil dari teks dan tidak tersedia sebagai kolom terstruktur, ketepatan ekstraksinya kami periksa secara manual. Kami membaca langsung tiga sampel acak berisi masing-masing 100 lowongan dan mencatat gajinya (`config/rq4_manual_labels.csv`). Ekstraksi dianggap benar jika selisihnya dengan gaji hasil pembacaan manual paling besar 2%. Setiap sampel baru dipakai untuk menguji versi ekstraktor terakhir sebelum ekstraktor diperbaiki lagi (Tabel 2.3).
+Karena label gaji RQ4 diambil dari teks dan tidak tersedia sebagai kolom terstruktur, ketepatan ekstraksinya diperiksa terhadap label acuan. Untuk tiga sampel acak berisi masing-masing 100 lowongan, gaji yang tertulis di teks dicatat sebagai label acuan (`config/rq4_manual_labels.csv`), dan sebagian label dicek ulang secara acak. Ekstraksi dianggap benar jika selisihnya dengan label acuan paling besar 2%. Setiap sampel baru dipakai untuk menguji versi ekstraktor terakhir sebelum ekstraktor diperbaiki lagi (Tabel 2.3).
 
 **Tabel 2.3** Presisi ekstraksi gaji per versi
 
