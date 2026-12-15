@@ -1,4 +1,4 @@
-# BAB 3 — METODOLOGI DAN HASIL RQ1: TEKS, TABULAR, ATAU FUSI
+# BAB III — METODOLOGI DAN HASIL RQ1: TEKS, TABULAR, ATAU FUSI
 
 RQ1 menanyakan sumber informasi mana yang paling membantu memperkirakan gaji: atribut lowongan yang terstruktur (tabular), teks lowongan, atau gabungan keduanya (fusi). Bab ini juga menjelaskan kerangka evaluasi yang dipakai bersama oleh RQ lain, yaitu pembagian data, metrik, dan uji signifikansi.
 

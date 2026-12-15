@@ -202,14 +202,13 @@ Rincian per skrip: `docs/ARSITEKTUR.md`. Status per 16 Des:
 | `notebooks/01_eda.ipynb` | EDA lengkap + bias seleksi → `results/eda/` | Selesai |
 | `scripts/train_baseline.py` | Model aplikasi (alpha dari RQ1) → `models/` | Selesai (MAE 22.427) |
 | `app.py` | Streamlit fitur 1–8, versi library dikunci | Selesai, teruji AppTest, sudah online |
-| `docs/laporan/` | Bab 1–7 + daftar pustaka | Bab 8 sedang ditulis |
+| `docs/laporan/` + `scripts/build_laporan.py` | Bab 1–8, abstrak, daftar pustaka; digabung jadi `Laporan_Final_Kelompok9.docx/.pdf` | Selesai |
 | `notebooks/03_rq1_ablation_model` … `06_rq4_generalisasi` | RQ1–RQ4 langkah demi langkah, dicocokkan dengan `results/` | Selesai |
 | Notebook versi awal (dihapus 7 Des, ada di riwayat git), `models/salary_multimodal_pipeline.joblib` | Notebook & model versi awal | **Usang** (views/applies, split acak, tanpa masking) |
 
 **Sisa pekerjaan:**
-- Bab 8 kesimpulan & saran (Catherine).
-- Penggabungan laporan (Rayyan).
-- Slide final dan latihan tanya-jawab (bersama).
+- Slide final di Canva.
+- Latihan presentasi dan tanya-jawab (bersama).
 
 ## 8. Pembagian kerja
 

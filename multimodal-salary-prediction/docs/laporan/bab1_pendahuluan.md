@@ -98,6 +98,8 @@ Untuk mengurangi risiko tersebut, penelitian ini mengecualikan variabel yang ber
 
 ## 1.8 Penelitian Terdahulu
 
+**Tabel 1.1** Penelitian terdahulu
+
 | No. | Peneliti dan tahun | Fokus penelitian | Relevansi terhadap penelitian ini |
 |---|---|---|---|
 | [1] | Ather *et al.* (2024), IEEE | Tren, kebutuhan skill, persebaran pekerjaan, dan prediksi gaji AI/ML di Amerika Serikat | Landasan utama analisis pasar kerja dan prediksi gaji dari iklan pekerjaan |

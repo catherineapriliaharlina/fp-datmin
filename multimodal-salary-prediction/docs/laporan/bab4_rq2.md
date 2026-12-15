@@ -31,6 +31,8 @@ Kamus RQ2 memuat **171 keterampilan aktif dalam 20 kategori**. Setiap keterampil
 
 Contoh keterampilan dan pola pencocokannya adalah sebagai berikut.
 
+**Tabel 4.1** Contoh keterampilan dan pola regex
+
 | Keterampilan | Contoh pola regex | Tujuan pencocokan |
 |---|---|---|
 | Python | `\bpython\b` | Mencari istilah Python sebagai kata utuh |
@@ -53,6 +55,8 @@ Setiap keterampilan diubah menjadi variabel biner (*binary flag*) untuk setiap l
 Dengan demikian, hasil ekstraksi membentuk matriks berukuran **34.013 baris × 171 kolom keterampilan**. Setiap kolom menunjukkan keberadaan satu keterampilan pada setiap iklan pekerjaan.
 
 Jumlah lowongan yang menyebut suatu keterampilan disebut *support*. Agar keterampilan yang sangat jarang muncul tidak menghasilkan estimasi yang terlalu tidak stabil, hanya keterampilan dengan *support* minimal 50 lowongan yang dimasukkan ke regresi. Aturan tersebut menghasilkan:
+
+**Tabel 4.2** Jumlah keterampilan pada setiap tahap seleksi *support*
 
 | Tahapan | Jumlah |
 |---|---:|
@@ -120,6 +124,8 @@ Seluruh 166 indikator keterampilan dimasukkan secara bersamaan ke dalam model. D
 
 Variabel kontrol dimasukkan untuk mengurangi perbedaan karakteristik lowongan yang dapat berkaitan dengan gaji dan keterampilan. Variabel yang dikontrol meliputi:
 
+**Tabel 4.3** Variabel kontrol pada regresi RQ2
+
 | Variabel | Penjelasan |
 |---|---|
 | `exp` | Tingkat pengalaman atau senioritas pekerjaan |
@@ -173,6 +179,8 @@ Setiap *p-value* disesuaikan menjadi *q-value*. Keterampilan dinyatakan signifik
 
 Hasil pemodelan menggunakan 34.013 lowongan dan 166 indikator keterampilan. Ringkasan model ditampilkan pada tabel berikut.
 
+**Tabel 4.4** Ringkasan model regresi RQ2
+
 | Indikator | Hasil |
 |---|---:|
 | Jumlah lowongan | 34.013 |
@@ -192,6 +200,8 @@ Nilai R² model dengan keterampilan dan variabel kontrol adalah 0,5796, sedangka
 ### 4.5.2 Keterampilan dengan Premi Positif
 
 Tabel berikut menampilkan beberapa keterampilan dengan premi positif yang signifikan. Nilai premi berasal dari `results/rq2/premi_skill.csv` dan telah dikoreksi menggunakan FDR.
+
+**Tabel 4.5** Keterampilan dengan premi positif signifikan
 
 | Keterampilan | Jumlah lowongan | Premi terkontrol | CI 95% |
 |---|---:|---:|---:|
@@ -214,6 +224,8 @@ Untuk fokus keterampilan AI dan data, Machine Learning memiliki premi terkontrol
 
 Beberapa keterampilan yang berasosiasi dengan premi negatif signifikan ditampilkan pada tabel berikut.
 
+**Tabel 4.6** Keterampilan dengan premi negatif signifikan
+
 | Keterampilan | Jumlah lowongan | Premi terkontrol | CI 95% |
 |---|---:|---:|---:|
 | Phlebotomy | 151 | −21,81% | [−29,02%; −13,86%] |
@@ -225,6 +237,8 @@ Premi negatif tersebut tidak berarti keterampilan seperti pelayanan pelanggan at
 ### 4.5.4 Perbedaan antara Beda Mentah dan Premi Terkontrol
 
 Salah satu temuan utama RQ2 adalah perbedaan yang cukup besar antara beda median gaji tanpa kontrol (*raw difference*) dan premi hasil regresi setelah kontrol. Beda mentah dihitung dari median gaji lowongan yang menyebut keterampilan dibandingkan dengan median lowongan yang tidak menyebutnya. Perhitungan tersebut belum memperhitungkan senioritas, state, industri, tipe pekerjaan, periode pembayaran, ukuran perusahaan, dan keterampilan lain.
+
+**Tabel 4.7** Beda median mentah dan premi terkontrol
 
 | Keterampilan | Median dengan skill | Median tanpa skill | Beda mentah | Premi terkontrol |
 |---|---:|---:|---:|---:|
@@ -241,7 +255,7 @@ Visualisasi keterampilan dengan premi positif dan negatif yang signifikan disimp
 
 ![Premi keterampilan RQ2](../../results/rq2/fig_top_skill.png)
 
-**Gambar 4.1.** Keterampilan dengan premi gaji terkontrol tertinggi dan terendah yang signifikan setelah koreksi FDR 5%. Garis pada setiap batang menunjukkan interval kepercayaan 95%.
+**Gambar 4.1** Keterampilan dengan premi gaji terkontrol tertinggi dan terendah yang signifikan setelah koreksi FDR 5%. Garis pada setiap batang menunjukkan interval kepercayaan 95%.
 
 ## 4.6 Pembahasan
 
@@ -278,6 +292,8 @@ Dengan demikian, keterampilan yang disebutkan dalam iklan pekerjaan memiliki inf
 ## 4.9 Reproduksibilitas dan Berkas Pendukung
 
 Analisis pada bab ini dapat ditelusuri melalui berkas proyek berikut.
+
+**Tabel 4.8** Berkas pendukung analisis RQ2
 
 | Berkas | Kegunaan |
 |---|---|

@@ -117,5 +117,6 @@ docs/laporan/*  (bab 1–8 + daftar pustaka)
 | 6 | Notebook EDA | — | ✅ |
 | 7 | Aplikasi (fitur 1–8) + uji AppTest + deploy | 3, 4 | ✅ |
 | 8 | Notebook RQ1–RQ4 langkah demi langkah | 2–5 | ✅ |
-| 9 | Bab laporan | 2–7 | Bab 1–7 ✅, Bab 8 berjalan |
-| 10 | Penggabungan laporan + slide final | 9 | Berjalan |
+| 9 | Bab laporan | 2–7 | ✅ |
+| 10 | Penggabungan laporan (`scripts/build_laporan.py`) | 9 | ✅ |
+| 11 | Slide final | 9 | Berjalan |

@@ -1,4 +1,4 @@
-# BAB 5 — METODOLOGI DAN HASIL RQ3: KLASTER PROFESI DAN PERBEDAAN GAJI
+# BAB V — METODOLOGI DAN HASIL RQ3: KLASTER PROFESI DAN PERBEDAAN GAJI
 
 RQ3 meneliti apakah kelompok profesi yang terbentuk secara otomatis **hanya dari kemiripan teks iklan lowongan**—tanpa melihat informasi gaji maupun label industri—memiliki distribusi gaji yang berbeda secara signifikan, serta seberapa besar kontribusi klaster tersebut dalam menjelaskan variasi kompensasi. Analisis ini melengkapi RQ1 dan RQ2 dengan memetakan struktur okupasi dari fungsi pekerjaan nyata, bukan sekadar label industri perusahaan yang luas atau keterampilan individual secara terpisah.
 
@@ -124,6 +124,8 @@ Temuan ini sejalan dengan Dixon *et al.* bahwa struktur okupasi dapat direkonstr
 **Jawaban RQ3:** Pengelompokan tanpa pengawasan terhadap 34.013 teks lowongan menghasilkan **17 klaster profesi dengan distribusi gaji berbeda signifikan** (Kruskal–Wallis $p < 0,001$), dengan **median gaji $42.640 hingga $137.500**, **ukuran efek $\varepsilon^2 = 0,40$**, serta **kenaikan $R^2$ regresi dari 0,28 menjadi 0,51** saat indikator klaster ditambahkan ke variabel kontrol tabular.
 
 ## 5.6 Reproduksibilitas
+
+**Tabel 5.6** Berkas pendukung analisis RQ3
 
 | Berkas | Kegunaan |
 |---|---|

@@ -1,4 +1,4 @@
-# BAB 6 — HASIL RQ4: UJI GENERALISASI KE 2025–2026 DAN INGGRIS
+# BAB VI — HASIL RQ4: UJI GENERALISASI KE 2025–2026 DAN INGGRIS
 
 RQ4 menanyakan apakah model yang dilatih dari lowongan April 2024 masih bisa dipakai untuk lowongan yang lebih baru. Pertanyaan ini penting karena aplikasi (Bab 7) akan dipakai untuk lowongan saat ini, sedangkan data latihnya hanya mencakup satu bulan pada 2024.
 
