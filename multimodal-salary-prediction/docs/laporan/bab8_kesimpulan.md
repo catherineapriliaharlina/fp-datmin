@@ -1,0 +1,29 @@
+# BAB VIII — KESIMPULAN DAN SARAN
+
+## 8.1 Kesimpulan
+
+Penelitian ini menganalisis 34.013 lowongan LinkedIn bergaji di Amerika Serikat (Maret–April 2024) untuk memprediksi gaji dari teks dan atribut tabular, mengukur premi keterampilan, memetakan kelompok profesi, dan menguji apakah model masih berlaku pada data yang lebih baru. Seluruh evaluasi memakai pembagian data per perusahaan, *masking* angka gaji di teks, dan tanpa kolom yang baru tersedia setelah lowongan tayang. Kesimpulan untuk setiap pertanyaan penelitian adalah sebagai berikut.
+
+1. **RQ1 — teks, tabular, atau fusi.** Fusi teks dan tabular menghasilkan prediksi paling akurat, dengan MAE $22.427 dan MdAPE 17,6% pada 7.027 lowongan dari perusahaan yang tidak ikut dilatih. Keunggulannya atas teks saja signifikan tetapi kecil: −$704 (CI 95% [−1.070; −341]) untuk Ridge dan −$1.341 untuk HGB. Sumbangan terbesar berasal dari teks. Teks saja menurunkan MAE sekitar $7.400 dibanding atribut tabular saja, dan judul saja sudah lebih akurat daripada seluruh atribut tabular. Tanpa *masking*, MAE tampak lebih baik $526 karena model membaca angka gaji di deskripsi. Hal ini menunjukkan bahwa pencegahan kebocoran data berpengaruh nyata terhadap hasil evaluasi.
+
+2. **RQ2 — premi keterampilan.** Dari 166 keterampilan yang diuji, 77 berasosiasi signifikan dengan gaji setelah pengendalian senioritas, state, industri, tipe kerja, periode pembayaran, dan ukuran perusahaan, serta koreksi FDR 5%. Sebanyak 53 di antaranya berpremi positif dan 24 berpremi negatif. Penambahan indikator keterampilan menaikkan R² log-gaji dari 0,487 menjadi 0,580. Premi setelah pengendalian jauh lebih kecil daripada selisih mentah; misalnya *machine learning* +12,6% dibanding selisih median mentah +100,9%, dan GenAI/LLM +10,5% dibanding +114,3%. Premi ini merupakan asosiasi statistik, bukan bukti bahwa mempelajari suatu keterampilan akan menaikkan gaji sebesar angka tersebut.
+
+3. **RQ3 — klaster profesi.** Pengelompokan teks lowongan tanpa informasi gaji maupun industri menghasilkan 17 klaster profesi dengan distribusi gaji yang berbeda signifikan (Kruskal–Wallis *p* < 0,001; ε² = 0,40). Median gaji berkisar dari $42.640 (ritel, toko, dan perhotelan) hingga $137.500 (bisnis, analitik, dan produk). Menambahkan indikator klaster ke variabel kontrol tabular menaikkan R² log-gaji dari 0,28 menjadi 0,51. Artinya, fungsi pekerjaan yang terbaca dari teks menjelaskan variasi gaji yang tidak tertangkap oleh label industri dan senioritas. Temuan ini sekaligus menjelaskan mengapa teks unggul pada RQ1.
+
+4. **RQ4 — generalisasi.** Model teks yang dilatih dari lowongan April 2024 mempertahankan error relatifnya pada 29.928 lowongan bidang data AS tahun 2025–2026 (MdAPE 17,5% dibanding 18,0% pada data 2024 untuk peran yang sama; selisihnya tidak signifikan). Urutan gaji juga masih terbaca baik di AS (Spearman 0,74) maupun di Inggris (0,71). Terdapat pergeseran kecil yang signifikan dari semester pertama 2025 ke 2026 (bias naik 2,3 poin, Spearman turun 0,016), sehingga model perlu dilatih ulang secara berkala. Label gaji data uji diekstraksi dari teks dengan presisi sekitar 94%. Pemeriksaan label ini juga mengoreksi kesimpulan uji awal yang keliru.
+
+5. **Aplikasi.** Hasil penelitian diterapkan dalam aplikasi Streamlit "Gaji Wajar" yang memperkirakan gaji dari nama posisi, deskripsi, level, dan lokasi, lengkap dengan rentang wajar (P10–P90 mencakup 81,2% gaji asli di data test), alasan perkiraan, profil profesi, dan saran keahlian berdasarkan RQ2. Batasan model ditampilkan langsung di aplikasi.
+
+Secara keseluruhan, teks lowongan merupakan sumber informasi gaji yang paling kuat, sedangkan atribut tabular memberi tambahan kecil namun konsisten. Hubungan antara teks dan gaji cukup stabil selama sekitar dua tahun untuk lowongan bidang data. Seluruh hasil berlaku untuk lowongan AS yang mencantumkan gaji dan tidak dapat langsung diterapkan pada pasar kerja Indonesia.
+
+## 8.2 Saran
+
+Berdasarkan keterbatasan yang ditemukan pada setiap bab, beberapa pengembangan yang dapat dilakukan pada penelitian selanjutnya adalah sebagai berikut.
+
+1. **Memperbaiki *masking* gaji.** Pola rentang seperti "$18-20/hour" dan angka gaji pada judul belum tersamarkan sepenuhnya. Pola *masking* perlu diperluas, lalu dampaknya terhadap MAE diukur ulang.
+2. **Memperkaya fitur tabular dan model.** Industri kedua dan ketiga dapat dimanfaatkan karena 22% lowongan tercatat di lebih dari satu industri. Grid parameter HGB juga dapat diperluas karena parameter terbaiknya berada di ujung grid. Representasi teks berbasis *embedding* kalimat dapat dibandingkan dengan TF-IDF.
+3. **Memvalidasi kamus keterampilan.** Sampel iklan perlu dianotasi manual untuk menghitung presisi, *recall*, dan F1 setiap keterampilan, terutama istilah yang ambigu seperti LLM, SQL, dan Excel. Istilah yang sedang berkembang, seperti MLOps, RAG, dan *vector database*, dapat ditambahkan setelah frekuensi dan konteksnya diperiksa.
+4. **Menambah kontrol dan interaksi pada RQ2.** Klaster profesi dari RQ3 dapat dimasukkan sebagai variabel kontrol, dan interaksi antarketerampilan dapat diestimasi untuk menguji komplementaritas keterampilan.
+5. **Memperjelas klaster profesi.** Klaster yang heterogen (pekerjaan per jam level awal serta SDM dan administrasi umum) dapat dipecah lagi, misalnya dengan pengelompokan bertingkat atau metode berbasis *embedding*, dan penyaringan kalimat templat dapat diperketat.
+6. **Memperluas uji generalisasi.** Pengujian pada bidang selain data dan pada sumber yang memiliki atribut tabular lengkap diperlukan agar model fusi penuh dapat diuji, dan agar efek waktu dapat dipisahkan dari efek perbedaan sumber data.
+7. **Memperbarui model secara berkala.** Karena terdapat tanda pergeseran kecil pada 2026, aplikasi sebaiknya dilatih ulang dengan data yang lebih baru. Jika tersedia data lowongan bergaji dari Indonesia, pendekatan yang sama dapat diterapkan untuk pasar kerja lokal.
