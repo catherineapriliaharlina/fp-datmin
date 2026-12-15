@@ -8,7 +8,7 @@ k dipilih dari 8..20 dengan silhouette (sampel 5.000); bila beberapa k hampir sa
 dipilih k terkecil supaya cluster mudah dibaca. Gaji TIDAK dipakai saat clustering.
 Uji: Kruskal-Wallis + epsilon^2; tambahan: R^2 OLS log-gaji dengan/tanpa cluster (kontrol senioritas & state).
 
-Nama cluster: config/cluster_labels.csv (nama_usulan diisi dari kata khas; nama_final diisi Anggota 3).
+Nama cluster: config/cluster_labels.csv (nama_usulan diisi dari kata khas; nama_final hasil pemeriksaan manual).
 
 Output:
     results/rq3/  k_selection.csv, cluster_terms.csv, cluster_salary.csv, kruskal.json, fig_cluster_box.png
