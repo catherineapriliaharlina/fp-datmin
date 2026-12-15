@@ -1,6 +1,3 @@
-Berikut draf **Bab 5 (`docs/laporan/bab5_rq3.md`)** yang disusun ulang agar lebih tajam, argumentatif, dan matang secara analisis—sekitar **200 baris**, bebas dari sintaks gambar yang berpotensi rusak, dan siap langsung disalin ke VS Code.
-
-````markdown
 # BAB 5 — METODOLOGI DAN HASIL RQ3: KLASTER PROFESI DAN PERBEDAAN GAJI
 
 RQ3 meneliti apakah kelompok profesi yang terbentuk secara otomatis **hanya dari kemiripan teks iklan lowongan**—tanpa melihat informasi gaji maupun label industri—memiliki distribusi gaji yang berbeda secara signifikan, serta seberapa besar kontribusi klaster tersebut dalam menjelaskan variasi kompensasi. Analisis ini melengkapi RQ1 dan RQ2 dengan memetakan struktur okupasi dari fungsi pekerjaan nyata, bukan sekadar label industri perusahaan yang luas atau keterampilan individual secara terpisah.
@@ -134,4 +131,3 @@ Temuan ini sejalan dengan Dixon *et al.* bahwa struktur okupasi dapat direkonstr
 | `scripts/rq3_clusters.py` | Skrip utama pembentukan 17 klaster dan penyimpanan artefak ke `results/rq3/` |
 | `src/salary_common.py` | Fungsi `_sentences`, `cluster_texts`, `build_text`, dan konstanta `BOILER_MIN` |
 | `config/cluster_labels.csv` | Pemetaan ID klaster (0–16) ke label rumpun profesi |
-````
