@@ -1,33 +1,32 @@
-# Multimodal Salary Prediction — Tinjauan & Rancangan yang Disempurnakan
+# Rancangan Penelitian — Multimodal Salary Prediction
 
-Dibuat: 2026-11-30. Basis: repo `fp-datmin` (notebook 01 & 02 milik tim), `catatan_proyek.md`, dan data `fp-datmin/archive/` (Kaggle arshkon, `postings.csv` 123.849 baris × 31 kolom).
-Semua angka di dokumen ini dihitung ulang dari data asli (skrip uji: Ridge + TF-IDF, satu kali split 80/20). Angka ini **uji awal**, belum hasil final.
+Kelompok: Catherine Aprilia H, Fauzan Tamma H.K, Rayyan Muhtar Ali.
+Disusun 30 November 2026 dari notebook awal kami (01 & 02), catatan proyek, dan data Kaggle arshkon (`postings.csv`, 123.849 baris × 31 kolom). Angka di bagian 1–5 adalah hasil uji awal (Ridge + TF-IDF, satu kali split 80/20), bukan hasil final.
 
-**Revisi 2026-12-01 (malam): hasil akhir RQ1–RQ4 ada di bagian 9.** Ekstraksi gaji RQ4 diperbaiki dan divalidasi (presisi ±94%); kesimpulan RQ4 berubah dari "error relatif naik 17% → 19%" menjadi "error relatif bertahan ±17,5%". Angka di bagian 4–5 adalah uji awal dan tidak dipakai lagi untuk laporan.
-
-**Revisi 2026-12-01:** pembagian kerja disesuaikan untuk 3 orang (bagian 8).
-
-**Revisi 2026-11-30 (sore):** ditambah **RQ4 — uji generalisasi ke data yang lebih baru dan negara lain** memakai korpus publik MotherDuck `job_postings` (lowongan bidang data, Jan 2025 – Agu 2026). Lihat bagian 5.
+**Riwayat revisi**
+- 30 Nov (sore): menambah **RQ4 — uji generalisasi ke data yang lebih baru dan negara lain** dengan korpus publik MotherDuck `job_postings` (lowongan bidang data, Jan 2025 – Agu 2026). Lihat bagian 5.
+- 1 Des: pembagian kerja disesuaikan menjadi 3 orang (bagian 8).
+- 1 Des (malam): hasil akhir RQ1–RQ4 dicatat di bagian 9. Setelah ekstraksi gaji RQ4 diperbaiki dan dicek manual (presisi ±94%), kesimpulan RQ4 berubah dari "error relatif naik 17% → 19%" menjadi "error relatif bertahan ±17,5%". Angka uji awal di bagian 4–5 tidak dipakai lagi di laporan.
 
 ---
 
-## 1. Tinjauan: apa yang sudah ada
+## 1. Titik awal: versi pertama pipeline kami
 
 | Bagian | Isi di repo | Status |
 |---|---|---|
 | Notebook 01 | Filter `normalized_salary` USD $15k–$500k → 35.509 baris; merge company_size, skill (35 kategori), industri; cek missing; 3 plot; teks gabungan; simpan CSV | Jalan |
 | Notebook 02 | `train_test_split` acak 80/20; TF-IDF 3.000 + OneHot + Scaler; Ridge / RF / MLP; target log1p; plot aktual vs prediksi + koefisien Ridge; simpan joblib | Jalan |
-| Hasil tim | Ridge MAE **$21.907**, R² 0,587 (terbaik); RF $21.959; MLP $22.711 (R² 0,19, belum konvergen) | — |
+| Hasil awal | Ridge MAE **$21.907**, R² 0,587 (terbaik); RF $21.959; MLP $22.711 (R² 0,19, belum konvergen) | — |
 | app.py / requirements.txt | Kosong | Belum |
 
-**Penilaian umum:** kerangka pipeline sudah benar arahnya (target log, ColumnTransformer, model disimpan). Tapi rancangan **belum menjawab RQ1** (tidak ada perbandingan tabular vs teks vs fusi), dan **cara evaluasinya bocor**, sehingga angka $21.907 terlalu optimistis.
+**Evaluasi kami terhadap versi awal:** arah pipeline sudah benar (target log, ColumnTransformer, model disimpan). Namun versi ini **belum menjawab RQ1** karena belum ada perbandingan tabular vs teks vs fusi, dan **cara evaluasinya bocor**, sehingga angka $21.907 terlalu optimistis.
 
-## 2. Temuan dari data asli (Tahap 0)
+## 2. Pemeriksaan data asli (Tahap 0)
 
 | Cek | Hasil | Dampak |
 |---|---|---|
 | Lowongan bergaji | 36.073 dari 123.849 (29%) | Cukup (≥5.000), tapi ada bias seleksi |
-| Setelah filter tim | 35.509; setelah buang duplikat persis **34.036** | 1.473 duplikat (judul+deskripsi+perusahaan) |
+| Setelah filter awal | 35.509; setelah buang duplikat persis **34.036** | 1.473 duplikat (judul+deskripsi+perusahaan) |
 | `pay_period` | YEARLY 57%, HOURLY 41%, MONTHLY 1,4%, WEEKLY 0,5% | Gaji per jam dikali 2.080 → asumsi full-time |
 | Label janggal | 419 YEARLY dengan angka < 1.000; 30 HOURLY > 500 | Perlu aturan pembersihan |
 | Deskripsi memuat "$angka" | **72%** | Risiko kebocoran target lewat teks |
@@ -39,9 +38,9 @@ Semua angka di dokumen ini dihitung ulang dari data asli (skrip uji: Ridge + TF-
 | Lokasi | 100% AS (data bergaji). 83% format "Kota, ST" → 50 state + DC; sisanya "United States" saja (2.552) atau nama area metro. CA 19,5%, NY 10,1%, TX 6,6% | Fitur state layak dipakai; area metro dipetakan ke state, sisanya "Unknown" |
 | Skewness gaji | 1,68 (asli) → 0,10 (log) | Target log sudah tepat |
 
-## 3. Kelemahan rancangan saat ini & solusi yang dipilih
+## 3. Masalah pada versi awal & perbaikan yang kami pilih
 
-| # | Kelemahan | Bukti | Solusi yang dipilih |
+| # | Masalah | Bukti | Perbaikan |
 |---|---|---|---|
 | 1 | **`views` & `applies` dipakai sebagai fitur.** Keduanya baru diketahui *setelah* lowongan tayang; di aplikasi pengguna tidak bisa mengisinya. | Contoh prediksi di notebook 02 harus mengisi views=50, applies=10 | Masuk daftar **kolom terlarang** bersama `expiry`, `closed_time`, `min/med/max_salary` |
 | 2 | **Split acak** → lowongan dari perusahaan yang sama ada di train & test (template deskripsi mirip) | Split per perusahaan menaikkan MAE $21.907 → $23.684 (+8%) | `GroupShuffleSplit` (test 20%, dibekukan) + `GroupKFold(5)` per `company_id` |
@@ -57,7 +56,7 @@ Semua angka di dokumen ini dihitung ulang dari data asli (skrip uji: Ridge + TF-
 | 12 | **Duplikat & label gaji janggal tidak dibersihkan** | 1.473 duplikat; 419 YEARLY < 1.000 | Dedup + aturan cek label sebelum split |
 | 13 | **Rencana tren bulanan AI** di catatan lama | Data hanya ±4 minggu, hanya AS | Diganti: premi skill AI/ML (cross-sectional) di RQ2 + **RQ4: uji model pada data 2025–2026 & Inggris** |
 
-## 4. Rancangan yang disempurnakan
+## 4. Rancangan penelitian
 
 ### Pertanyaan penelitian
 - **RQ1 (utama):** Apakah fusi teks + tabular menurunkan MAE dibanding tabular saja dan teks saja? Kriteria: CI 95% bootstrap ΔMAE < 0.
@@ -92,9 +91,9 @@ Semua angka di dokumen ini dihitung ulang dari data asli (skrip uji: Ridge + TF-
 Bacaan: teks memberi lompatan terbesar; fusi menambah sedikit (~$500) di atas teks saja — inilah yang harus diuji signifikansinya dengan CV + bootstrap.
 
 ### Pembagian kerja
-Kelompok 3 orang → lihat **bagian 8** (Catherine & Fauzan: RQ1, RQ2, RQ3 · Rayyan: data, EDA, RQ4, aplikasi). Pembagian lama 5 orang (A–E) tidak dipakai lagi.
+Lihat bagian 8.
 
-### Jadwal (versi 2 minggu, sesuai sisa waktu; lihat juga bagian 8)
+### Rencana tahapan (2 minggu; tanggal pasti di bagian 8)
 | Waktu | Kegiatan | Output |
 |---|---|---|
 | Hari 1–3 | Pembersihan, EDA, split dibekukan; data uji 2025–26 (ekstraksi gaji + cek manual) | `clean.parquet`, `splits.parquet`, `test_2025_26.parquet`, notebook EDA |
@@ -102,7 +101,7 @@ Kelompok 3 orang → lihat **bagian 8** (Catherine & Fauzan: RQ1, RQ2, RQ3 · Ra
 | Hari 8–10 | Test + bootstrap; RQ2 (OLS terkontrol); RQ3 (KMeans); RQ4 (uji 2025–26 & Inggris) | Tabel final, grafik |
 | Hari 11–14 | Streamlit, laporan, slide, buffer | App, laporan, repo |
 
-### Risiko tersisa
+### Risiko yang kami catat
 - Bias seleksi: hanya 29% lowongan mencantumkan gaji → hasil berlaku untuk lowongan yang transparan gaji.
 - Gaji per jam dikonversi ×2.080 → part-time ikut "disetahunkan".
 - Data latih hanya AS, April 2024 (24 Mar – 20 Apr) → diimbangi uji generalisasi RQ4, tapi itu hanya untuk lowongan bidang data.
@@ -149,7 +148,7 @@ Menambah fitur state hampir tidak mengubah hasil (MAE AS 2025–26 33.471).
 - Fusi penuh tidak bisa diuji di RQ4 (MotherDuck tidak punya senioritas, industri, ukuran perusahaan) → RQ4 menguji **komponen teks** model.
 - Penurunan dari LinkedIn → MotherDuck mencampur efek waktu dan efek beda sumber; karena itu perbandingan antarperiode di dalam MotherDuck juga dilaporkan.
 
-## 6. Aplikasi Streamlit — fitur & manfaat (disetujui 2026-11-30)
+## 6. Aplikasi Streamlit — fitur & manfaat (ditetapkan 30 Nov)
 
 **Tujuan:** mengubah model menjadi alat untuk memperkirakan gaji wajar sebuah lowongan, lengkap dengan alasannya. Menjawab masalah utama: 71% lowongan tidak mencantumkan gaji.
 
@@ -162,7 +161,7 @@ Menambah fitur state hampir tidak mengubah hasil (MAE AS 2025–26 33.471).
 | Dosen / penilai | Bukti model bisa dipakai dengan input realistis (tanpa views/applies) dan bisa dijelaskan |
 
 ### Fitur
-**Wajib (MVP, sudah jalan di repo; dipegang Rayyan):**
+**Wajib (MVP):**
 1. **Form input** — judul, deskripsi (tempel), senioritas, tipe kerja, state, remote, industri, ukuran perusahaan. Hanya kolom yang tersedia saat lowongan dibuat.
 2. **Estimasi gaji + rentang** — per tahun dan per jam; rentang dari kuantil residual model di data validasi (atau model kuantil).
 3. **"Kenapa angkanya segini" (XAI)** — kata/skill di deskripsi yang paling menaikkan/menurunkan prediksi + pengaruh fitur tabular.
@@ -189,41 +188,39 @@ RQ1 → input teks + tabular (fusi) · RQ2 → simulasi skill · RQ3 → label c
 
 ## 7. Implementasi di repo (`fp-datmin/multimodal-salary-prediction/`)
 
-Arsitektur & urutan kerja: `docs/ARSITEKTUR.md`. Status per 2026-12-01:
+Rincian per skrip: `docs/ARSITEKTUR.md`. Status per 16 Des:
 
 | File | Isi | Status |
 |---|---|---|
 | `src/salary_common.py` | Aturan bersama: kolom terlarang, masking, split, metrik, bootstrap per grup, ekstraksi gaji v3, teks clustering | Selesai |
 | `scripts/build_dataset.py` | Pembersihan + split beku → `clean.parquet` (34.013) | Selesai, teruji |
 | `scripts/rq1_ablation.py` | RQ1: 4 set fitur × Ridge/HGB, CV GroupKFold, test, bootstrap → `results/rq1/` | Selesai, dijalankan penuh |
-| `scripts/rq2_skills.py` + `config/skills.csv` | RQ2: kamus 171 skill, OLS terkontrol, SE cluster, FDR → `results/rq2/` | Selesai; kamus menunggu cek Anggota 3 |
-| `scripts/rq3_clusters.py` + `config/cluster_labels.csv` | RQ3: KMeans k=17 tanpa kalimat template/EEO, Kruskal–Wallis → `results/rq3/`, model cluster untuk app | Selesai; nama menunggu cek Anggota 3 |
+| `scripts/rq2_skills.py` + `config/skills.csv` | RQ2: kamus 171 skill, OLS terkontrol, SE cluster, FDR → `results/rq2/` | Selesai; kamus diperiksa Fauzan |
+| `scripts/rq3_clusters.py` + `config/cluster_labels.csv` | RQ3: KMeans k=17 tanpa kalimat template/EEO, Kruskal–Wallis → `results/rq3/`, model cluster untuk app | Selesai; nama klaster diperiksa Catherine |
 | `scripts/build_motherduck_test.py` | RQ4: data uji 2025–26, ekstraksi gaji v3 | Selesai |
-| `scripts/rq4_eval.py` + `config/rq4_manual_labels.csv` | RQ4: evaluasi + drift + presisi ekstraksi (3×100 sampel dicek) → `results/rq4/` | Selesai; Rayyan verifikasi acak sampel cek manual |
+| `scripts/rq4_eval.py` + `config/rq4_manual_labels.csv` | RQ4: evaluasi + drift + presisi ekstraksi (3×100 sampel dicek) → `results/rq4/` | Selesai |
 | `notebooks/01_eda.ipynb` | EDA lengkap + bias seleksi → `results/eda/` | Selesai |
 | `scripts/train_baseline.py` | Model aplikasi (alpha dari RQ1) → `models/` | Selesai (MAE 22.427) |
-| `app.py` | Streamlit fitur 1–8, versi library dikunci | Selesai, teruji AppTest; **deploy menunggu login Rayyan** |
-| `docs/tugas/`, `docs/draf/`, `docs/LAPORAN_KERANGKA.md`, `docs/PRESENTASI_PROGRES.md` | Panduan anggota, draf bab, kerangka laporan, bahan presentasi progres | **Dihapus 9 Des** (ada di riwayat git); daftar pustaka dipindah ke `docs/laporan/daftar_pustaka.md` |
+| `app.py` | Streamlit fitur 1–8, versi library dikunci | Selesai, teruji AppTest, sudah online |
+| `docs/laporan/` | Bab 1–7 + daftar pustaka | Bab 8 sedang ditulis |
 | `notebooks/03_rq1_ablation_model` … `06_rq4_generalisasi` | RQ1–RQ4 langkah demi langkah, dicocokkan dengan `results/` | Selesai |
-| Notebook lama tim (dihapus 7 Des, ada di riwayat git), `models/salary_multimodal_pipeline.joblib` | Notebook & model lama tim | **Usang** (views/applies, split acak, tanpa masking) |
+| Notebook versi awal (dihapus 7 Des, ada di riwayat git), `models/salary_multimodal_pipeline.joblib` | Notebook & model versi awal | **Usang** (views/applies, split acak, tanpa masking) |
 
-**Masih TODO:**
-- Anggota 2: periksa hasil RQ1 + tulis ulang bab 3–4.
-- Anggota 3: cek kamus skill & nama cluster + tulis ulang bab 5.
-- Rayyan: verifikasi acak cek manual RQ4, deploy, satukan laporan, perbarui PPT (nama anggota, slide peran, angka RQ4 baru), push ke GitHub.
+**Sisa pekerjaan:**
+- Bab 8 kesimpulan & saran (Catherine).
+- Penggabungan laporan (Rayyan).
+- Slide final dan latihan tanya-jawab (bersama).
 
-## 8. Pembagian kerja 3 orang
-
-Menggantikan pembagian 5 orang (A–E) di bagian 4.
+## 8. Pembagian kerja
 
 | | **Catherine Aprilia H** | **Fauzan Tamma H.K** | **Rayyan Muhtar Ali** |
 |---|---|---|---|
 | Bagian | RQ3 (klaster profesi) | RQ2 (premi skill) | Data & preprocessing, EDA, RQ1 (ablation model), RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit |
 | Tugas | Analisis & validasi hasil RQ3; kurasi nama klaster (`config/cluster_labels.csv`) | Analisis & validasi hasil RQ2; kurasi kamus skill (`config/skills.csv`) | Pembersihan data & split, ablation RQ1, data uji RQ4 + cek manual label, aplikasi + deploy, integrasi laporan |
-| Bab laporan | Bab 5 Hasil RQ3, Bab 8 Kesimpulan & saran | Bab 1 Pendahuluan & tinjauan pustaka (selesai), Bab 4 Hasil RQ2 (selesai) | Bab 2 Data & pembersihan, Bab 3 RQ1, Bab 6 RQ4, Bab 7 Aplikasi (semua selesai) |
+| Bab laporan | Bab 5 RQ3, Bab 8 Kesimpulan & saran | Bab 1 Pendahuluan & tinjauan pustaka, Bab 4 RQ2 | Bab 2 Data & pembersihan, Bab 3 RQ1, Bab 6 RQ4, Bab 7 Aplikasi |
 | Bersama | Presentasi, latihan tanya-jawab | | |
 
-**Prinsip:** setiap anggota paham alasan metode di bagiannya dan bisa menjawab pertanyaan dosen tentang bagian itu. Jika dosen membatasi bantuan AI dalam penulisan, setiap anggota menulis babnya sendiri dari `results/` dan notebook.
+Setiap anggota menulis bab untuk bagiannya sendiri dan bertanggung jawab menjelaskan metodenya saat presentasi.
 
 | Bagian | Skrip | Hasil | Notebook / bab |
 |---|---|---|---|
@@ -234,7 +231,7 @@ Menggantikan pembagian 5 orang (A–E) di bagian 4.
 | Laporan | — | — | `docs/laporan/` |
 
 ### Akses data
-- `clean.parquet` (126 MB) dan `test_2025_26.parquet` (85 MB) melebihi batas GitHub (100 MB per file) dan dibagikan lewat Google Drive kelompok bila diperlukan.
+- `clean.parquet` (126 MB) dan `test_2025_26.parquet` (85 MB) melebihi batas GitHub (100 MB per file), jadi kami bagikan lewat Google Drive kelompok.
 - Hasil yang dibutuhkan untuk analisis dan penulisan ada di `results/`, `config/`, dan `notebooks/`.
 
 ### Jadwal
@@ -248,12 +245,12 @@ Menggantikan pembagian 5 orang (A–E) di bagian 4.
 | 9–11 Des | Integrasi laporan, deploy aplikasi, slide final |
 | 12–14 Des | Cadangan waktu + latihan presentasi & tanya-jawab |
 
-### Definisi "selesai"
+### Target tiap bagian
 - **RQ1:** bab Metode + RQ1 final, dan bisa menjelaskan kenapa split per perusahaan, kenapa angka gaji di teks di-masking, dan apakah fusi terbukti lebih baik (CI bootstrap).
 - **RQ2 + RQ3:** kamus skill & nama cluster final, bab RQ2 + RQ3 final, dan bisa menjelaskan skill yang paling berasosiasi dengan gaji (dan kenapa bukan sebab) serta beda gaji antar-cluster.
 - **Data, RQ4, aplikasi:** skrip & hasil di repo, RQ4 selesai, aplikasi ter-deploy.
 
-### Jika waktu mepet (urutan pemotongan)
+### Jika waktu tidak cukup (urutan yang dipangkas lebih dulu)
 1. Uji Inggris di RQ4.
 2. Model HGB di RQ1 (Ridge saja sudah cukup menjawab RQ1).
 3. Fitur aplikasi 7 (lowongan serupa).

@@ -46,7 +46,7 @@ src/                      tampilan.py, penjelasan.py, app_data.py, profil.py (pe
 .streamlit/config.toml    tema (warna + font)
 tests/test_app.py         tes aplikasi
 notebooks/                01_eda, 02_preprocessing, 03_rq1_ablation_model, 04_rq2_premi_skill, 05_rq3_klaster_profesi, 06_rq4_generalisasi (berurutan, sudah berisi output)
-docs/                     RANCANGAN.md, ARSITEKTUR.md, laporan/ (bab 1–4, 6, 7 + daftar pustaka)
+docs/                     RANCANGAN.md, ARSITEKTUR.md, laporan/ (bab 1–7 + daftar pustaka)
 ```
 
 ## Aplikasi Streamlit ("Gaji Wajar")
@@ -75,4 +75,4 @@ Semua file yang dibutuhkan aplikasi (`models/`, `config/`, `results/rq2/`, `resu
 | Rayyan Muhtar Ali (5054251051) | Data & preprocessing, EDA, RQ1 (ablation model), RQ4 (uji generalisasi 2025–2026), aplikasi Streamlit, Bab 2, 3, 6, 7, integrasi laporan |
 | Bersama | Presentasi, latihan tanya-jawab |
 
-Rincian dan jadwal: [docs/RANCANGAN.md bagian 8](docs/RANCANGAN.md#8-pembagian-kerja-3-orang).
+Rincian dan jadwal: [docs/RANCANGAN.md bagian 8](docs/RANCANGAN.md#8-pembagian-kerja).

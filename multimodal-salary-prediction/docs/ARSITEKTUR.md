@@ -1,6 +1,6 @@
-# Arsitektur & Rencana Kerja (bagian Rayyan)
+# Arsitektur Pipeline
 
-Dokumen ini dipakai untuk memastikan semua skrip, hasil, dan dokumen saling cocok. Pembagian peran ada di [RANCANGAN.md bagian 8](RANCANGAN.md).
+Alur data, aturan bersama, dan rancangan tiap skrip, supaya skrip, hasil, dan laporan saling cocok. Pembagian peran ada di [RANCANGAN.md bagian 8](RANCANGAN.md#8-pembagian-kerja).
 
 ## 1. Alur data
 
@@ -12,8 +12,8 @@ data/processed/clean.parquet (34.013,              data/processed/test_2025_26.p
   kolom split + fold sudah dibekukan)                + rq4_manual_check.csv
         │                                                │
         ├── scripts/rq1_ablation.py   → results/rq1/     │
-        ├── scripts/rq2_skills.py     → results/rq2/  ◄── config/skills.csv (diperiksa Anggota 3)
-        ├── scripts/rq3_clusters.py   → results/rq3/  ◄── config/cluster_labels.csv (diperiksa Anggota 3)
+        ├── scripts/rq2_skills.py     → results/rq2/  ◄── config/skills.csv (kamus skill)
+        ├── scripts/rq3_clusters.py   → results/rq3/  ◄── config/cluster_labels.csv (nama klaster)
         │        └→ models/cluster_pipe.joblib, models/similar_index.npz (dipakai app)
         ├── scripts/rq4_eval.py ◄────────────────────────┘ → results/rq4/
         ├── notebooks/01_eda.ipynb    → results/eda/   (02_preprocessing, 03_rq1_ablation_model, 04_rq2_premi_skill,
@@ -22,7 +22,7 @@ data/processed/clean.parquet (34.013,              data/processed/test_2025_26.p
         └── scripts/train_baseline.py → models/fusion_ridge.joblib, meta.json (dipakai app)
 
 app.py  ← models/*, results/rq2/premi_skill.csv, config/cluster_labels.csv
-docs/laporan/*  (bab 2, 6, 7 + daftar pustaka)
+docs/laporan/*  (bab 1–8 + daftar pustaka)
 ```
 
 ## 2. Aturan yang berlaku di semua skrip
@@ -30,7 +30,7 @@ docs/laporan/*  (bab 2, 6, 7 + daftar pustaka)
 - Split dari kolom `split`/`fold` di `clean.parquet`; **tidak ada split baru**. Test dipakai sekali di akhir.
 - Semua transformasi yang belajar dari data (TF-IDF, SVD, encoder) di-fit hanya di bagian train fold.
 - `RANDOM_STATE = 42` di semua tempat.
-- Hasil yang disimpan di `results/` kecil (CSV, PNG, JSON), supaya bisa dibuka anggota di GitHub tanpa menjalankan kode.
+- Hasil yang disimpan di `results/` kecil (CSV, PNG, JSON), supaya bisa dibuka di GitHub tanpa menjalankan kode.
 - Data besar (`*.parquet` di `data/processed/`) tidak masuk GitHub.
 
 ## 3. Rancangan per skrip
@@ -57,7 +57,7 @@ docs/laporan/*  (bab 2, 6, 7 + daftar pustaka)
   - `cv_table.csv`, `test_table.csv`, `bootstrap_delta.csv`, `per_group.csv`;
   - `best_params.json`, `fig_ablation.png`;
   - `test_predictions.csv`, dipakai untuk analisis per kelompok.
-- **`--quick`:** 5.000 baris, 2 fold, tanpa HGB (±2–5 menit), untuk anggota yang ingin mencoba.
+- **`--quick`:** 5.000 baris, 2 fold, tanpa HGB (±2–5 menit), untuk uji cepat.
 
 ### RQ2: `scripts/rq2_skills.py`
 - **Kamus:** `config/skills.csv`, berisi `skill, kategori, pola` (regex, tidak peka huruf besar/kecil) dan mencakup berbagai bidang, karena data berisi semua jenis pekerjaan. Flag skill dicari di judul + deskripsi.
@@ -73,7 +73,7 @@ docs/laporan/*  (bab 2, 6, 7 + daftar pustaka)
 - **Pemilihan k:** silhouette pada sampel 5.000, dengan k terkecil di antara yang hampir terbaik demi keterbacaan.
 - **Isi tiap cluster:** 12 kata khas (selisih rata-rata TF-IDF terhadap keseluruhan), 5 judul tersering, dan ringkasan gaji (n, median, IQR).
 - **Uji:** Kruskal–Wallis + ε².
-- **Nama cluster:** usulan disimpan di `config/cluster_labels.csv` dan diperiksa Anggota 3.
+- **Nama cluster:** disimpan di `config/cluster_labels.csv`.
 - **Output:**
   - `cluster_terms.csv`, `cluster_salary.csv`, `kruskal.json`, `k_selection.csv`, `fig_cluster_box.png`;
   - `models/cluster_pipe.joblib` dan `models/similar_index.npz` (vektor SVD + gaji + judul), dipakai fitur aplikasi 7–8.
@@ -87,7 +87,7 @@ docs/laporan/*  (bab 2, 6, 7 + daftar pustaka)
   - Inggris (Spearman saja).
 - **Metrik:** MAE, MdAPE, R² log, Spearman, bias median, masing-masing dengan CI bootstrap. Bootstrap per perusahaan untuk LinkedIn, per baris untuk MotherDuck karena tidak ada kolom perusahaan.
 - Uji drift 2025 H1 vs 2026 (CI selisih MdAPE).
-- Presisi ekstraksi gaji dari `config/rq4_manual_labels.csv`: 3 × 100 lowongan dibaca manual (oleh Claude, dari cuplikan teks asli; Rayyan memverifikasi sebagian secara acak). Set A dan B dipakai memperbaiki ekstraktor v1 → v3; set C (baru) menjadi estimasi presisi yang jujur (94%).
+- Presisi ekstraksi gaji dari `config/rq4_manual_labels.csv`: 3 × 100 lowongan dilabeli manual dari cuplikan teks asli (pelabelan dibantu Claude, sebagian diverifikasi acak oleh Rayyan). Set A dan B dipakai memperbaiki ekstraktor v1 → v3; set C (baru) menjadi estimasi presisi yang jujur (94%).
 - **Output:** `rq4_table.csv`, `rq4_drift.csv`, `extraction_precision.json`, `fig_rq4.png`.
 
 ### EDA: `notebooks/01_eda.ipynb`
@@ -103,25 +103,19 @@ docs/laporan/*  (bab 2, 6, 7 + daftar pustaka)
 - **6 Simulasi skill:** skill terdeteksi di deskripsi plus skill yang dipilih pengguna → premi terkontrol dari `premi_skill.csv` (hanya yang signifikan), ditulis sebagai asosiasi.
 - **7 Lowongan serupa:** cosine pada vektor SVD (`similar_index.npz`); tampilkan 5 judul + senioritas + state + gaji asli.
 - **8 Label cluster:** `cluster_pipe.joblib` + `cluster_labels.csv`.
-- **Deploy:** siap untuk Streamlit Community Cloud. Semua file model < 25 MB dan masuk repo. Login/akun Streamlit dilakukan Rayyan.
+- **Deploy:** siap untuk Streamlit Community Cloud. Semua file model < 25 MB dan masuk repo.
 
-## 4. Urutan kerja
+## 4. Urutan pengerjaan
 
 | # | Pekerjaan | Bergantung pada | Status |
 |---|---|---|---|
-| 0 | Dokumen ini | — | ✅ |
-| 1 | Helper bersama (`load_clean`, metrik, bootstrap per grup) | — | ✅ |
-| 2 | RQ1 skrip → uji `--quick` → jalankan penuh di latar | 1 | ✅ |
-| 3 | Kamus skill v1 + RQ2 skrip → jalankan | 1 | ✅ |
-| 4 | RQ3 skrip → jalankan → usulan nama cluster | 1 | ✅ |
-| 5 | Cuplikan cek manual RQ4 → usulan `benar` → RQ4 skrip → jalankan | 2 (alpha) | ✅ |
+| 1 | Fungsi bersama (`load_clean`, metrik, bootstrap per grup) | — | ✅ |
+| 2 | Skrip RQ1 → uji `--quick` → jalankan penuh | 1 | ✅ |
+| 3 | Kamus skill + skrip RQ2 | 1 | ✅ |
+| 4 | Skrip RQ3 + penamaan klaster | 1 | ✅ |
+| 5 | Data uji RQ4 + cek manual label → skrip RQ4 | 2 (alpha) | ✅ |
 | 6 | Notebook EDA | — | ✅ |
-| 7 | Fitur aplikasi 6–8 + uji AppTest + persiapan deploy | 3, 4 | ✅ (deploy menunggu login Rayyan) |
-| 8 | Panduan anggota (`docs/tugas/`, dihapus 9 Des) | 2–4 | ✅ |
-| 9 | Kerangka laporan + draf semua bab (`docs/draf/`, dihapus 9 Des) | 2–6 | ✅ |
-| 10 | Sinkronisasi RANCANGAN, README, commit lokal | semua | ✅ |
-
-Tidak dikerjakan tanpa Rayyan:
-- push ke GitHub;
-- login/deploy Streamlit;
-- nama anggota dan slide PPT/Canva.
+| 7 | Aplikasi (fitur 1–8) + uji AppTest + deploy | 3, 4 | ✅ |
+| 8 | Notebook RQ1–RQ4 langkah demi langkah | 2–5 | ✅ |
+| 9 | Bab laporan | 2–7 | Bab 1–7 ✅, Bab 8 berjalan |
+| 10 | Penggabungan laporan + slide final | 9 | Berjalan |
