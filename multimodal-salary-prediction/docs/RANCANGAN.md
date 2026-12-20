@@ -202,7 +202,7 @@ Rincian per skrip: `docs/ARSITEKTUR.md`. Status per 16 Des:
 | `notebooks/01_eda.ipynb` | EDA lengkap + bias seleksi → `results/eda/` | Selesai |
 | `scripts/train_baseline.py` | Model aplikasi (alpha dari RQ1) → `models/` | Selesai (MAE 22.427) |
 | `app.py` | Streamlit fitur 1–8, versi library dikunci | Selesai, teruji AppTest, sudah online |
-| `docs/laporan/` + `scripts/build_laporan.py` | Bab 1–8, abstrak, daftar pustaka; digabung jadi `Laporan_Final_Kelompok9.docx/.pdf` | Selesai |
+| `docs/laporan/` + `scripts/build_laporan.py` | Bab 1–8, abstrak, daftar pustaka; digabung jadi `Laporan_Final_Kelompok4.docx/.pdf` | Selesai |
 | `notebooks/03_rq1_ablation_model` … `06_rq4_generalisasi` | RQ1–RQ4 langkah demi langkah, dicocokkan dengan `results/` | Selesai |
 | Notebook versi awal (dihapus 7 Des, ada di riwayat git), `models/salary_multimodal_pipeline.joblib` | Notebook & model versi awal | **Usang** (views/applies, split acak, tanpa masking) |
 

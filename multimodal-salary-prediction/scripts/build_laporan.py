@@ -5,7 +5,7 @@ Jalankan dari folder multimodal-salary-prediction:
     python scripts/build_laporan.py --pdf    # .docx + .pdf (perlu Microsoft Word di Windows)
 
 Butuh: pip install pypandoc_binary python-docx pillow
-Output: docs/laporan/Laporan_Final_Kelompok9.docx (dan .pdf)
+Output: docs/laporan/Laporan_Final_Kelompok4.docx (dan .pdf)
 
 Isi: sampul, abstrak, daftar isi/tabel/gambar (field Word), Bab I–VIII, daftar pustaka, lampiran.
 Halaman depan bernomor romawi, Bab I dimulai dari halaman 1.
@@ -30,7 +30,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 LAP = ROOT / "docs" / "laporan"
-OUT = LAP / "Laporan_Final_Kelompok9.docx"
+OUT = LAP / "Laporan_Final_Kelompok4.docx"
 
 BAB = ["bab1_pendahuluan.md", "bab2_data.md", "bab3_rq1.md", "bab4_rq2.md", "bab5_rq3.md",
        "bab6_rq4.md", "bab7_aplikasi.md", "bab8_kesimpulan.md"]
@@ -121,7 +121,7 @@ def halaman_depan() -> str:
          blok_gaya("Sampul Kecil", "Data Mining (N)"),
          blok_gaya("Sampul Judul", JUDUL),
          blok_gaya("Sampul", "Disusun oleh:"),
-         blok_gaya("Sampul Tebal", "Kelompok 9")]
+         blok_gaya("Sampul Tebal", "Kelompok 4")]
     s += [blok_gaya("Sampul", f"{n} ({nrp})") for n, nrp in ANGGOTA]
     s += [blok_gaya("Sampul Jarak", "Dosen Pengampu:")]
     s += [blok_gaya("Sampul", d) for d in DOSEN]
@@ -371,7 +371,7 @@ def pasca_olah(path: Path):
     settings.append(upd)
 
     doc.core_properties.title = JUDUL
-    doc.core_properties.author = "Kelompok 9"
+    doc.core_properties.author = "Kelompok 4"
     doc.save(path)
 
 

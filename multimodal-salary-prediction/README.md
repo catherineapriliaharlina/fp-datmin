@@ -46,7 +46,7 @@ src/                      tampilan.py, penjelasan.py, app_data.py, profil.py (pe
 .streamlit/config.toml    tema (warna + font)
 tests/test_app.py         tes aplikasi
 notebooks/                01_eda, 02_preprocessing, 03_rq1_ablation_model, 04_rq2_premi_skill, 05_rq3_klaster_profesi, 06_rq4_generalisasi (berurutan, sudah berisi output)
-docs/                     RANCANGAN.md, ARSITEKTUR.md, laporan/ (bab 1–8, abstrak, daftar pustaka, Laporan_Final_Kelompok9.docx/.pdf)
+docs/                     RANCANGAN.md, ARSITEKTUR.md, laporan/ (bab 1–8, abstrak, daftar pustaka, Laporan_Final_Kelompok4.docx/.pdf)
 ```
 
 ## Aplikasi Streamlit ("Gaji Wajar")
